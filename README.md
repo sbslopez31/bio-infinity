@@ -14,3 +14,8 @@ npm run build    # genera dist/, que es lo que se sube al hosting
 
 Los pedidos se envían por WhatsApp; el sitio no guarda datos de clientes.
 Los PDF de Bio Diet son solo para clientes y no deben ponerse en `public/`.
+
+## Vista previa
+
+Cada cambio en `main` se publica en https://sbslopez31.github.io/bio-infinity/ (no se indexa en Google).
+`scripts/vista-previa.mjs` ajusta las direcciones para GitHub Pages; no se usa para el hosting definitivo.
