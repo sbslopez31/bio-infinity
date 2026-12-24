@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import { negocio } from '../data/tienda';
+---
+<Base titulo="Contacto – Productos Bio Infinity" descripcion="Escríbenos por WhatsApp al (+57) 313 331 5703 o a ventas@productosbioinfinity.com. Atención personalizada desde Bogotá, Colombia.">
+  <div class="ancho seccion">
+    <div class="dos arriba">
+      <div><h1>Un espacio dedicado a nuestros clientes...</h1><p>¿Tienes alguna pregunta, duda o quieres contarnos algo en específico? Deja tu mensaje y pronto te responderemos.</p></div>
+      <form id="contacto" data-wa={negocio.whatsapp}>
+        <div class="campo"><label for="nombre">Nombre y apellidos *</label><input id="nombre" name="nombre" type="text" autocomplete="name" required /></div>
+        <div class="campo"><label for="mensaje">Mensaje *</label><textarea id="mensaje" name="mensaje" rows="5" required></textarea></div>
+        <button class="boton">Enviar por WhatsApp</button>
+        <p class="nota">Se abrirá WhatsApp con tu mensaje listo para enviar.</p>
+      </form>
+    </div>
+    <div class="datos"><div><h2>WhatsApp</h2><a href={`https://wa.me/${negocio.whatsapp}`} target="_blank" rel="noopener">{negocio.telefono}</a></div><div><h2>Ubicación</h2>Bogotá, Colombia</div><div><h2>Email</h2><a href={`mailto:${negocio.email}`}>{negocio.email}</a></div></div>
+  </div>
+</Base>
+<script>
+  const f = document.querySelector<HTMLFormElement>('#contacto')!;
+  f.addEventListener('submit', (e) => { e.preventDefault(); const d = new FormData(f); location.href = `https://wa.me/${f.dataset.wa}?text=${encodeURIComponent(`Hola, soy ${d.get('nombre')}.\n\n${d.get('mensaje')}`)}`; });
+</script>
+<style>
+  .arriba { align-items: start; } h1 { font-size: clamp(1.6rem, 3vw, 2rem); } .datos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-top: 70px; overflow-wrap: anywhere; } .datos h2 { font-size: 1.1rem; margin-bottom: .3em; color: var(--oro-oscuro); }
+  @media (max-width: 800px) { .datos { grid-template-columns: 1fr; } }
+</style>

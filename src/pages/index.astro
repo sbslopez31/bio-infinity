@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import Comparador from '../components/Comparador.astro';
+import Tarjeta from '../components/Tarjeta.astro';
+import Atributos from '../components/Atributos.astro';
+import Fabricacion from '../components/Fabricacion.astro';
+import { negocio, productos } from '../data/tienda';
+const ciencia = [
+  ['ingredientes', 'Más de 25 ingredientes', 'Moléculas en un laboratorio digital'],
+  ['vitaminas', 'Vitaminas B2, B5, B6 y B12', 'Moléculas dentro de un vaso de laboratorio'],
+  ['naturales', 'Ingredientes naturales', 'Frutas y plantas en un laboratorio'],
+  ['gmp-foto', 'Certificación GMP', 'Sello GMP sobre una mesa de laboratorio'],
+];
+const testimonios = [
+  ['Daniela Ovalle', '¡Increíble la diferencia con el Kit Bio Infinity! Llevaba meses luchando con la energía y los antojos. Desde que empecé, me siento con el triple de vitalidad para mi día a día y por fin estoy viendo resultados en la báscula. ¡Súper recomendado!'],
+  ['Juana Lopez', 'Después de los 40, la recuperación es un reto. El Essential H2 ha sido mi aliado. Me siento menos cansada, duermo mejor y mi piel se ve más luminosa. Es como si mi cuerpo se hubiera reiniciado. ¡Es una maravilla!'],
+  ['Karina Fernandez', 'El Complex Bio Infinity es una joya. Antes vivía con ansiedad por la comida, ¡y ni hablar de los bajones de energía! Ahora me siento mucho más enfocada en el trabajo y la diferencia en mi estado de ánimo es enorme. ¡Gracias, Bio Infinity!'],
+  ['Adriana Ortiz', 'Siempre he cuidado mi salud, pero el Kit Bio Infinity llevó mi bienestar a otro nivel. El Complex me ayudó a deshacerme de esos kilitos de más que no quería, y el H2 me da una sensación de vitalidad y juventud que no sentía hace años. ¡Ya no los cambio por nada!'],
+];
+const datos = { '@context': 'https://schema.org', '@type': 'Organization', name: negocio.nombre, url: Astro.site!.href, logo: new URL('/img/logo.webp', Astro.site).href, email: negocio.email, telephone: '+' + negocio.whatsapp, sameAs: [negocio.instagram] };
+---
+<Base titulo="Productos Bio Infinity – Suplementos dietarios en Colombia" descripcion="Complex Bio Infinity y Essential H2: suplementos dietarios elaborados en EE. UU. con ingredientes naturales. Compra en línea con envío gratis a toda Colombia." datos={datos}>
+  <Comparador />
+  <section class="ancho seccion"><h2 class="titulo">Nuestros productos</h2><div class="rejilla">{productos.map((p) => <Tarjeta p={p} />)}</div></section>
+  <section class="ancho dos franja"><p>Todos nuestros productos son producidos con fórmulas científicamente comprobadas, elaborados en EE. UU., y han ayudado a miles de personas año tras año a lograr sus objetivos y metas.</p><Atributos /></section>
+  <section class="ancho seccion">
+    <h2 class="titulo">Ciencia de vanguardia a tu alcance</h2>
+    <div class="ciencia">
+      {ciencia.map(([i, t, alt]) => <figure><img src={`/img/${i}.webp`} alt={alt} width="700" height="700" loading="lazy" /><figcaption>{t}</figcaption></figure>)}
+      <figure class="alta"><img src="/img/laboratorio.webp" alt="Técnicos con traje de protección en una planta de producción" width="1024" height="560" loading="lazy" /><figcaption>Fabricados y elaborados en Estados Unidos en instalaciones registradas ante la FDA</figcaption></figure>
+    </div>
+  </section>
+  <section class="testimonios seccion"><div class="ancho"><h2 class="titulo">Testimonios</h2><div class="citas">{testimonios.map(([n, t]) => <blockquote><p>{t}</p><cite>{n}</cite></blockquote>)}</div></div></section>
+  <Fabricacion />
+</Base>
+<style>
+  .franja { padding-bottom: 60px; border-bottom: 1px solid var(--borde); } .franja p { font: 500 1.05rem/1.6 Poppins, sans-serif; margin: 0; }
+  .ciencia { display: grid; grid-template-columns: 1fr 1fr 2.2fr; gap: 30px; }
+  figure { margin: 0; display: flex; flex-direction: column; } figure img { width: 100%; aspect-ratio: 1; object-fit: cover; } figcaption { margin-top: 12px; font: 700 1.05rem/1.3 Poppins, sans-serif; }
+  .alta { grid-column: 3; grid-row: 1 / span 2; } .alta img { flex: 1; min-height: 0; aspect-ratio: auto; height: 0; }
+  .testimonios { position: relative; overflow: hidden; } .testimonios::before { content: '”'; position: absolute; right: 4vw; top: -40px; font: 900 34rem/1 Poppins, sans-serif; color: #f1f0ec; z-index: -1; }
+  .citas { display: grid; grid-template-columns: 1fr 1fr; } blockquote { margin: 0; padding: 40px clamp(10px, 6vw, 90px); } blockquote:nth-child(odd) { border-right: 1px solid var(--borde); } blockquote:nth-child(-n + 2) { border-bottom: 1px solid var(--borde); }
+  blockquote p { margin: 0 0 20px; } cite { display: block; text-align: right; font: 700 1rem Poppins, sans-serif; }
+  @media (max-width: 800px) {
+    .ciencia { grid-template-columns: 1fr 1fr; gap: 20px; } .alta { grid-column: 1 / -1; grid-row: auto; } .alta img { height: auto; flex: none; }
+    .citas { grid-template-columns: 1fr; } blockquote { border-right: 0 !important; border-bottom: 1px solid var(--borde); padding: 28px 6px; }
+  }
+</style>

@@ -1,0 +1,21 @@
+---
+// Los PDF del protocolo son solo para clientes: no se publican en este sitio.
+import Base from '../layouts/Base.astro';
+import { wa } from '../data/tienda';
+---
+<Base titulo="Bio Diet – Productos Bio Infinity" descripcion="Bio Diet: protocolo de alimentación y plan de entrenamiento en casa para clientes de Bio Infinity.">
+  <div class="ancho seccion">
+    <h1 class="titulo">Bio Diet</h1>
+    <p class="entrada">Material de acompañamiento exclusivo para clientes de Bio Infinity.</p>
+    <div class="guias">
+      <article><h2>Protocolo Bio Diet</h2><p>El manual del programa, con ejemplos de menús, recetas y consejos para tu proceso.</p></article>
+      <article><h2>Entrenamiento físico Bio Diet</h2><p>Cinco rutinas diferentes para entrenar en casa y acompañar tu plan de alimentación.</p></article>
+    </div>
+    <div class="pedir"><h2>¿Ya eres cliente?</h2><p>Escríbenos con tu número de pedido y te enviamos las guías.</p><a class="boton" href={wa('Hola, soy cliente y quiero recibir las guías Bio Diet. Mi número de pedido es: ')} target="_blank" rel="noopener">Solicitar mis guías</a> <a class="boton" href="/productos/">Ver productos</a></div>
+    <p class="nota centro">Consulta con un profesional de la salud antes de iniciar un plan de alimentación o ejercicio.</p>
+  </div>
+</Base>
+<style>
+  .entrada, .pedir, .centro { text-align: center; } .guias { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin: 40px 0; } article { padding: clamp(26px, 5vw, 54px); background: #000; color: #fff; border-bottom: 4px solid var(--oro); } article h2 { color: #cfab60; } article p { margin: 0; }
+  .pedir { padding: 20px 0 30px; } .pedir .boton { margin: 5px; } @media (max-width: 800px) { .guias { grid-template-columns: 1fr; } }
+</style>

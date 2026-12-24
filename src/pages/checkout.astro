@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+import { cuentas, negocio } from '../data/tienda';
+const deptos = ['Amazonas','Antioquia','Arauca','Atlántico','Bogotá D.C.','Bolívar','Boyacá','Caldas','Caquetá','Casanare','Cauca','Cesar','Chocó','Córdoba','Cundinamarca','Guainía','Guaviare','Huila','La Guajira','Magdalena','Meta','Nariño','Norte de Santander','Putumayo','Quindío','Risaralda','San Andrés y Providencia','Santander','Sucre','Tolima','Valle del Cauca','Vaupés','Vichada'];
+---
+<Base crema noindex titulo="Finalizar compra – Productos Bio Infinity" descripcion="Completa los datos de envío de tu pedido.">
+  <div class="ancho hoja">
+    <h1>Finalizar compra</h1>
+    <div data-carrito-vacio><p>Tu carrito está vacío.</p><a class="boton" href="/productos/">Ver productos</a></div>
+    <div class="dos arriba" data-con-productos hidden>
+      <form id="pedido" data-wa={negocio.whatsapp}>
+        <h2>1. Datos de envío</h2>
+        <div class="campo"><label for="nombre">Nombre y apellidos *</label><input id="nombre" name="nombre" type="text" autocomplete="name" required /></div>
+        <div class="campo"><label for="telefono">Celular *</label><input id="telefono" name="telefono" type="tel" autocomplete="tel" pattern="[0-9+ ()\-]{'{7,18}'}" title="Escribe un número de teléfono válido" required /></div>
+        <div class="par">
+          <div class="campo"><label for="departamento">Departamento *</label><select id="departamento" name="departamento" required><option value="">Selecciona</option>{deptos.map((d) => <option>{d}</option>)}</select></div>
+          <div class="campo"><label for="ciudad">Ciudad *</label><input id="ciudad" name="ciudad" type="text" autocomplete="address-level2" required /></div>
+        </div>
+        <div class="campo"><label for="direccion">Dirección *</label><input id="direccion" name="direccion" type="text" autocomplete="street-address" required /></div>
+        <div class="campo"><label for="notas">Notas (opcional)</label><textarea id="notas" name="notas" rows="2"></textarea></div>
+        <h2>2. Envía tu pedido</h2>
+        <button class="boton ancho-total">Enviar pedido por WhatsApp</button>
+        <p class="nota">Se abrirá WhatsApp con tu pedido escrito. Envía el mensaje para confirmarlo. Tus datos no se guardan en esta página.</p>
+      </form>
+      <div>
+        <h2>Tu pedido</h2><ul data-carrito-lista class="lista"></ul><p class="nota">Envío gratis</p><p class="suma"><span>Total</span><strong data-carrito-total></strong></p>
+        <h2 style="margin-top:40px">3. Realiza el pago</h2><p>Transfiere el total a cualquiera de estas cuentas y envíanos el soporte por el mismo chat. Tu pedido se procesa al recibir el pago.</p>
+        <ul class="cuentas">{cuentas.map((c) => <li><img src={c.logo} alt="" width="158" height="107" /><span>{c.nombre}<strong>{c.numero}</strong></span><button type="button" data-copiar={c.numero.replace(/ /g, '')} aria-label={`Copiar número de ${c.nombre}`}>Copiar</button></li>)}</ul>
+      </div>
+    </div>
+  </div>
+</Base>
+<script>
+  import { lineas, total } from '../scripts/carrito';
+  import { pesos } from '../data/tienda';
+  const f = document.querySelector<HTMLFormElement>('#pedido')!;
+  f.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!lineas().length) return;
+    const d = (k: string) => String(new FormData(f).get(k) || '').trim();
+    const ahora = new Date();
+    const ref = 'BIO-' + [ahora.getMonth() + 1, ahora.getDate(), ahora.getHours(), ahora.getMinutes(), ahora.getSeconds()].map((n) => String(n).padStart(2, '0')).join('');
+    const texto = [`Hola, quiero hacer este pedido:`, `*Pedido ${ref}*`, '', ...lineas().map((l) => `• ${l.cantidad} x ${l.nombre}: ${pesos(l.precio * l.cantidad)}`), 'Envío: gratis', `*Total: ${pesos(total())}*`, '',
+      `Nombre: ${d('nombre')}`, `Celular: ${d('telefono')}`, `Dirección: ${d('direccion')}, ${d('ciudad')}, ${d('departamento')}`, ...(d('notas') ? [`Notas: ${d('notas')}`] : []), '', 'Enviaré el soporte de pago por este chat.'].join('\n');
+    window.open(`https://wa.me/${f.dataset.wa}?text=${encodeURIComponent(texto)}`, '_blank', 'noopener');
+  });
+  document.querySelectorAll<HTMLButtonElement>('[data-copiar]').forEach((b) => b.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(b.dataset.copiar!); b.textContent = 'Copiado'; } catch { b.textContent = b.dataset.copiar!; }
+    setTimeout(() => (b.textContent = 'Copiar'), 2000);
+  }));
+</script>
+<style>
+  .arriba { align-items: start; } h1 { font-size: 1.8rem; } h2 { font-size: 1.2rem; } .cuentas { list-style: none; padding: 0; } .cuentas li { display: flex; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--borde); } .cuentas img { width: 56px; height: 38px; object-fit: contain; } .cuentas span { flex: 1; } .cuentas strong { display: block; } .cuentas button { padding: 6px 12px; border: 1px solid #000; font-size: .9rem; }
+</style>

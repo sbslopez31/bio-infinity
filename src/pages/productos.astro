@@ -1,0 +1,8 @@
+---
+import Base from '../layouts/Base.astro';
+import Tarjeta from '../components/Tarjeta.astro';
+import { productos } from '../data/tienda';
+---
+<Base crema titulo="Productos – Bio Infinity" descripcion="Compra Complex Bio Infinity, Essential H2 y el Kit Bio Infinity. Pago por Bancolombia, Nequi, DaviPlata o Bre-B y envío gratis a toda Colombia.">
+  <div class="ancho hoja"><h1 class="titulo">Productos</h1><div class="rejilla">{productos.map((p) => <Tarjeta p={p} />)}</div></div>
+</Base>

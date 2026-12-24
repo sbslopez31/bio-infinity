@@ -1,0 +1,27 @@
+# Hosting Apache o LiteSpeed
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+Options -Indexes
+
+RewriteEngine On
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Direcciones de la página anterior
+RewriteRule ^wp-sitemap.*\.xml$ /sitemap-index.xml [L,R=301]
+RewriteRule ^(categoria-producto|product-category)(/.*)?$ /productos/ [L,R=301]
+RewriteRule ^step/finalizar-compra/?$ /checkout/ [L,R=301]
+RewriteRule ^step/gracias/?$ / [L,R=301]
+RewriteRule ^3d-flip-book(/.*)?$ /biodiet/ [L,R=301]
+RewriteRule ^cuenta(/.*)?$ /contacto/ [L,R=301]
+RewriteRule ^(sample-page|11-2|12-2|2026/01/25/hello-world|author/.*|category/.*)/?$ / [L,R=301]
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/webp "access plus 1 month"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType text/javascript "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+</IfModule>

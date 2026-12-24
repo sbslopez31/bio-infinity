@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import { negocio } from '../data/tienda';
+---
+<Base titulo="Políticas de envío, cambios y devoluciones – Bio Infinity" descripcion="Tiempos de despacho y entrega, reembolsos, devoluciones y atención al cliente de Productos Bio Infinity.">
+  <div class="ancho seccion texto">
+    <h1>Políticas de envío, cambios y devoluciones</h1>
+    <p>En <strong>Bio Infinity</strong>, nuestro compromiso es brindarte suplementación de la más alta calidad y un servicio transparente. A continuación, detallamos nuestras políticas para asegurar que tu experiencia de compra sea clara y satisfactoria.</p>
+    <h2>1. Políticas de envío y entrega</h2>
+    <p>Trabajamos arduamente para que recibas tus productos de manera rápida y segura.</p>
+    <ul><li><strong>Procesamiento y despacho:</strong> Una vez confirmada tu compra, el envío se realiza mediante transportadoras nacionales. El despacho se hace entre <strong>2 a 3 días hábiles</strong> después de la compra (o antes si nos es posible).</li><li><strong>Tiempos de entrega:</strong> El tiempo exacto que tarda el paquete en llegar a tus manos depende exclusivamente de la logística de las empresas de envío y de tu ubicación de entrega.</li></ul>
+    <h2>2. Políticas de reembolso y devoluciones</h2>
+    <p>Si por alguna razón necesitas solicitar una devolución o reembolso, el proceso es el siguiente:</p>
+    <ul><li><strong>Condición de retorno:</strong> Para iniciar la solicitud, es necesario devolver el producto en el estado en el que se encuentre al momento del reclamo.</li><li><strong>Análisis y tiempo de reembolso:</strong> Una vez recibamos el producto de vuelta, nuestro equipo analizará el caso detalladamente. Tras esta revisión, si el caso es aprobado, el dinero será regresado en un plazo máximo de <strong>15 días hábiles</strong>.</li></ul>
+    <h2>3. Atención al cliente</h2>
+    <p>Para cualquier duda, reporte de novedad con tu transportadora o solicitud de análisis de caso, puedes contactarnos por <a href={`https://wa.me/${negocio.whatsapp}`}>WhatsApp</a> o al correo <a href={`mailto:${negocio.email}`}>{negocio.email}</a>. Estaremos siempre listos para ayudarte.</p>
+  </div>
+</Base>

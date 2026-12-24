@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import Atributos from '../components/Atributos.astro';
+import Fabricacion from '../components/Fabricacion.astro';
+---
+<Base titulo="Nosotros – Productos Bio Infinity" descripcion="Somos una marca colombiana con visión global. Traemos a Colombia suplementos de alta pureza elaborados con laboratorios de Estados Unidos.">
+  <div class="ancho seccion">
+    <h1>Ciencia y bienestar sin límites</h1>
+    <p class="lema">No solo vendemos productos... Te entregamos las herramientas para que diseñes la mejor versión de ti. Somos una marca colombiana con visión global, dedicada a la optimización de la suplementación.</p>
+    <p>En <strong>Bio Infinity</strong>, creemos que el cuerpo humano tiene un potencial infinito cuando recibe el combustible adecuado. Nacimos de la alianza estratégica con laboratorios de vanguardia en Estados Unidos para traer a Colombia fórmulas de alta pureza que antes eran difíciles de alcanzar.</p>
+    <p>No somos solo una tienda de suplementos; somos tu puente hacia una vida más vital. Desde nuestro <strong>Complex Bio Infinity</strong>, diseñado para optimizar tu metabolismo, hasta la innovación molecular del <strong>Essential H2</strong>, seleccionamos cada producto basándonos en evidencia científica y resultados reales.</p>
+    <p><strong>Nuestra promesa:</strong> calidad certificada, transparencia total y el compromiso de acompañarte en tu evolución física y mental.</p>
+    <h2 class="frase">Cada producto de nuestra línea Bio Infinity está diseñado para trabajar en armonía con tu biología, potenciando cada célula de tu cuerpo para lograr todas tus metas.</h2>
+    <div class="bloque">
+      <div class="oro">
+        <h2>Bienestar real en un mundo de promesas falsas</h2>
+        <p>Después de años en la industria del bienestar y de conectar con miles de personas que buscaban un cambio real, decidimos crear <strong>Bio Infinity</strong>. Nuestra marca es el resultado de la transparencia: sabemos de dónde vienen nuestros ingredientes (EE. UU.) y sabemos exactamente qué pueden hacer por ti.</p>
+        <p><strong>NUESTROS PILARES:</strong><br /><strong>Pureza:</strong> fórmulas limpias sin rellenos.<br /><strong>Ciencia:</strong> respaldo de laboratorios en EE. UU.<br /><strong>Compromiso:</strong> soporte personalizado.</p>
+      </div>
+      <img src="/img/complex.webp" alt="Frasco de Complex Bio Infinity" width="1000" height="1000" loading="lazy" />
+    </div>
+    <div class="dos"><p class="frase">Nuestros productos son producidos con fórmulas científicamente comprobadas, son elaborados en EE. UU. y han ayudado a miles de usuarios cada año a alcanzar sus objetivos y metas.</p><Atributos /></div>
+  </div>
+  <Fabricacion />
+</Base>
+<style>
+  h1 { font-size: 1.3rem; text-align: center; } .lema { font: 700 clamp(1.15rem, 2.4vw, 1.5rem)/1.35 Poppins, sans-serif; color: var(--oro-oscuro); margin-bottom: 1.6em; } .frase { font: 700 clamp(1.05rem, 2vw, 1.3rem)/1.4 Poppins, sans-serif; margin-block: 2em; }
+  .bloque { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 30px; margin-bottom: 70px; } .bloque > img { max-height: 600px; width: auto; margin: auto; } .oro { background: var(--oro-oscuro); color: #fff; padding: clamp(28px, 6vw, 90px); } .oro h2 { font: 900 clamp(1.7rem, 3.2vw, 2.4rem)/1.05 Raleway, sans-serif; }
+  @media (max-width: 800px) { .bloque { grid-template-columns: 1fr; } }
+</style>
