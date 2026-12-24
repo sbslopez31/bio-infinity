@@ -1,0 +1,62 @@
+---
+// Páginas de llegada para anuncios: un solo producto y una sola acción, escribir por WhatsApp.
+import Base from '../../layouts/Base.astro';
+import Explorador from '../../components/Explorador.astro';
+import Icono from '../../components/Icono.astro';
+import Fabricacion from '../../components/Fabricacion.astro';
+import { cuentas, leyenda, pesos, preguntas, productos, wa, type Producto } from '../../data/tienda';
+export const getStaticPaths = () => productos.map((p) => ({ params: { slug: p.slug }, props: { p } }));
+const { p } = Astro.props as { p: Producto };
+const pedir = wa(`Hola, quiero pedir ${p.nombre} (${pesos(p.precio)}, envío gratis).`);
+const pasos = [
+  ['Escríbenos', 'Toca el botón y envía el mensaje. Te confirmamos disponibilidad y resolvemos tus dudas.'],
+  ['Paga por transferencia', 'Bancolombia, Nequi, DaviPlata o Bre-B. Nos envías el soporte por el mismo chat.'],
+  ['Recíbelo en casa', 'Despachamos entre 2 y 3 días hábiles después de tu compra, con envío gratis.'],
+];
+---
+<Base simple noindex producto={p.slug} titulo={`${p.nombre} – Envío gratis en Colombia`} descripcion={p.resumen} imagen={p.imagenes[0].src}>
+  <section class="hero">
+    <div class="ancho">
+      <img src={p.imagenes[0].src} alt={p.imagenes[0].alt} width="1000" height="1000" fetchpriority="high" />
+      <div>
+        <h1>{p.nombre}</h1>
+        <p class="lema">{p.lema}</p>
+        <ul>{p.puntos.map((x) => <li>{x}</li>)}</ul>
+        <p class="precio"><strong>{pesos(p.precio)}</strong><span>Envío gratis</span></p>
+        <a class="boton" href={pedir} target="_blank" rel="noopener"><Icono n="whatsapp" /> Pedir por WhatsApp</a>
+        <button type="button" class="otro" data-agregar={p.slug}>o añadir al carrito</button>
+      </div>
+    </div>
+  </section>
+  <section class="ancho seccion">
+    <h2 class="titulo">Así de fácil es comprar</h2>
+    <ol class="pasos">{pasos.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}</ol>
+    <div class="pagos">{cuentas.map((c) => <img src={c.logo} alt={c.nombre} width="158" height="107" loading="lazy" />)}</div>
+  </section>
+  <div class="ancho"><Explorador slug={p.slug} /></div>
+  <section class="crema"><div class="ancho hoja texto centro"><div set:html={p.intro} /><div set:html={p.descripcion} /></div></section>
+  <section class="ancho seccion texto">
+    <h2 class="titulo">Preguntas frecuentes</h2>
+    {preguntas.map(([q, r]) => <details><summary>{q}</summary><p>{r}</p></details>)}
+    <p class="cierre"><a class="boton" href={pedir} target="_blank" rel="noopener">Pedir {p.corto} por WhatsApp</a></p>
+    <p class="nota">{p.registro && <strong>Registro sanitario INVIMA: {p.registro}. </strong>}{leyenda}</p>
+  </section>
+  <Fabricacion />
+  <a class="fija" href={pedir} target="_blank" rel="noopener"><span>{pesos(p.precio)}<small>Envío gratis</small></span><b>Pedir por WhatsApp</b></a>
+</Base>
+<style>
+  .hero { background: linear-gradient(#0000008c, #0000008c), #000 url(/img/fondo-oscuro.webp) center / cover; color: #fff; }
+  .hero .ancho { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 40px; padding-block: 50px; }
+  .hero img { max-height: 560px; width: auto; margin: auto; } h1 { font: 900 clamp(2rem, 5vw, 3.4rem)/1.05 Raleway, sans-serif; margin-bottom: .3em; }
+  .lema { margin: 0; color: #cfab60; font: 500 clamp(1.05rem, 2vw, 1.3rem)/1.4 Poppins, sans-serif; } .hero ul { padding-left: 1.2em; } .hero li::marker { color: var(--oro); content: '✓  '; }
+  .precio strong { font-size: 2rem; margin-right: 12px; } .hero .boton { display: inline-flex; align-items: center; gap: 10px; font-size: 1.05rem; padding: 16px 30px; } .hero .boton:hover { background: #fff; color: #000; }
+  .otro { display: block; margin-top: 16px; padding: 6px 0; text-decoration: underline; }
+  .pasos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px; margin: 0; padding: 0; list-style: none; counter-reset: p; } .pasos li { counter-increment: p; border-top: 3px solid var(--oro); padding-top: 18px; } .pasos h3::before { content: counter(p) '. '; color: var(--oro-oscuro); } .pasos p { margin: 0; }
+  .pagos { display: flex; flex-wrap: wrap; justify-content: center; gap: 34px; margin-top: 44px; } .pagos img { height: 40px; width: auto; }
+  .centro, .texto { margin-inline: auto; } details { border-bottom: 1px solid var(--borde); padding: 16px 0; } summary { cursor: pointer; font: 500 1.05rem Poppins, sans-serif; } details p { margin-bottom: 0; } .cierre { text-align: center; margin: 44px 0 30px; }
+  .fija { display: none; }
+  @media (max-width: 800px) {
+    .hero .ancho { grid-template-columns: minmax(0, 1fr); gap: 16px; padding-block: 20px 36px; } .hero img { max-height: 270px; } .pasos { grid-template-columns: 1fr; }
+    .fija { position: fixed; inset: auto 0 0; z-index: 15; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 16px; background: #000; color: #fff; text-decoration: none; border-top: 2px solid var(--oro); } .fija span { font-weight: 700; font-size: 1.1rem; line-height: 1.2; } .fija small { display: block; font-weight: 400; } .fija b { padding: 12px 16px; background: var(--oro-oscuro); font: 500 .95rem Poppins, sans-serif; }
+  }
+</style>

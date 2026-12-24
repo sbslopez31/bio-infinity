@@ -1,16 +1,23 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Explorador from '../../components/Explorador.astro';
 import Tarjeta from '../../components/Tarjeta.astro';
-import { cuentas, leyenda, negocio, pesos, productos, wa, type Producto } from '../../data/tienda';
+import { cuentas, leyenda, negocio, pesos, preguntas, productos, wa, type Producto } from '../../data/tienda';
 export const getStaticPaths = () => productos.map((p) => ({ params: { slug: p.slug }, props: { p } }));
 const { p } = Astro.props as { p: Producto };
-const datos = {
-  '@context': 'https://schema.org', '@type': 'Product', name: p.nombre, description: p.resumen, image: p.imagenes.map((i) => new URL(i.src, Astro.site).href), brand: { '@type': 'Brand', name: 'Bio Infinity' },
-  offers: { '@type': 'Offer', url: new URL(`/producto/${p.slug}/`, Astro.site).href, price: p.precio, priceCurrency: 'COP', availability: 'https://schema.org/InStock', seller: { '@type': 'Organization', name: negocio.nombre } },
+const abs = (r: string) => new URL(r, Astro.site).href;
+const titulos: Record<string, string> = { complex: 'Complex Bio Infinity: gotas con vitaminas B – 60 ml', h2: 'Essential H2: tabletas de hidrógeno molecular', 'kit-bio-infinity': 'Kit Bio Infinity: Complex + Essential H2' };
+const migas = { '@type': 'BreadcrumbList', itemListElement: [['Inicio', '/'], ['Productos', '/productos/'], [p.nombre, `/producto/${p.slug}/`]].map(([name, r], i) => ({ '@type': 'ListItem', position: i + 1, name, item: abs(r) })) };
+const ficha = {
+  '@type': 'Product', sku: p.slug, category: 'Suplementos dietarios', name: p.nombre, description: p.resumen, image: p.imagenes.map((i) => new URL(i.src, Astro.site).href), brand: { '@type': 'Brand', name: 'Bio Infinity' },
+  offers: { '@type': 'Offer', url: new URL(`/producto/${p.slug}/`, Astro.site).href, price: p.precio, priceCurrency: 'COP', availability: 'https://schema.org/InStock', itemCondition: 'https://schema.org/NewCondition', seller: { '@type': 'Organization', name: negocio.nombre },
+    shippingDetails: { '@type': 'OfferShippingDetails', shippingRate: { '@type': 'MonetaryAmount', value: 0, currency: 'COP' }, shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'CO' } } },
 };
+const datos = { '@context': 'https://schema.org', '@graph': [ficha, migas] };
 ---
-<Base crema titulo={`${p.nombre} – Productos Bio Infinity`} descripcion={p.resumen} datos={datos}>
+<Base crema producto={p.slug} titulo={titulos[p.slug]} descripcion={p.resumen} datos={datos}>
   <div class="ancho hoja">
+    <nav class="migas" aria-label="Ruta"><ol><li><a href="/">Inicio</a></li><li><a href="/productos/">Productos</a></li><li aria-current="page">{p.corto}</li></ol></nav>
     <div class="ficha">
       <div>
         <img id="principal" src={p.imagenes[0].src} alt={p.imagenes[0].alt} width="1000" height="1000" fetchpriority="high" />
@@ -21,17 +28,26 @@ const datos = {
         <h1>{p.nombre}</h1>
         <p class="precio"><strong>{pesos(p.precio)}</strong> + Envío gratis</p>
         <div set:html={p.intro} />
+        <ul class="puntos">{p.puntos.map((x) => <li>{x}</li>)}</ul>
         <div class="compra"><label class="oculto" for="cantidad">Cantidad</label><input id="cantidad" type="number" min="1" max="20" value="1" /><button type="button" class="boton" data-agregar={p.slug} data-usa-cantidad>Añadir al carrito</button></div>
         <a class="enlace" href={wa(`Hola, tengo una pregunta sobre ${p.nombre}.`)} target="_blank" rel="noopener">Preguntar por WhatsApp</a>
         <fieldset><legend>Medios de pago</legend>{cuentas.map((c) => <img src={c.logo} alt={c.nombre} width="158" height="107" />)}</fieldset>
       </div>
     </div>
-    <div class="texto descripcion"><div set:html={p.descripcion} />{p.sellos && <ul class="sellos">{p.sellos.map((s) => <li>{s}</li>)}</ul>}<p class="nota">{leyenda}</p></div>
+    <Explorador slug={p.slug} />
+    <div class="texto descripcion"><div set:html={p.descripcion} />{p.sellos && <ul class="sellos">{p.sellos.map((s) => <li>{s}</li>)}</ul>}<p class="nota">{p.registro && <strong>Registro sanitario INVIMA: {p.registro}. </strong>}{leyenda}</p></div>
+    <div class="texto"><h2 class="rel">Preguntas sobre tu compra</h2>{preguntas.map(([q, r]) => <details class="preg"><summary>{q}</summary><p>{r}</p></details>)}</div>
     <h2 class="rel">Productos relacionados</h2>
-    <div class="rejilla">{productos.filter((x) => x !== p).map((x) => <Tarjeta p={x} />)}</div>
+    <div class="rejilla pareja">{productos.filter((x) => x !== p).map((x) => <Tarjeta p={x} />)}</div>
   </div>
+  <div class="comprar-fijo" hidden><span>{p.corto}<strong>{pesos(p.precio)}</strong></span><button type="button" class="boton" data-agregar={p.slug} data-usa-cantidad>Añadir al carrito</button></div>
 </Base>
 <script>
+  // En el celular, la compra queda a la mano cuando el botón principal ya no se ve.
+  const barra = document.querySelector<HTMLElement>('.comprar-fijo')!;
+const compra = document.querySelector('.compra')!;
+  const revisar = () => { const ver = compra.getBoundingClientRect().bottom < 72; if (barra.hidden === ver) { barra.hidden = !ver; document.body.classList.toggle('con-barra', ver); } };
+  addEventListener('scroll', revisar, { passive: true }); revisar();
   const grande = document.querySelector<HTMLImageElement>('#principal')!;
   const minis = document.querySelectorAll<HTMLButtonElement>('.minis button');
   minis.forEach((b) => b.addEventListener('click', () => { grande.src = b.dataset.src!; grande.alt = b.dataset.alt!; minis.forEach((m) => m.setAttribute('aria-pressed', String(m === b))); }));
@@ -42,6 +58,11 @@ const datos = {
   fieldset { display: flex; justify-content: center; align-items: center; gap: 26px; flex-wrap: wrap; margin: 28px 0 0; padding: 14px; border: 1px solid #000; } legend { margin: auto; padding: 0 10px; font-weight: 700; } fieldset img { height: 32px; width: auto; }
   .minis { display: flex; gap: 12px; margin-top: 14px; } .minis button { padding: 4px; border: 1px solid var(--borde); } .minis [aria-pressed='true'] { border-color: var(--oro-oscuro); }
   .descripcion { margin-top: 50px; padding-top: 10px; border-top: 1px solid var(--borde); } .sellos { display: flex; flex-wrap: wrap; gap: 10px; padding: 0; list-style: none; } .sellos li { padding: 7px 14px; border: 1px solid var(--oro); font: 500 .88rem Poppins, sans-serif; }
+  .puntos { margin: 18px 0; padding: 0; list-style: none; } .puntos li { padding: 4px 0 4px 26px; position: relative; } .puntos li::before { content: '✓'; position: absolute; left: 0; color: var(--oro-oscuro); font-weight: 700; }
+  .preg { border-bottom: 1px solid var(--borde); } .preg summary { padding: 14px 0; cursor: pointer; font: 500 1rem Poppins, sans-serif; } .preg p { margin-top: 0; }
+  .pareja { grid-template-columns: repeat(2, minmax(0, 340px)); justify-content: center; }
+  .comprar-fijo { display: none; }
+  @media (max-width: 800px) { .pareja { grid-template-columns: minmax(0, 1fr); } .comprar-fijo { position: fixed; inset: auto 0 0; z-index: 16; display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 10px 18px calc(10px + env(safe-area-inset-bottom)); background: #fff; border-top: 1px solid var(--borde); box-shadow: 0 -4px 20px #0002; } .comprar-fijo strong { display: block; } .comprar-fijo span { line-height: 1.25; } :global(.con-barra .flotante) { display: none; } }
   .rel { font: 900 1.4rem Raleway, sans-serif; margin: 60px 0 30px; }
   @media (max-width: 800px) { .ficha { grid-template-columns: 1fr; gap: 26px; } }
 </style>

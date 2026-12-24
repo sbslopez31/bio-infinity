@@ -1,5 +1,5 @@
 ---
-import { pesos, type Producto } from '../data/tienda';
+import { ahorroKit, pesos, type Producto } from '../data/tienda';
 const { p } = Astro.props as { p: Producto };
 ---
 <article class="tarjeta">
@@ -7,6 +7,6 @@ const { p } = Astro.props as { p: Producto };
     <img src={p.imagenes[0].src} alt={p.imagenes[0].alt} width="1000" height="1000" loading="lazy" />
     <h3>{p.nombre}</h3>
   </a>
-  <p><strong>{pesos(p.precio)}</strong><span>Envío gratis</span></p>
-  <button type="button" class="boton" data-agregar={p.slug} aria-label={`Añadir ${p.nombre} al carrito`}>Añadir al carrito</button>
+  <p><strong>{pesos(p.precio)}</strong><span>Envío gratis</span>{p.slug === 'kit-bio-infinity' && <span class="ahorro">Ahorras {pesos(ahorroKit)}</span>}</p>
+  <button type="button" class="boton" data-agregar={p.slug}>Añadir al carrito<span class="oculto">: {p.nombre}</span></button>
 </article>

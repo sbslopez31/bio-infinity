@@ -1,5 +1,6 @@
 // Carrito guardado en el navegador del cliente: { slug: cantidad }.
 import { productos, pesos } from '../data/tienda';
+import { evento } from './medicion';
 
 const CLAVE = 'bio-carrito';
 const MAX = 20;
@@ -58,9 +59,16 @@ export function iniciar() {
     if (agregar) {
       const campo = document.querySelector<HTMLInputElement>('#cantidad');
       const n = agregar.hasAttribute('data-usa-cantidad') && campo ? Math.max(1, Number(campo.value) || 1) : 1;
-      sumar(agregar.dataset.agregar!, n);
+      const slug = agregar.dataset.agregar!;
+      sumar(slug, n);
+      evento('carrito', { valor: (productos.find((p) => p.slug === slug)?.precio || 0) * n, productos: [slug] });
       if (panel && !panel.open) panel.showModal();
-    } else if (fij) fijar(fij.dataset.fijar!, Number(fij.dataset.n));
+    } else if (fij) {
+      // La lista se vuelve a dibujar: se devuelve el foco al mismo botón para quien usa teclado.
+      const lista = fij.closest('[data-carrito-lista]'), n = [...(lista?.querySelectorAll('[data-fijar]') || [])].indexOf(fij);
+      fijar(fij.dataset.fijar!, Number(fij.dataset.n));
+      (lista?.querySelectorAll<HTMLElement>('[data-fijar]')[n] || lista?.querySelector<HTMLElement>('a'))?.focus();
+    }
     else if (el.closest('[data-abrir-carrito]')) panel?.showModal();
     else if (el.closest('[data-cerrar-carrito]') || el === panel) panel?.close();
   });

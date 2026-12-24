@@ -7,10 +7,10 @@ import '@fontsource/raleway/latin-600.css';
 import '@fontsource/raleway/latin-900.css';
 import '../styles/global.css';
 import Icono from '../components/Icono.astro';
-import { negocio, productos, wa } from '../data/tienda';
+import { medicion, negocio, productos, wa } from '../data/tienda';
 
-interface Props { titulo: string; descripcion: string; imagen?: string; datos?: object; noindex?: boolean; crema?: boolean }
-const { titulo, descripcion, imagen = '/img/compartir.jpg', datos, noindex, crema } = Astro.props;
+interface Props { titulo: string; descripcion: string; imagen?: string; datos?: object; noindex?: boolean; crema?: boolean; producto?: string; simple?: boolean; sinFlotante?: boolean }
+const { titulo, descripcion, imagen = '/img/compartir.jpg', datos, noindex, crema, producto, simple, sinFlotante } = Astro.props;
 const url = new URL(Astro.url.pathname, Astro.site).href;
 const menu = [['Inicio', '/'], ['Productos', '/productos/'], ['Bio Diet', '/biodiet/'], ['Nosotros', '/nosotros/'], ['Contacto', '/contacto/']];
 const actual = (h: string) => (h === '/' ? Astro.url.pathname === '/' : Astro.url.pathname.startsWith(h) || (h === '/productos/' && Astro.url.pathname.startsWith('/producto/')));
@@ -24,6 +24,7 @@ const actual = (h: string) => (h === '/' ? Astro.url.pathname === '/' : Astro.ur
     <meta name="description" content={descripcion} />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={url} />}
     <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
     <meta name="theme-color" content="#000000" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={negocio.nombre} />
@@ -35,18 +36,18 @@ const actual = (h: string) => (h === '/' ? Astro.url.pathname === '/' : Astro.ur
     <meta name="twitter:card" content="summary_large_image" />
     {datos && <script type="application/ld+json" is:inline set:html={JSON.stringify(datos).replace(/</g, '\\u003c')} />}
   </head>
-  <body>
+  <body data-producto={producto} class:list={{ simple }}>
     <a class="saltar" href="#contenido">Ir al contenido</a>
     <header class="cabecera">
       <div class="cabecera-in">
         <a href="/" class="logo"><img src="/img/logo.webp" alt="Bio Infinity, inicio" width="420" height="124" /></a>
-        <nav id="menu" aria-label="Principal">
+        {!simple && <nav id="menu" aria-label="Principal">
           {menu.map(([t, h]) => <a href={h} aria-current={actual(h) ? 'page' : undefined}>{t}</a>)}
-        </nav>
+        </nav>}
         <div class="acciones">
           <a href={negocio.instagram} target="_blank" rel="noopener" aria-label="Instagram"><Icono n="instagram" /></a>
-          <button type="button" data-abrir-carrito class="bolsa" aria-label="Abrir carrito"><Icono n="bolsa" /><span class="numero" data-carrito-numero>0</span></button>
-          <button type="button" class="hamburguesa" aria-expanded="false" aria-controls="menu" aria-label="Menú"><Icono n="menu" /></button>
+          <button type="button" data-abrir-carrito class="bolsa"><Icono n="bolsa" /><span class="oculto">Abrir carrito, productos: </span><span class="numero" data-carrito-numero>0</span></button>
+          {!simple && <button type="button" class="hamburguesa" aria-expanded="false" aria-controls="menu" aria-label="Menú"><Icono n="menu" /></button>}
         </div>
       </div>
     </header>
@@ -54,21 +55,28 @@ const actual = (h: string) => (h === '/' ? Astro.url.pathname === '/' : Astro.ur
     <main id="contenido" class:list={{ crema }}><slot /></main>
 
     <footer class="pie">
-      <div class="ancho ayuda">
+      {!simple && <div class="ancho ayuda">
         <div><h2 class="grande">¿Tienes preguntas?</h2><a class="boton" href={wa('Hola, tengo una pregunta sobre sus productos.')} target="_blank" rel="noopener">Escríbenos</a></div>
         <div><h3>Rastrea tu pedido</h3><p>Te enviaremos tu número de pedido y de guía para que puedas rastrearlo.</p><a class="enlace" href={wa('Hola, quiero saber la guía de mi pedido.')} target="_blank" rel="noopener">Pregunta por tu guía</a></div>
         <div><h3>Políticas y envíos</h3><p>Conoce nuestros tiempos de envío, pagos, reembolsos e información importante.</p><a class="enlace" href="/politicas/">Ver todo</a></div>
-      </div>
-      <div class="ancho columnas">
+      </div>}
+      {!simple && <div class="ancho columnas">
         <div><h3>Productos</h3>{productos.map((p) => <a href={`/producto/${p.slug}/`}>{p.corto}</a>)}</div>
         <div><h3>Menú</h3><a href="/nosotros/">Nosotros</a><a href="/productos/">Productos</a><a href="/biodiet/">Bio Diet</a><a href="/contacto/">Contacto</a></div>
         <div><h3>Contáctanos</h3><a href={`tel:+${negocio.whatsapp}`}>{negocio.telefono}</a><span>{negocio.ciudad}</span><a href={`mailto:${negocio.email}`}>{negocio.email}</a><a href={negocio.instagram} target="_blank" rel="noopener">Instagram</a></div>
         <div><h3>Noticias y descuentos</h3><p>Recibe novedades y promociones directamente en tu WhatsApp.</p><a class="boton" href={wa('Hola, quiero recibir noticias y descuentos de Bio Infinity.')} target="_blank" rel="noopener">Suscribirme</a></div>
-      </div>
-      <p class="copia">Los productos de esta tienda son suplementos dietarios, no son medicamentos y no suplen una alimentación equilibrada.<br />Copyright © {new Date().getFullYear()} Productos Bio Infinity · By: SBS</p>
+      </div>}
+      <p class="copia">Los productos de esta tienda son suplementos dietarios, no son medicamentos y no suplen una alimentación equilibrada.<br />Copyright © {new Date().getFullYear()} Productos Bio Infinity · By: SBS · <a href="/politicas/">Políticas y privacidad</a></p>
     </footer>
 
-    <a class="flotante" href={wa('Hola, necesito ayuda.')} target="_blank" rel="noopener" aria-label="¿Necesitas ayuda? Escríbenos por WhatsApp"><Icono n="whatsapp" /></a>
+    {!simple && !sinFlotante && <aside aria-label="Ayuda"><a class="flotante" href={wa('Hola, necesito ayuda.')} target="_blank" rel="noopener" aria-label="¿Necesitas ayuda? Escríbenos por WhatsApp"><Icono n="whatsapp" /></a></aside>}
+
+    {(medicion.metaPixel || medicion.ga4) && (
+      <div id="cookies" role="region" aria-label="Aviso de medición" hidden>
+        <p>¿Nos permites medir tu visita con Meta y Google para mejorar la página y los anuncios? <a href="/politicas/#privacidad">Más información</a></p>
+        <div><button type="button" class="boton" data-permitir="si">Aceptar</button><button type="button" class="boton claro" data-permitir="no">Rechazar</button></div>
+      </div>
+    )}
 
     <dialog id="carrito" aria-labelledby="carrito-titulo">
       <div class="panel">
@@ -84,10 +92,17 @@ const actual = (h: string) => (h === '/' ? Astro.url.pathname === '/' : Astro.ur
     </dialog>
     <script>
       import { iniciar } from '../scripts/carrito';
+      import { iniciarMedicion } from '../scripts/medicion';
+      iniciarMedicion();
       iniciar();
-      const b = document.querySelector<HTMLButtonElement>('.hamburguesa')!;
-      const cambiar = (abierto: boolean) => { document.body.classList.toggle('menu-abierto', abierto); b.setAttribute('aria-expanded', String(abierto)); };
-      b.addEventListener('click', () => cambiar(!document.body.classList.contains('menu-abierto')));
+      const b = document.querySelector<HTMLButtonElement>('.hamburguesa');
+      const cambiar = (abierto: boolean) => { document.body.classList.toggle('menu-abierto', abierto); b?.setAttribute('aria-expanded', String(abierto)); };
+      document.addEventListener('click', (e) => { if (!(e.target as HTMLElement).closest('.cabecera')) cambiar(false); });
+      // En el celular, el botón de WhatsApp se aparta al bajar para no tapar el contenido.
+      const flota = document.querySelector('.flotante');
+      let antes = scrollY;
+      if (flota) addEventListener('scroll', () => { if (Math.abs(scrollY - antes) > 8) { flota.classList.toggle('aparte', scrollY > antes && scrollY > 80); antes = scrollY; } }, { passive: true });
+      b?.addEventListener('click', () => cambiar(!document.body.classList.contains('menu-abierto')));
       document.addEventListener('keydown', (e) => { if (e.key === 'Escape') cambiar(false); });
     </script>
   </body>

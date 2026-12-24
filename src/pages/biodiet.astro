@@ -1,21 +1,49 @@
 ---
-// Los PDF del protocolo son solo para clientes: no se publican en este sitio.
+// Guía exclusiva para clientes. El contenido va cifrado y solo se abre con el código de cliente.
+// El original está en privado/ (no se sube a GitHub). Para actualizarlo: node scripts/cifrar-biodiet.mjs
 import Base from '../layouts/Base.astro';
+import cifrado from '../data/biodiet.cifrado.json';
 import { wa } from '../data/tienda';
+import '../styles/biodiet.css';
+const pestanas = [['hoy', 'Hoy'], ['menu', 'Menú'], ['alimentos', 'Alimentos'], ['entrenar', 'Entrenar'], ['recetas', 'Recetas'], ['compras', 'Compras'], ['guia', 'Ayuda']];
+const incluye = [
+  ['📅', 'Tu día a día', 'Marca comidas, agua y avance, un día a la vez.'],
+  ['🥗', 'Menú de 7 días', 'Con porciones y platos que puedes cambiar.'],
+  ['🔎', 'Buscador de alimentos', 'Escribe un alimento y mira si va con tu plan.'],
+  ['💪', '5 rutinas en casa', 'Marca tus series, con temporizador de descanso.'],
+  ['👩‍🍳', 'Recetas fáciles', 'Ensaladas completas paso a paso.'],
+  ['🛒', 'Lista de compras', 'Se arma sola con el menú que elijas.'],
+];
 ---
-<Base titulo="Bio Diet – Productos Bio Infinity" descripcion="Bio Diet: protocolo de alimentación y plan de entrenamiento en casa para clientes de Bio Infinity.">
-  <div class="ancho seccion">
-    <h1 class="titulo">Bio Diet</h1>
-    <p class="entrada">Material de acompañamiento exclusivo para clientes de Bio Infinity.</p>
-    <div class="guias">
-      <article><h2>Protocolo Bio Diet</h2><p>El manual del programa, con ejemplos de menús, recetas y consejos para tu proceso.</p></article>
-      <article><h2>Entrenamiento físico Bio Diet</h2><p>Cinco rutinas diferentes para entrenar en casa y acompañar tu plan de alimentación.</p></article>
-    </div>
-    <div class="pedir"><h2>¿Ya eres cliente?</h2><p>Escríbenos con tu número de pedido y te enviamos las guías.</p><a class="boton" href={wa('Hola, soy cliente y quiero recibir las guías Bio Diet. Mi número de pedido es: ')} target="_blank" rel="noopener">Solicitar mis guías</a> <a class="boton" href="/productos/">Ver productos</a></div>
-    <p class="nota centro">Consulta con un profesional de la salud antes de iniciar un plan de alimentación o ejercicio.</p>
+<Base sinFlotante titulo="Bio Diet – Guía exclusiva para clientes Bio Infinity" descripcion="Bio Diet: guía interactiva de alimentación y entrenamiento en casa, un extra exclusivo para clientes de Bio Infinity.">
+  <div id="publica">
+    <section class="bd-hero">
+      <div class="ancho">
+        <div>
+          <p class="etiqueta">Exclusivo para clientes BIO</p>
+          <h1>Bio Diet</h1>
+          <p class="sub">Tu guía interactiva de alimentación y entrenamiento en casa. Un extra incluido por ser parte de Bio Infinity.</p>
+          <a class="enlace-claro" href="/productos/">¿Aún no eres cliente? Conoce los productos</a>
+        </div>
+        <form id="acceso">
+          <h2>Entra con tu código</h2>
+          <div class="campo"><label for="codigo">Código de cliente</label><input id="codigo" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="BIO-XXXX-XXXX-XXXX-XXXX" aria-describedby="error" required /></div>
+          <label class="recordar"><input id="recordar" type="checkbox" /> Recordar en este dispositivo</label>
+          <p id="error" role="alert"></p>
+          <button class="boton ancho-total">Entrar a mi guía</button>
+          <a class="enlace" href={wa('Hola, soy cliente y quiero mi código de Bio Diet. Mi número de pedido es: ')} target="_blank" rel="noopener">Pedir mi código por WhatsApp</a>
+        </form>
+      </div>
+    </section>
+    <section class="ancho seccion"><h2 class="titulo">Qué encuentras adentro</h2><div class="incluye">{incluye.map(([i, t, d]) => <article><span aria-hidden="true">{i}</span><h3>{t}</h3><p>{d}</p></article>)}</div><p class="nota centro">Consulta con tu médico antes de iniciar un plan de alimentación o ejercicio.</p></section>
   </div>
+  <div id="guia" hidden>
+    <div class="bd-top"><div class="ancho"><div><p class="etiqueta">Clientes BIO</p><h1>Mi Bio Diet</h1></div><button type="button" data-salir>Salir</button></div></div>
+    <div class="bd-tabs"><div class="ancho" role="tablist" aria-label="Secciones de Bio Diet">{pestanas.map(([id, t]) => <button type="button" role="tab" id={`tab-${id}`} data-tab={id} aria-controls="vista">{t}</button>)}</div></div>
+    <div id="vista" class="ancho" role="tabpanel"></div>
+  </div>
+  <script type="application/json" id="cifrado" is:inline set:html={JSON.stringify(cifrado)} />
 </Base>
-<style>
-  .entrada, .pedir, .centro { text-align: center; } .guias { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin: 40px 0; } article { padding: clamp(26px, 5vw, 54px); background: #000; color: #fff; border-bottom: 4px solid var(--oro); } article h2 { color: #cfab60; } article p { margin: 0; }
-  .pedir { padding: 20px 0 30px; } .pedir .boton { margin: 5px; } @media (max-width: 800px) { .guias { grid-template-columns: 1fr; } }
-</style>
+<script>
+  import '../scripts/biodiet';
+</script>

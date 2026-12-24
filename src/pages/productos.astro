@@ -1,8 +1,23 @@
 ---
 import Base from '../layouts/Base.astro';
 import Tarjeta from '../components/Tarjeta.astro';
-import { productos } from '../data/tienda';
+import '../styles/explorador.css';
+import { pesos, productos } from '../data/tienda';
+const filas = [
+  ['Formato', 'Gotas sublinguales', 'Tabletas efervescentes', 'Los dos'],
+  ['Contiene', 'Vitaminas B2, B5, B6 y B12, y extractos botánicos', 'Hidrógeno molecular y magnesio', 'Todo lo anterior'],
+  ['Cómo se toma', '10 gotas antes de cada comida principal', '1 tableta en un vaso de agua', 'La tableta en la mañana y las gotas antes de comer'],
+];
 ---
-<Base crema titulo="Productos – Bio Infinity" descripcion="Compra Complex Bio Infinity, Essential H2 y el Kit Bio Infinity. Pago por Bancolombia, Nequi, DaviPlata o Bre-B y envío gratis a toda Colombia.">
-  <div class="ancho hoja"><h1 class="titulo">Productos</h1><div class="rejilla">{productos.map((p) => <Tarjeta p={p} />)}</div></div>
+<Base crema titulo="Comprar Complex, Essential H2 y Kit – Bio Infinity" descripcion="Compra Complex Bio Infinity, Essential H2 y el Kit Bio Infinity. Pago por Bancolombia, Nequi, DaviPlata o Bre-B y envío gratis a toda Colombia.">
+  <div class="ancho hoja"><h1 class="titulo">Productos</h1><h2 class="oculto">Catálogo</h2><div class="rejilla">{productos.map((p) => <Tarjeta p={p} />)}</div>
+    <h2 class="titulo" style="margin-top:90px">¿Cuál va contigo?</h2>
+    <p class="desliza">Desliza la tabla para comparar →</p>
+    <div class="tabla-comp" tabindex="0" role="region" aria-label="Comparación de productos"><table>
+      <thead><tr><th scope="col"><span class="oculto">Característica</span></th>{productos.map((p) => <th scope="col"><img src={p.imagenes[0].src} alt="" width="1000" height="1000" loading="lazy" />{p.corto}</th>)}</tr></thead>
+      <tbody>{filas.map(([t, ...v]) => <tr><th scope="row">{t}</th>{v.map((x) => <td>{x}</td>)}</tr>)}
+        <tr><th scope="row">Precio</th>{productos.map((p) => <td><strong>{pesos(p.precio)}</strong></td>)}</tr>
+        <tr><th scope="row"><span class="oculto">Enlace</span></th>{productos.map((p) => <td><a class="enlace" href={`/producto/${p.slug}/#explorar`}>Explorar {p.corto}</a></td>)}</tr></tbody>
+    </table></div>
+  </div>
 </Base>

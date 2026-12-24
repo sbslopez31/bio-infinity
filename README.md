@@ -19,3 +19,13 @@ Los PDF de Bio Diet son solo para clientes y no deben ponerse en `public/`.
 
 Cada cambio en `main` se publica en https://sbslopez31.github.io/bio-infinity/ (no se indexa en Google).
 `scripts/vista-previa.mjs` ajusta las direcciones para GitHub Pages; no se usa para el hosting definitivo.
+
+## Bio Diet (solo clientes)
+
+El contenido de `/biodiet/` se publica cifrado en `src/data/biodiet.cifrado.json` y se abre con el código de cliente.
+El original (`privado/biodiet.json`) y el código (`privado/codigo.txt`) no se suben a GitHub.
+
+- Cambiar el contenido: edita `privado/biodiet.json` y ejecuta `node scripts/cifrar-biodiet.mjs`.
+- Cambiar el código: `node scripts/cifrar-biodiet.mjs --nuevo`. El anterior deja de servir en la versión publicada.
+
+Los ingredientes y datos interactivos de los productos están en `src/data/explorador.ts`.

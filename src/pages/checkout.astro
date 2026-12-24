@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import { cuentas, negocio } from '../data/tienda';
 const deptos = ['Amazonas','Antioquia','Arauca','Atlántico','Bogotá D.C.','Bolívar','Boyacá','Caldas','Caquetá','Casanare','Cauca','Cesar','Chocó','Córdoba','Cundinamarca','Guainía','Guaviare','Huila','La Guajira','Magdalena','Meta','Nariño','Norte de Santander','Putumayo','Quindío','Risaralda','San Andrés y Providencia','Santander','Sucre','Tolima','Valle del Cauca','Vaupés','Vichada'];
 ---
-<Base crema noindex titulo="Finalizar compra – Productos Bio Infinity" descripcion="Completa los datos de envío de tu pedido.">
+<Base crema noindex sinFlotante titulo="Finalizar compra – Productos Bio Infinity" descripcion="Completa los datos de envío de tu pedido.">
   <div class="ancho hoja">
     <h1>Finalizar compra</h1>
     <div data-carrito-vacio><p>Tu carrito está vacío.</p><a class="boton" href="/productos/">Ver productos</a></div>
@@ -20,7 +20,7 @@ const deptos = ['Amazonas','Antioquia','Arauca','Atlántico','Bogotá D.C.','Bol
         <div class="campo"><label for="notas">Notas (opcional)</label><textarea id="notas" name="notas" rows="2"></textarea></div>
         <h2>2. Envía tu pedido</h2>
         <button class="boton ancho-total">Enviar pedido por WhatsApp</button>
-        <p class="nota">Se abrirá WhatsApp con tu pedido escrito. Envía el mensaje para confirmarlo. Tus datos no se guardan en esta página.</p>
+        <p class="nota">Se abrirá WhatsApp con tu pedido escrito. Envía el mensaje para confirmarlo. Tus datos no se guardan en esta página. <a href="/politicas/#privacidad">Privacidad</a></p>
       </form>
       <div>
         <h2>Tu pedido</h2><ul data-carrito-lista class="lista"></ul><p class="nota">Envío gratis</p><p class="suma"><span>Total</span><strong data-carrito-total></strong></p>
@@ -33,6 +33,8 @@ const deptos = ['Amazonas','Antioquia','Arauca','Atlántico','Bogotá D.C.','Bol
 <script>
   import { lineas, total } from '../scripts/carrito';
   import { pesos } from '../data/tienda';
+  import { evento, origen } from '../scripts/medicion';
+  if (lineas().length) evento('pago', { valor: total(), productos: lineas().map((l) => l.slug) });
   const f = document.querySelector<HTMLFormElement>('#pedido')!;
   f.addEventListener('submit', (e) => {
     e.preventDefault();
@@ -41,7 +43,8 @@ const deptos = ['Amazonas','Antioquia','Arauca','Atlántico','Bogotá D.C.','Bol
     const ahora = new Date();
     const ref = 'BIO-' + [ahora.getMonth() + 1, ahora.getDate(), ahora.getHours(), ahora.getMinutes(), ahora.getSeconds()].map((n) => String(n).padStart(2, '0')).join('');
     const texto = [`Hola, quiero hacer este pedido:`, `*Pedido ${ref}*`, '', ...lineas().map((l) => `• ${l.cantidad} x ${l.nombre}: ${pesos(l.precio * l.cantidad)}`), 'Envío: gratis', `*Total: ${pesos(total())}*`, '',
-      `Nombre: ${d('nombre')}`, `Celular: ${d('telefono')}`, `Dirección: ${d('direccion')}, ${d('ciudad')}, ${d('departamento')}`, ...(d('notas') ? [`Notas: ${d('notas')}`] : []), '', 'Enviaré el soporte de pago por este chat.'].join('\n');
+      `Nombre: ${d('nombre')}`, `Celular: ${d('telefono')}`, `Dirección: ${d('direccion')}, ${d('ciudad')}, ${d('departamento')}`, ...(d('notas') ? [`Notas: ${d('notas')}`] : []), '', 'Enviaré el soporte de pago por este chat.', ...(origen() ? [`(Origen: ${origen()})`] : [])].join('\n');
+    evento('pedido', { valor: total(), productos: lineas().map((l) => l.slug) });
     window.open(`https://wa.me/${f.dataset.wa}?text=${encodeURIComponent(texto)}`, '_blank', 'noopener');
   });
   document.querySelectorAll<HTMLButtonElement>('[data-copiar]').forEach((b) => b.addEventListener('click', async () => {

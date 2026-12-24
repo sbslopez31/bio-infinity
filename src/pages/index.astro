@@ -11,18 +11,20 @@ const ciencia = [
   ['naturales', 'Ingredientes naturales', 'Frutas y plantas en un laboratorio'],
   ['gmp-foto', 'Certificación GMP', 'Sello GMP sobre una mesa de laboratorio'],
 ];
+// Fragmentos textuales de los testimonios originales. "[…]" marca lo omitido.
 const testimonios = [
-  ['Daniela Ovalle', '¡Increíble la diferencia con el Kit Bio Infinity! Llevaba meses luchando con la energía y los antojos. Desde que empecé, me siento con el triple de vitalidad para mi día a día y por fin estoy viendo resultados en la báscula. ¡Súper recomendado!'],
-  ['Juana Lopez', 'Después de los 40, la recuperación es un reto. El Essential H2 ha sido mi aliado. Me siento menos cansada, duermo mejor y mi piel se ve más luminosa. Es como si mi cuerpo se hubiera reiniciado. ¡Es una maravilla!'],
-  ['Karina Fernandez', 'El Complex Bio Infinity es una joya. Antes vivía con ansiedad por la comida, ¡y ni hablar de los bajones de energía! Ahora me siento mucho más enfocada en el trabajo y la diferencia en mi estado de ánimo es enorme. ¡Gracias, Bio Infinity!'],
-  ['Adriana Ortiz', 'Siempre he cuidado mi salud, pero el Kit Bio Infinity llevó mi bienestar a otro nivel. El Complex me ayudó a deshacerme de esos kilitos de más que no quería, y el H2 me da una sensación de vitalidad y juventud que no sentía hace años. ¡Ya no los cambio por nada!'],
+  ['Daniela Ovalle', '¡Increíble la diferencia con el Kit Bio Infinity! […] ¡Súper recomendado!'],
+  ['Juana Lopez', '[…] El Essential H2 ha sido mi aliado. […] ¡Es una maravilla!'],
+  ['Karina Fernandez', 'El Complex Bio Infinity es una joya. […] ¡Gracias, Bio Infinity!'],
+  ['Adriana Ortiz', '[…] ¡Ya no los cambio por nada!'],
 ];
-const datos = { '@context': 'https://schema.org', '@type': 'Organization', name: negocio.nombre, url: Astro.site!.href, logo: new URL('/img/logo.webp', Astro.site).href, email: negocio.email, telephone: '+' + negocio.whatsapp, sameAs: [negocio.instagram] };
+const empresa = { '@type': 'Organization', name: negocio.nombre, url: Astro.site!.href, logo: new URL('/img/logo.webp', Astro.site).href, email: negocio.email, telephone: '+' + negocio.whatsapp, sameAs: [negocio.instagram] };
+const datos = { '@context': 'https://schema.org', '@graph': [empresa, { '@type': 'WebSite', name: negocio.nombre, url: Astro.site!.href, inLanguage: 'es-CO' }] };
 ---
 <Base titulo="Productos Bio Infinity – Suplementos dietarios en Colombia" descripcion="Complex Bio Infinity y Essential H2: suplementos dietarios elaborados en EE. UU. con ingredientes naturales. Compra en línea con envío gratis a toda Colombia." datos={datos}>
   <Comparador />
   <section class="ancho seccion"><h2 class="titulo">Nuestros productos</h2><div class="rejilla">{productos.map((p) => <Tarjeta p={p} />)}</div></section>
-  <section class="ancho dos franja"><p>Todos nuestros productos son producidos con fórmulas científicamente comprobadas, elaborados en EE. UU., y han ayudado a miles de personas año tras año a lograr sus objetivos y metas.</p><Atributos /></section>
+  <section class="ancho dos franja"><p>Suplementos dietarios elaborados en Estados Unidos, con envío gratis a toda Colombia y atención personalizada por WhatsApp.</p><Atributos /></section>
   <section class="ancho seccion">
     <h2 class="titulo">Ciencia de vanguardia a tu alcance</h2>
     <div class="ciencia">

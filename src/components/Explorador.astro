@@ -1,0 +1,50 @@
+---
+// Experiencia interactiva por producto: burbujas (Complex), vaso efervescente (H2) y día con el kit.
+import { datosH2, diaKit, grupos, ingredientes } from '../data/explorador';
+import '../styles/explorador.css';
+const { slug } = Astro.props as { slug: string };
+const lugar = (i: number) => { const a = (i / ingredientes.length) * 2 * Math.PI - Math.PI / 2; return `left:${(50 + 41 * Math.cos(a)).toFixed(1)}%;top:${(50 + 41 * Math.sin(a)).toFixed(1)}%;--r:${(i % 5) * -0.9}s`; };
+---
+{slug === 'complex' && (
+  <section class="expl" id="explorar" aria-labelledby="expl-t">
+    <div class="expl-top"><h2 id="expl-t">¿Qué hay en cada gota?</h2><p>Toca una burbuja y descubre el ingrediente.</p></div>
+    <div class="filtros" role="group" aria-label="Filtrar ingredientes">{grupos.map(([g, t]) => <button type="button" data-grupo={g} aria-pressed={g === 'todos' ? 'true' : 'false'}>{t}</button>)}</div>
+    <div class="orbita-caja">
+      <div class="orbita">
+        <img src="/img/complex.webp" alt="" width="1000" height="1000" loading="lazy" />
+        {ingredientes.map((x, i) => <button type="button" class={`burbuja ${x.g}`} style={lugar(i)} data-i={i} data-g={x.g} aria-pressed={i === 0 ? 'true' : 'false'}><span aria-hidden="true">{x.e}</span><b>{x.n}</b></button>)}
+      </div>
+      <div class="fichas" aria-live="polite">
+        {ingredientes.map((x, i) => <article data-ficha={i} hidden={i !== 0}><span class={`emoji ${x.g}`} aria-hidden="true">{x.e}</span><h3>{x.n}</h3><p>{x.q}</p>{x.f && <p class="funcion">{x.f}</p>}<p class="dato"><b>¿Sabías que…?</b> {x.d}</p></article>)}
+        <div class="expl-pie"><button type="button" class="boton" data-sigue>Siguiente ingrediente</button><p><b data-vistos>1</b> de {ingredientes.length} descubiertos</p></div>
+      </div>
+    </div>
+    <p class="nota">También contiene toronja, astrágalo, stevia y xilitol, entre otros. Las funciones descritas corresponden a cada vitamina, no al producto.</p>
+  </section>
+)}
+{slug === 'h2' && (
+  <section class="expl" id="explorar" aria-labelledby="expl-t">
+    <div class="expl-top"><h2 id="expl-t">Mira cómo despierta tu agua</h2><p>Suelta la tableta y observa lo que pasa en un minuto.</p></div>
+    <div class="vaso-caja">
+      <div class="vaso-zona"><div class="tableta" aria-hidden="true"></div><div class="vaso" aria-hidden="true"><div class="agua"></div></div><button type="button" class="boton" data-soltar>Soltar la tableta</button><p class="crono" aria-live="polite" data-crono>Lista para usar</p></div>
+      <div>
+        <ol class="fases"><li data-fase="0"><b>Suelta</b>1 tableta en un vaso de agua de 350 a 450 ml.</li><li data-fase="1"><b>Espera</b>Miles de burbujas liberan el hidrógeno durante cerca de 1 minuto.</li><li data-fase="2"><b>Bebe</b>Tómatela de inmediato, antes de que se disipe.</li></ol>
+        <div class="voltear">{datosH2.map(([n, t, d]) => <button type="button" aria-expanded="false"><span class="frente"><b>{n}</b>{t}<small>Toca para ver</small></span><span class="reverso">{d}</span></button>)}</div>
+      </div>
+    </div>
+    <p class="nota">Animación acelerada. La función del magnesio corresponde al mineral, no al producto.</p>
+  </section>
+)}
+{slug === 'kit-bio-infinity' && (
+  <section class="expl" id="explorar" aria-labelledby="expl-t">
+    <div class="expl-top"><h2 id="expl-t">Un día con tu kit</h2><p>Recorre el día y mira qué tomar en cada momento.</p></div>
+    <div class="dia-kit" style={`--cielo:${diaKit[0].c}`}>
+      <div class="horas" role="group" aria-label="Momentos del día">{diaKit.map((x, i) => <button type="button" data-hora={i} data-cielo={x.c} aria-pressed={i === 0 ? 'true' : 'false'}><span aria-hidden="true">{x.e}</span>{x.h}</button>)}</div>
+      <div aria-live="polite">{diaKit.map((x, i) => <article data-momento={i} hidden={i !== 0}><img src={x.img} alt="" width="1000" height="1000" loading="lazy" /><div><small>{x.h}</small><h3>{x.p}</h3><p>{x.t}</p></div></article>)}</div>
+    </div>
+    <div class="mas-kit"><a href="/producto/complex/#explorar"><b>Descubre qué hay en cada gota</b>Explora los ingredientes de Complex →</a><a href="/producto/h2/#explorar"><b>Mira la tableta en acción</b>Explora Essential H2 →</a></div>
+  </section>
+)}
+<script>
+  import '../scripts/explorador';
+</script>
