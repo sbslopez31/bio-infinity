@@ -80,16 +80,15 @@ export const productos: Producto[] = [
     imagenes: [
       { src: '/img/essential-h2.webp', alt: 'Frasco de Essential H2, tabletas de hidrógeno molecular' },
       { src: '/img/h2-vaso.webp', alt: 'Essential H2 junto a un vaso de agua con la tableta disuelta' },
-      { src: '/img/h2-caja.webp', alt: 'Caja y frasco de Essential H2' },
-      { src: '/img/h2-frascos.webp', alt: 'Tres caras del frasco de Essential H2 con la información nutricional' },
     ],
-    resumen: 'Tabletas efervescentes de hidrógeno molecular con magnesio para preparar agua hidrogenada, sin sabor. Suplemento dietario con envío gratis en Colombia.',
+    resumen: '30 tabletas efervescentes de hidrógeno molecular con magnesio para preparar agua hidrogenada, sin sabor. Suplemento dietario con envío gratis en Colombia.',
     lema: 'Agua con hidrógeno molecular, en una tableta efervescente.',
-    puntos: ['Tabletas efervescentes', 'Se disuelve en cerca de 1 minuto', 'Sin sabor', 'Tecnología de nanoburbujas, 10 PPM'],
+    puntos: ['Frasco con 30 tabletas efervescentes', 'Se disuelve en cerca de 1 minuto', 'Sin sabor', 'Tecnología de nanoburbujas, 10 PPM'],
     intro: `<p><strong>Essential H2</strong> es un suplemento dietario en tabletas efervescentes que liberan hidrógeno molecular (H₂) al disolverse. Con una tableta preparas un vaso de agua hidrogenada en cerca de un minuto.</p>
 <p>Su tecnología de nanoburbujas alcanza una concentración de 10 PPM (partes por millón). No tiene sabor, así que puedes tomarlo en tu vaso de agua de siempre.</p>`,
     descripcion: `<h2>Características</h2>
 <ul>
+<li><strong>Contenido:</strong> 30 tabletas efervescentes; cada una prepara un vaso de agua.</li>
 <li><strong>Concentración:</strong> 10 PPM de hidrógeno molecular.</li>
 <li><strong>Magnesio:</strong> 80 mg por tableta.</li>
 <li><strong>Tecnología de nanoburbujas:</strong> dispersa el hidrógeno en el agua al disolverse la tableta.</li>
@@ -115,13 +114,13 @@ export const productos: Producto[] = [
     imagenes: [{ src: '/img/kit.webp', alt: 'Kit Bio Infinity: Complex Bio Infinity y Essential H2' }],
     resumen: 'Complex Bio Infinity y Essential H2 juntos: ahorras $ 59.800 frente a comprarlos por separado. Envío gratis en Colombia.',
     lema: 'Los dos productos Bio Infinity, a menor precio.',
-    puntos: ['1 Complex Bio Infinity de 60 ml', '1 Essential H2', 'Ahorras $ 59.800 frente a comprarlos por separado', 'Un solo envío, gratis'],
+    puntos: ['1 Complex Bio Infinity de 60 ml', '1 Essential H2 de 30 tabletas', 'Ahorras $ 59.800 frente a comprarlos por separado', 'Un solo envío, gratis'],
     intro: `<p>El <strong>Kit Bio Infinity</strong> reúne nuestros dos productos: las gotas sublinguales <strong>Complex Bio Infinity</strong> y las tabletas efervescentes <strong>Essential H2</strong>.</p>
 <p>Comprando el kit ahorras <strong>$ 59.800</strong> frente a llevarlos por separado.</p>`,
     descripcion: `<h2>Qué incluye</h2>
 <ul>
 <li><strong><a href="/producto/complex/">Complex Bio Infinity</a>:</strong> gotas con vitaminas B2, B5, B6 y B12 y extractos botánicos.</li>
-<li><strong><a href="/producto/h2/">Essential H2</a>:</strong> tabletas efervescentes de hidrógeno molecular, sin sabor.</li>
+<li><strong><a href="/producto/h2/">Essential H2</a>:</strong> 30 tabletas efervescentes de hidrógeno molecular, sin sabor.</li>
 </ul>
 <h2>Modo de uso</h2>
 <ul>

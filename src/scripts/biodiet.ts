@@ -4,7 +4,7 @@ type Guia = {
   dias: number; aviso: string; momentos: { id: string; t: string; i: string; extra?: [string, number] }[];
   comidas: Record<string, Opcion[]>; semana: number[][]; alimentos: { si: Record<string, string[]>; no: Record<string, string[]> };
   rutinas: { id: string; t: string; d: string; e: string[][] }[]; recetas: { t: string; i: string[]; p: string[]; n: string }[];
-  alto: string[]; guia: string[][];
+  alto: string[]; nota: string; guia: string[][];
 };
 type Dia = { c: string[]; agua: number; gotas: number; rutina: boolean };
 type Estado = { inicio: string; plan: 'base' | 'mas'; menu: number[][]; dias: Record<number, Dia>; compras: string[]; series: Record<string, number>; acepto: boolean };
@@ -50,7 +50,7 @@ const kcalDia = (s: number) => g.momentos.reduce((t, _, m) => t + kcalComida(s, 
 
 // ---- Vistas ----
 const lista = (s: number, m: number) => [...opcion(s, m).p.map((x) => x[0]), ...(e.plan === 'mas' && g.momentos[m].extra ? [`<b>+ ${g.momentos[m].extra![0]}</b>`] : [])].map((x) => `<li>${x}</li>`).join('');
-const planes = () => `<div class="planes" role="group" aria-label="Porciones"><button data-plan="base" aria-pressed="${e.plan === 'base'}">≈ 1.500 kcal</button><button data-plan="mas" aria-pressed="${e.plan === 'mas'}">≈ 1.800 kcal</button></div>`;
+const planes = () => `<div class="planes" role="group" aria-label="Porciones"><button data-plan="base" aria-pressed="${e.plan === 'base'}">≈ 1.500 kcal</button><button data-plan="mas" aria-pressed="${e.plan === 'mas'}">≈ 1.850 kcal</button></div>`;
 const aviso = () => `<p class="aviso"><b>Provisional.</b> ${g.aviso}</p>`;
 
 const vistas: Record<string, () => string> = {
@@ -63,7 +63,7 @@ const vistas: Record<string, () => string> = {
     <h3>Complex <small>10 gotas antes de cada comida principal</small></h3><div class="gotas">${['Desayuno', 'Almuerzo', 'Cena'].map((x, i) => `<button data-gotas="${i + 1}" aria-pressed="${i < d.gotas}">${i < d.gotas ? '✓ ' : ''}${x}</button>`).join('')}</div></div></div>
     <div class="caja"><h3>Comidas del día ${sel}</h3>${g.momentos.map((m, i) => `<label class="comida"><input type="checkbox" data-comida="${m.id}" ${d.c.includes(m.id) ? 'checked' : ''}><span class="emo" aria-hidden="true">${m.i}</span><span><small>${m.t}</small><b>${opcion(s, i).t}</b><ul>${lista(s, i)}</ul></span><em>${kcalComida(s, i)} kcal</em></label>`).join('')}</div>${aviso()}`;
   },
-  menu: () => `<div class="barra"><h2>Menú de la semana</h2>${planes()}</div><p>Toca «Cambiar» para elegir otro plato. El menú se repite cada semana.</p><div class="semana">${e.menu.map((_, s) => `<details ${s === (sel - 1) % 7 ? 'open' : ''}><summary><b>Día ${s + 1}</b><span>≈ ${kcal(kcalDia(s))} kcal</span></summary>${g.momentos.map((m, i) => `<div class="plato"><span class="emo" aria-hidden="true">${m.i}</span><div><small>${m.t} · ${kcalComida(s, i)} kcal</small><b>${opcion(s, i).t}</b><ul>${lista(s, i)}</ul></div><button data-cambiar="${s},${i}" aria-label="Cambiar ${m.t.toLowerCase()} del día ${s + 1}">Cambiar</button></div>`).join('')}</details>`).join('')}</div>${aviso()}`,
+  menu: () => `<div class="barra"><h2>Menú de la semana</h2>${planes()}</div><p>${g.nota}</p><p>Toca «Cambiar» para elegir otro plato. El menú se repite cada semana.</p><div class="semana">${e.menu.map((_, s) => `<details ${s === (sel - 1) % 7 ? 'open' : ''}><summary><b>Día ${s + 1}</b><span>≈ ${kcal(kcalDia(s))} kcal</span></summary>${g.momentos.map((m, i) => `<div class="plato"><span class="emo" aria-hidden="true">${m.i}</span><div><small>${m.t} · ${kcalComida(s, i)} kcal</small><b>${opcion(s, i).t}</b><ul>${lista(s, i)}</ul></div><button data-cambiar="${s},${i}" aria-label="Cambiar ${m.t.toLowerCase()} del día ${s + 1}">Cambiar</button></div>`).join('')}</details>`).join('')}</div>${aviso()}`,
   alimentos: () => `<h2>¿Lo puedo comer?</h2><input type="text" id="buscar" placeholder="Busca un alimento: pollo, arroz, gaseosa…" aria-label="Buscar un alimento" autocomplete="off"><div id="resultado">${alimentos()}</div>`,
   entrenar() {
     const r = g.rutinas.find((x) => x.id === rutina)!, total = r.e.length * 3, van = r.e.reduce((t, _, i) => t + (e.series[r.id + i] || 0), 0);
