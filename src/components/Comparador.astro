@@ -13,8 +13,6 @@
   </div>
   <div class="linea-comp" aria-hidden="true"><span><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M10 5v14l-7-7zM14 5v14l7-7z" /></svg></span></div>
   <input type="range" min="0" max="100" value="50" aria-label="Desliza para comparar los productos" aria-valuetext="Mitad y mitad" />
-  <a class="cta izq" href="/producto/complex/">Ver Complex</a>
-  <a class="cta der" href="/producto/h2/">Ver Essential H2</a>
 </section>
 <script>
   const c = document.querySelector<HTMLElement>('.comp')!;
@@ -28,7 +26,6 @@
   const mover = (e: PointerEvent) => { const q = c.getBoundingClientRect(); poner(((e.clientX - q.left) / q.width) * 100); };
   let activo = false;
   c.addEventListener('pointerdown', (e) => {
-    if ((e.target as HTMLElement).closest('a')) return;
     activo = true; cancelAnimationFrame(anim); c.setPointerCapture(e.pointerId); mover(e);
   });
   c.addEventListener('pointermove', (e) => { if (activo) mover(e); });
@@ -61,12 +58,8 @@
   .linea-comp span { position: absolute; top: 50%; left: 50%; translate: -50% -50%; display: grid; place-items: center; width: 58px; height: 58px; background: #000; color: #fff; border: 2px solid var(--oro); }
   input { position: absolute; inset: auto 0 0; width: 100%; height: 1px; margin: 0; opacity: 0; pointer-events: none; }
   .comp:has(input:focus-visible) .linea-comp span { outline: 3px solid var(--oro); outline-offset: 4px; }
-  .cta { position: absolute; top: 34px; translate: -50% 0; min-width: 176px; padding: 12px 20px; text-align: center; background: #000; color: #fff; border: 1px solid var(--oro); font: 500 .85rem Poppins, sans-serif; text-decoration: none; }
-  .cta:hover { background: var(--oro-oscuro); }
-  .izq { left: 22%; } .der { left: 78%; }
   @media (max-width: 900px) {
     .comp { height: clamp(490px, 78svh, 760px); } .lado { padding: 92px 0 96px; }
     .lado p { top: auto; bottom: 24px; left: 25%; width: 48%; translate: -50% 0; } .b p { left: 75%; } .lado strong { font-size: clamp(1.2rem, 5vw, 2.4rem); }
-    .cta { top: 24px; min-width: 0; width: 42%; max-width: 200px; padding: 10px 6px; font-size: .82rem; } .izq { left: 25%; } .der { left: 75%; }
-  }
+    }
 </style>
