@@ -4,14 +4,14 @@ import { evento } from './medicion';
 
 const CLAVE = 'bio-carrito';
 const MAX = 20;
-export type Linea = { slug: string; nombre: string; precio: number; img: string; cantidad: number };
+export type Linea = { slug: string; id: string; nombre: string; precio: number; img: string; cantidad: number };
 
 export function lineas(): Linea[] {
   let guardado: Record<string, unknown> = {};
   try { guardado = JSON.parse(localStorage.getItem(CLAVE) || '{}') || {}; } catch { /* carrito dañado: se empieza vacío */ }
   return productos.flatMap((p) => {
     const cantidad = Math.min(MAX, Math.floor(Number(guardado[p.slug]) || 0));
-    return cantidad > 0 ? [{ slug: p.slug, nombre: p.nombre, precio: p.precio, img: p.imagenes[0].src, cantidad }] : [];
+    return cantidad > 0 ? [{ slug: p.slug, id: p.id, nombre: p.nombre, precio: p.precio, img: p.imagenes[0].src, cantidad }] : [];
   });
 }
 export const total = () => lineas().reduce((s, l) => s + l.precio * l.cantidad, 0);

@@ -25,7 +25,7 @@ const datos = { '@context': 'https://schema.org', '@graph': [empresa, { '@type':
 <Base titulo="Productos Bio Infinity – Suplementos dietarios en Colombia" descripcion="Complex Bio Infinity y Essential H2: suplementos dietarios elaborados en EE. UU. con ingredientes naturales. Compra en línea con envío gratis a toda Colombia." datos={datos}>
   <Comparador />
   <section class="ancho seccion"><h2 class="titulo">Nuestros productos</h2><div class="rejilla">{productos.map((p) => <Tarjeta p={p} />)}</div></section>
-  <section class="ancho dos franja"><p>En Bio Infinity encuentras suplementos dietarios elaborados en Estados Unidos: <a href="/producto/complex/">vitaminas del complejo B en gotas sublinguales</a> y <a href="/producto/h2/">tabletas de hidrógeno molecular</a> para preparar agua hidrogenada. Con envío gratis a toda Colombia y atención personalizada por WhatsApp.</p><Atributos /></section>
+  <section class="ancho dos franja"><p>En Bio Infinity encuentras suplementos dietarios elaborados en Estados Unidos: vitaminas del complejo B en gotas sublinguales y tabletas de hidrógeno molecular para preparar agua hidrogenada. Con envío gratis a toda Colombia y atención personalizada por WhatsApp.</p><Atributos /></section>
   <section class="ancho seccion">
     <h2 class="titulo">Ciencia de vanguardia a tu alcance</h2>
     <div class="ciencia">
@@ -39,7 +39,7 @@ const datos = { '@context': 'https://schema.org', '@graph': [empresa, { '@type':
   <Fabricacion />
 </Base>
 <style>
-  .franja { padding-bottom: 60px; border-bottom: 1px solid var(--borde); } .franja p { font: 500 1.05rem/1.6 Poppins, sans-serif; margin: 0; } .franja a { color: var(--oro-oscuro); }
+  .franja { padding-bottom: 60px; border-bottom: 1px solid var(--borde); } .franja p { font: 500 1.05rem/1.6 Poppins, sans-serif; margin: 0; }
   .ciencia { display: grid; grid-template-columns: 1fr 1fr 2.2fr; gap: 30px; }
   figure { margin: 0; display: flex; flex-direction: column; } figure img { width: 100%; aspect-ratio: 1; object-fit: cover; } figcaption { margin-top: 12px; font: 700 1.05rem/1.3 Poppins, sans-serif; }
   .alta { grid-column: 3; grid-row: 1 / span 2; } .alta img { flex: 1; min-height: 0; aspect-ratio: auto; height: 0; }

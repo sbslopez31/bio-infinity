@@ -4,11 +4,11 @@
 <section class="comp" aria-label="Compara Complex Bio Infinity y Essential H2">
   <h1 class="oculto">Bio Infinity: suplementos dietarios en Colombia, Complex y Essential H2</h1>
   <div class="lado b">
-    <img class="frasco" src="/img/essential-h2.webp" alt="Essential H2" width="1000" height="1000" fetchpriority="high" />
+    <img class="frasco" src="/img/banner-essential-h2.webp" alt="Essential H2" width="504" height="900" fetchpriority="high" />
     <p><strong>Essential H2</strong><span>Bio Infinity</span></p>
   </div>
   <div class="lado a">
-    <img class="frasco" src="/img/complex.webp" alt="Complex Bio Infinity" width="1000" height="1000" fetchpriority="high" />
+    <img class="frasco" src="/img/banner-complex.webp" alt="Complex Bio Infinity" width="504" height="900" fetchpriority="high" />
     <p><strong>Complex</strong><span>Bio Infinity</span></p>
   </div>
   <div class="linea-comp" aria-hidden="true"><span><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M10 5v14l-7-7zM14 5v14l7-7z" /></svg></span></div>
@@ -41,27 +41,32 @@
     const paso = (t: number) => {
       const k = (t - t0) / 2200;
       if (k >= 1) return poner(50);
-      if (k > 0) poner(50 + Math.sin(k * Math.PI * 2) * 14);
+      if (k > 0) poner(50 + Math.sin(k * Math.PI * 2) * 8);
       anim = requestAnimationFrame(paso);
     };
     anim = requestAnimationFrame(paso);
   }
 </script>
 <style>
-  .comp { --x: 50%; position: relative; height: clamp(430px, calc(100svh - 106px), 800px); overflow: hidden; background: #000; touch-action: pan-y; cursor: ew-resize; user-select: none; }
-  .lado { position: absolute; inset: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; justify-items: center; padding: 28px 0 74px; background: #000 url(/img/fondo-oscuro.webp) center / cover; color: #fff; }
+  .comp { --x: 50%; position: relative; height: clamp(500px, calc(100svh - 124px), 840px); overflow: hidden; background: #000; touch-action: pan-y; cursor: ew-resize; user-select: none; }
+  .lado { position: absolute; inset: 0; display: grid; grid-template-rows: minmax(0, 1fr); justify-items: center; padding: 64px 0 44px; background: #000 url(/img/fondo-oscuro.webp) center / cover; color: #fff; }
   .a { clip-path: inset(0 calc(100% - var(--x)) 0 0); background: #fff url(/img/fondo-claro.webp) center / cover; color: #000; }
   .frasco { height: 100%; width: auto; max-width: 100vw; object-fit: contain; pointer-events: none; }
-  .lado p { margin: 12px 0 0; text-align: center; font-family: Poppins, sans-serif; line-height: 1.05; text-transform: uppercase; }
-  .lado strong { display: block; font-size: clamp(2rem, 6vw, 4.6rem); }
-  .lado p span { font-weight: 500; font-size: clamp(1.1rem, 2.6vw, 2.2rem); color: var(--oro); }
+  .lado p { position: absolute; top: 50%; left: 22%; width: 42%; translate: -50% -50%; margin: 0; text-align: center; hyphens: none; font-family: Poppins, sans-serif; line-height: 1.05; text-transform: uppercase; }
+  .lado strong { display: block; font-size: clamp(1.3rem, 3.7vw, 4.2rem); }
+  .lado p span { font-weight: 500; font-size: clamp(1rem, 2vw, 1.9rem); color: var(--oro); }
+  .b p { left: 78%; }
   .a p span { color: var(--oro-oscuro); }
   .linea-comp { position: absolute; inset: 0 auto 0 var(--x); width: 2px; margin-left: -1px; background: var(--oro); pointer-events: none; }
   .linea-comp span { position: absolute; top: 50%; left: 50%; translate: -50% -50%; display: grid; place-items: center; width: 58px; height: 58px; background: #000; color: #fff; border: 2px solid var(--oro); }
   input { position: absolute; inset: auto 0 0; width: 100%; height: 1px; margin: 0; opacity: 0; pointer-events: none; }
   .comp:has(input:focus-visible) .linea-comp span { outline: 3px solid var(--oro); outline-offset: 4px; }
-  .cta { position: absolute; bottom: 20px; padding: 10px 18px; background: #000; color: #fff; border: 1px solid var(--oro); font: 500 .85rem Poppins, sans-serif; text-decoration: none; }
+  .cta { position: absolute; top: 34px; translate: -50% 0; min-width: 176px; padding: 12px 20px; text-align: center; background: #000; color: #fff; border: 1px solid var(--oro); font: 500 .85rem Poppins, sans-serif; text-decoration: none; }
   .cta:hover { background: var(--oro-oscuro); }
-  .izq { left: 104px; } .der { right: 24px; }
-  @media (max-width: 700px) { .comp { height: 520px; } .cta { padding: 9px 12px; font-size: .8rem; } .izq { left: 14px; } .der { right: 14px; } }
+  .izq { left: 22%; } .der { left: 78%; }
+  @media (max-width: 900px) {
+    .comp { height: clamp(490px, 78svh, 760px); } .lado { padding: 92px 0 96px; }
+    .lado p { top: auto; bottom: 24px; left: 25%; width: 48%; translate: -50% 0; } .b p { left: 75%; } .lado strong { font-size: clamp(1.2rem, 5vw, 2.4rem); }
+    .cta { top: 24px; min-width: 0; width: 42%; max-width: 200px; padding: 10px 6px; font-size: .82rem; } .izq { left: 25%; } .der { left: 75%; }
+  }
 </style>

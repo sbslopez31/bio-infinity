@@ -27,7 +27,7 @@ export const temas: Tema[] = [
     { id: 'medios', q: '¿Qué medios de pago reciben?', r: 'Recibimos transferencias por Bancolombia, Nequi, DaviPlata y Bre-B. Al finalizar la compra puedes copiar el número de cada cuenta con un toque. En Bogotá también manejamos pago contra entrega*, sujeto a condiciones.' },
     { id: 'tarjeta', q: '¿Puedo pagar con tarjeta?', r: 'Por ahora no. Recibimos transferencias por Bancolombia, Nequi, DaviPlata y Bre-B.' },
     { id: 'contraentrega', q: '¿Puedo pagar contra entrega?', r: `Sí, únicamente en Bogotá* y lo coordinamos contigo antes de enviar. Elige esa opción al finalizar tu compra y te confirmamos por WhatsApp si llegamos a tu dirección. <br /><small>*${contraEntrega}</small>` },
-    { id: 'datos', q: '¿Qué pasa con mis datos?', r: 'Tu nombre, celular y dirección no se guardan en esta página. Viajan en tu mensaje de WhatsApp y los usamos para despachar tu pedido y atenderte. Conoce más en <a href="/politicas/#privacidad">privacidad</a>.' },
+    { id: 'datos', q: '¿Qué pasa con mis datos?', r: 'Con tu autorización, guardamos tu nombre, celular, dirección y pedido en nuestro sistema de pedidos. También viajan en tu mensaje de WhatsApp. Los usamos para despachar tu pedido y atenderte. Conoce más en <a href="/politicas/#privacidad">privacidad</a>.' },
   ] },
   { id: 'envios', t: 'Envíos', i: '🚚', d: 'Costos, tiempos y guía', p: [
     { id: 'costo-envio', q: '¿Cuánto cuesta el envío?', r: 'El envío es gratis a toda Colombia.' },

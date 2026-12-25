@@ -8,6 +8,9 @@ export const negocio = {
   instagram: 'https://www.instagram.com/productosbioinfinity',
 };
 
+// Panel donde quedan registrados los pedidos. Vacío = solo WhatsApp.
+export const panel = 'https://app-shobs.sbslopez31.workers.dev';
+
 export const cuentas = [
   { nombre: 'Bancolombia (Ahorros)', numero: '299 617 371 07', logo: '/img/bancolombia.webp' },
   { nombre: 'DaviPlata', numero: '304 573 7547', logo: '/img/daviplata.webp' },
@@ -32,7 +35,8 @@ export const pesos = (n: number) => '$ ' + String(n).replace(/\B(?=(\d{3})+(?!\d
 
 type Imagen = { src: string; alt: string };
 export type Producto = {
-  slug: string; nombre: string; corto: string; categoria: string; precio: number;
+  slug: string; id: string; // id: número del producto en el panel
+  nombre: string; corto: string; categoria: string; precio: number;
   registro: string; // registro sanitario INVIMA; se muestra solo si está escrito
   imagenes: Imagen[]; resumen: string; lema: string; puntos: string[]; intro: string; descripcion: string; sellos?: string[];
 };
@@ -42,6 +46,7 @@ export type Producto = {
 export const productos: Producto[] = [
   {
     slug: 'complex',
+    id: 'w473',
     nombre: 'Complex Bio Infinity',
     corto: 'Complex',
     categoria: 'Dietarios',
@@ -72,6 +77,7 @@ export const productos: Producto[] = [
   },
   {
     slug: 'h2',
+    id: 'w474',
     nombre: 'Essential H2',
     corto: 'Essential H2',
     categoria: 'Deportivos',
@@ -106,6 +112,7 @@ export const productos: Producto[] = [
   },
   {
     slug: 'kit-bio-infinity',
+    id: 'w1000',
     nombre: 'Kit Bio Infinity',
     corto: 'Kit Bio Infinity',
     categoria: 'Kits',

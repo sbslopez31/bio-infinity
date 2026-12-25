@@ -1,13 +1,13 @@
 :root { --oro: #b08e49; --oro-oscuro: #8f702d; --crema: #f8f7f3; --borde: #e2e0da; --oro-claro: #d9b86c; --oro-borde: #6d6140; --gris: #555; }
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 100px; -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; scroll-padding-top: 134px; -webkit-text-size-adjust: 100%; }
 body { margin: 0; font: 400 1.05rem/1.6 Lato, sans-serif; color: #000; background: #fff; }
 img { display: block; max-width: 100%; height: auto; }
 h1, h2, h3 { font-family: Poppins, sans-serif; font-weight: 700; line-height: 1.2; margin: 0 0 .6em; text-wrap: balance; }
 a { color: inherit; } button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
 :focus-visible { outline: 3px solid var(--oro); outline-offset: 3px; }
-/* Párrafos en bloque: justificados y con guiones para no dejar huecos entre palabras. */
-p, .texto li, .fases li { text-align: justify; hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 7 3 3; text-wrap: pretty; overflow-wrap: break-word; }
+/* Párrafos en bloque: justificados y con las palabras siempre completas. */
+p, .texto li, .fases li { text-align: justify; hyphens: none; -webkit-hyphens: none; text-wrap: pretty; overflow-wrap: break-word; }
 [hidden] { display: none !important; }
 .ancho { width: min(1200px, 100% - 40px); margin-inline: auto; }
 .seccion { padding-block: clamp(56px, 8vw, 110px); }
@@ -21,8 +21,8 @@ p, .texto li, .fases li { text-align: justify; hyphens: auto; -webkit-hyphens: a
 .saltar { position: absolute; left: -999px; z-index: 50; padding: 10px 16px; background: #fff; } .saltar:focus { left: 10px; top: 10px; }
 
 .cabecera { position: sticky; top: 0; z-index: 20; background: #000; color: #fff; }
-.cabecera-in { display: flex; align-items: center; justify-content: center; gap: 54px; min-height: 90px; padding: 0 110px; position: relative; }
-.logo img { width: 145px; }
+.cabecera-in { display: flex; align-items: center; justify-content: center; gap: 54px; min-height: 124px; padding: 0 110px; position: relative; }
+.logo img { width: 168px; }
 #menu { display: flex; gap: clamp(20px, 2.4vw, 36px); }
 #menu a { font: 600 .9rem Raleway, sans-serif; text-transform: uppercase; text-decoration: none; padding: 10px 0; white-space: nowrap; }
 #menu a:hover, #menu a[aria-current] { color: var(--oro-claro); }
@@ -31,8 +31,8 @@ p, .texto li, .fases li { text-align: justify; hyphens: auto; -webkit-hyphens: a
 .numero { position: absolute; top: -10px; right: -10px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px; background: #fff; color: #000; font: 700 .72rem/20px Lato, sans-serif; }
 .hamburguesa { display: none; padding: 8px; border: 2px solid var(--oro); color: var(--oro); }
 @media (max-width: 1140px) {
-  .cabecera-in { justify-content: space-between; padding: 0 18px; min-height: 72px; gap: 0; }
-  .logo img { width: 118px; } .acciones { position: static; gap: 14px; } .hamburguesa { display: flex; }
+  .cabecera-in { justify-content: space-between; padding: 0 18px; min-height: 92px; gap: 0; }
+  .logo img { width: 128px; } .acciones { position: static; gap: 14px; } .hamburguesa { display: flex; }
   #menu { display: none; position: absolute; inset: 100% 0 auto; flex-direction: column; gap: 0; background: #000; padding: 8px 20px 20px; border-top: 1px solid #333; }
   #menu a { padding: 14px 0; font-size: .95rem; } .menu-abierto #menu { display: flex; }
 }

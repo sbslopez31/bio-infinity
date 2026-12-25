@@ -27,3 +27,4 @@
   .desliza { display: block !important; } .tabla-comp table { min-width: 560px; } .tabla-comp th, .tabla-comp td { padding: 12px 8px; font-size: .95rem; } .tabla-comp th:first-child { position: sticky; left: 0; width: 84px; background: #fff; }
 }
 @media (prefers-reduced-motion: reduce) { .expl *, .expl { animation: none !important; } }
+@media (max-width: 380px) { .dia-kit article { grid-template-columns: minmax(0, 1fr); gap: 14px; } .dia-kit img { max-height: 200px; } }
