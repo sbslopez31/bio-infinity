@@ -25,6 +25,6 @@ import Fabricacion from '../components/Fabricacion.astro';
 </Base>
 <style>
   h1.titulo { margin-bottom: .8em; } .lema { font: 700 clamp(1.15rem, 2.4vw, 1.5rem)/1.35 Poppins, sans-serif; color: var(--oro-oscuro); margin-bottom: 1.6em; } .frase { font: 700 clamp(1.05rem, 2vw, 1.3rem)/1.4 Poppins, sans-serif; margin-block: 2em; }
-  .bloque { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 30px; margin-bottom: 70px; } .bloque > img { max-height: 600px; width: auto; margin: auto; } .oro { background: var(--oro-oscuro); color: #fff; padding: clamp(28px, 6vw, 90px); } .oro h2 { font: 900 clamp(1.7rem, 3.2vw, 2.4rem)/1.05 Raleway, sans-serif; }
+  .bloque { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 30px; margin-bottom: 70px; } .bloque > img { width: min(100%, 600px); aspect-ratio: 1; margin: auto; } .oro { background: var(--oro-oscuro); color: #fff; padding: clamp(28px, 6vw, 90px); } .oro h2 { font: 900 clamp(1.7rem, 3.2vw, 2.4rem)/1.05 Raleway, sans-serif; }
   @media (max-width: 800px) { .bloque { grid-template-columns: 1fr; } }
 </style>

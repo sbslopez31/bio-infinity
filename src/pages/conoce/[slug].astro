@@ -4,7 +4,7 @@ import Base from '../../layouts/Base.astro';
 import Explorador from '../../components/Explorador.astro';
 import Icono from '../../components/Icono.astro';
 import Fabricacion from '../../components/Fabricacion.astro';
-import { contraEntrega, cuentas, leyenda, pesos, productos, wa, type Producto } from '../../data/tienda';
+import { compartir, contraEntrega, cuentas, leyenda, pesos, tituloProducto, productos, wa, type Producto } from '../../data/tienda';
 import { preguntasCompra } from '../../data/preguntas';
 export const getStaticPaths = () => productos.map((p) => ({ params: { slug: p.slug }, props: { p } }));
 const { p } = Astro.props as { p: Producto };
@@ -15,13 +15,12 @@ const pasos = [
   ['Recíbelo en casa', 'Despachamos entre 2 y 3 días hábiles después de tu compra, con envío gratis.'],
 ];
 ---
-<Base simple noindex producto={p.slug} titulo={`${p.nombre} – Envío gratis en Colombia`} descripcion={p.resumen} imagen={p.imagenes[0].src}>
+<Base simple canonica={`/producto/${p.slug}/`} producto={p.slug} titulo={tituloProducto[p.slug]} descripcion={p.resumen} imagen={compartir(p)}>
   <section class="hero">
     <div class="ancho">
       <img src={p.imagenes[0].src} alt={p.imagenes[0].alt} width="1000" height="1000" fetchpriority="high" />
       <div>
-        <h1>{p.nombre}</h1>
-        <p class="lema">{p.lema}</p>
+        <h1>{p.nombre}<span class="oculto">: </span><span class="lema">{p.lema}</span></h1>
         <ul>{p.puntos.map((x) => <li>{x}</li>)}</ul>
         <p class="precio"><strong>{pesos(p.precio)}</strong><span>Envío gratis</span></p>
         <a class="boton" href={pedir} target="_blank" rel="noopener"><Icono n="whatsapp" /> Pedir por WhatsApp</a>
@@ -49,8 +48,8 @@ const pasos = [
 <style>
   .hero { background: linear-gradient(#0000008c, #0000008c), #000 url(/img/fondo-oscuro.webp) center / cover; color: #fff; }
   .hero .ancho { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 40px; padding-block: 50px; }
-  .hero img { max-height: 560px; width: auto; margin: auto; } h1 { font: 900 clamp(2rem, 5vw, 3.4rem)/1.05 Raleway, sans-serif; margin-bottom: .3em; }
-  .lema { margin: 0; color: var(--oro-claro); font: 500 clamp(1.05rem, 2vw, 1.3rem)/1.4 Poppins, sans-serif; } .hero ul { padding-left: 1.2em; } .hero li::marker { color: var(--oro); content: '✓  '; }
+  .hero img { width: min(100%, 560px); aspect-ratio: 1; margin: auto; } h1 { font: 900 clamp(2rem, 5vw, 3.4rem)/1.05 Raleway, sans-serif; margin-bottom: .3em; }
+  .lema { display: block; margin-top: .7rem; color: var(--oro-claro); font: 500 clamp(1.05rem, 2vw, 1.3rem)/1.4 Poppins, sans-serif; } .hero ul { padding-left: 1.2em; } .hero li::marker { color: var(--oro); content: '✓  '; }
   .precio strong { font-size: 2rem; margin-right: 12px; } .hero .boton { display: inline-flex; align-items: center; gap: 10px; font-size: 1.05rem; padding: 16px 30px; } .hero .boton:hover { background: #fff; color: #000; }
   .otro { display: block; margin-top: 16px; padding: 6px 0; text-decoration: underline; }
   .pasos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px; margin: 0; padding: 0; list-style: none; counter-reset: p; } .pasos li { counter-increment: p; border-top: 3px solid var(--oro); padding-top: 18px; } .pasos h3::before { content: counter(p) '. '; color: var(--oro-oscuro); } .pasos p { margin: 0; }
@@ -58,7 +57,7 @@ const pasos = [
   .centro, .texto { margin-inline: auto; } details { border-bottom: 1px solid var(--borde); padding: 16px 0; } summary { cursor: pointer; font: 500 1.05rem Poppins, sans-serif; } details p { margin-bottom: 0; } .cierre { text-align: center; margin: 44px 0 30px; }
   .fija { display: none; }
   @media (max-width: 800px) {
-    .hero .ancho { grid-template-columns: minmax(0, 1fr); gap: 16px; padding-block: 20px 36px; } .hero img { max-height: 270px; } .pasos { grid-template-columns: 1fr; }
+    .hero .ancho { grid-template-columns: minmax(0, 1fr); gap: 16px; padding-block: 20px 36px; } .hero img { width: 270px; } .pasos { grid-template-columns: 1fr; }
     .fija { position: fixed; inset: auto 0 0; z-index: 15; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 16px; background: #000; color: #fff; text-decoration: none; border-top: 2px solid var(--oro); } .fija span { font-weight: 700; font-size: 1.1rem; line-height: 1.2; } .fija small { display: block; font-weight: 400; } .fija b { padding: 12px 16px; background: var(--oro-oscuro); font: 500 .95rem Poppins, sans-serif; }
   }
 </style>

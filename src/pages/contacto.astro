@@ -5,7 +5,7 @@ import { negocio } from '../data/tienda';
 <Base sinFlotante titulo="Contacto y WhatsApp – Productos Bio Infinity" descripcion="Escríbenos por WhatsApp al (+57) 313 331 5703 o a ventas@productosbioinfinity.com. Atención personalizada desde Bogotá, Colombia.">
   <div class="ancho seccion">
     <div class="dos arriba">
-      <div><h1>Un espacio dedicado a nuestros clientes...</h1><p>¿Tienes alguna pregunta, duda o quieres contarnos algo en específico? Deja tu mensaje y pronto te responderemos.</p></div>
+      <div><h1>Contacto Bio Infinity<span class="oculto">: </span><span class="sub">Un espacio dedicado a nuestros clientes...</span></h1><p>¿Tienes alguna pregunta, duda o quieres contarnos algo en específico? Deja tu mensaje y pronto te responderemos.</p></div>
       <form id="contacto" data-wa={negocio.whatsapp}>
         <div class="campo"><label for="nombre">Nombre y apellidos *</label><input id="nombre" name="nombre" type="text" autocomplete="name" required /></div>
         <div class="campo"><label for="mensaje">Mensaje *</label><textarea id="mensaje" name="mensaje" rows="5" required></textarea></div>
@@ -21,6 +21,6 @@ import { negocio } from '../data/tienda';
   f.addEventListener('submit', (e) => { e.preventDefault(); const d = new FormData(f); location.href = `https://wa.me/${f.dataset.wa}?text=${encodeURIComponent(`Hola, soy ${d.get('nombre')}.\n\n${d.get('mensaje')}`)}`; });
 </script>
 <style>
-  .arriba { align-items: start; } h1 { font-size: clamp(1.6rem, 3vw, 2rem); } .datos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-top: 70px; overflow-wrap: anywhere; } .datos h2 { font-size: 1.1rem; margin-bottom: .3em; color: var(--oro-oscuro); }
+  .arriba { align-items: start; } h1 { font-size: clamp(1.6rem, 3vw, 2rem); } .sub { display: block; margin-top: .5rem; font-size: 1.15rem; line-height: 1.35; color: var(--oro-oscuro); } .datos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-top: 70px; overflow-wrap: anywhere; } .datos h2 { font-size: 1.1rem; margin-bottom: .3em; color: var(--oro-oscuro); }
   @media (max-width: 800px) { .datos { grid-template-columns: 1fr; } }
 </style>

@@ -87,3 +87,8 @@ html:has(dialog[open]) { overflow: hidden; }
 /* Textos centrados: bloque justificado con la última línea al centro. */
 .copia, .expl .nota, .fichas p, p.centro { text-align-last: center; } .copia { max-width: 760px; margin-inline: auto; border-top: 0; }
 .tarjeta p, .expl-top p, .vacio p, .anillo p, .crono, .desliza, .panel-pie p, #error, .expl-pie p { text-align: center; hyphens: none; } .tarjeta p { text-align-last: center; }
+/* En el celular, el aviso de medición es compacto y deja a la vista la barra de compra. */
+@media (max-width: 800px) {
+  #cookies { padding: 10px 14px; } #cookies p { margin: 0 0 8px; font-size: .88rem; line-height: 1.35; text-align: left; } #cookies .boton { padding: 8px 12px; }
+  .simple #cookies, .con-barra #cookies { bottom: calc(80px + env(safe-area-inset-bottom)); }
+}

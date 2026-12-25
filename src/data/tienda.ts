@@ -5,6 +5,7 @@ export const negocio = {
   telefono: '(+57) 313 331 5703',
   email: 'ventas@productosbioinfinity.com',
   ciudad: 'Bogotá – Colombia',
+  identificacion: '', // razón social y NIT o cédula, por ejemplo 'Razón social · NIT 000.000.000-0'. Se muestra al pie solo si está escrito.
   instagram: 'https://www.instagram.com/productosbioinfinity',
 };
 
@@ -54,7 +55,7 @@ export const productos: Producto[] = [
     registro: '',
     imagenes: [{ src: '/img/complex.webp', alt: 'Frasco gotero de Complex Bio Infinity de 60 ml' }],
     resumen: 'Vitaminas del complejo B en gotas sublinguales (B2, B5, B6 y B12) con extractos botánicos. Suplemento dietario de 60 ml con envío gratis en Colombia.',
-    lema: 'Vitaminas del complejo B y extractos botánicos, en gotas.',
+    lema: 'Vitaminas del complejo B en gotas sublinguales, con vitamina B12 y extractos botánicos.',
     puntos: ['Vitaminas B2, B5, B6 y B12', 'Más de 25 ingredientes', 'Sin gluten y sin alcohol', 'Frasco de 60 ml con gotero'],
     intro: `<p><strong>Complex Bio Infinity</strong> es un suplemento dietario líquido en gotas sublinguales, elaborado en Estados Unidos. Combina vitaminas del complejo B, entre ellas vitamina B12 en forma de metilcobalamina, con una mezcla de extractos botánicos que incluye Garcinia Cambogia, raíz de maca, guaraná y té verde.</p>
 <p>Fórmula libre de hormonas, sin alcohol y sin gluten.</p>`,
@@ -88,7 +89,7 @@ export const productos: Producto[] = [
       { src: '/img/h2-vaso.webp', alt: 'Essential H2 junto a un vaso de agua con la tableta disuelta' },
     ],
     resumen: '30 tabletas efervescentes de hidrógeno molecular con magnesio para preparar agua hidrogenada, sin sabor. Suplemento dietario con envío gratis en Colombia.',
-    lema: 'Agua con hidrógeno molecular, en una tableta efervescente.',
+    lema: 'Tabletas de hidrógeno molecular para preparar agua hidrogenada.',
     puntos: ['Frasco con 30 tabletas efervescentes', 'Se disuelve en cerca de 1 minuto', 'Sin sabor', 'Tecnología de nanoburbujas, 10 PPM'],
     intro: `<p><strong>Essential H2</strong> es un suplemento dietario en tabletas efervescentes que liberan hidrógeno molecular (H₂) al disolverse. Con una tableta preparas un vaso de agua hidrogenada en cerca de un minuto.</p>
 <p>Su tecnología de nanoburbujas alcanza una concentración de 10 PPM (partes por millón). No tiene sabor, así que puedes tomarlo en tu vaso de agua de siempre.</p>`,
@@ -120,7 +121,7 @@ export const productos: Producto[] = [
     registro: '',
     imagenes: [{ src: '/img/kit.webp', alt: 'Kit Bio Infinity: Complex Bio Infinity y Essential H2' }],
     resumen: 'Complex Bio Infinity y Essential H2 juntos: ahorras $ 59.800 frente a comprarlos por separado. Envío gratis en Colombia.',
-    lema: 'Los dos productos Bio Infinity, a menor precio.',
+    lema: 'Kit de suplementos dietarios: gotas Complex y tabletas Essential H2.',
     puntos: ['1 Complex Bio Infinity de 60 ml', '1 Essential H2 de 30 tabletas', 'Ahorras $ 59.800 frente a comprarlos por separado', 'Un solo envío, gratis'],
     intro: `<p>El <strong>Kit Bio Infinity</strong> reúne nuestros dos productos: las gotas sublinguales <strong>Complex Bio Infinity</strong> y las tabletas efervescentes <strong>Essential H2</strong>.</p>
 <p>Comprando el kit ahorras <strong>$ 59.800</strong> frente a llevarlos por separado.</p>`,
@@ -142,3 +143,12 @@ export const productos: Producto[] = [
 // Lo que se ahorra con el kit frente a comprar los dos por separado.
 const precio = (slug: string) => productos.find((p) => p.slug === slug)!.precio;
 export const ahorroKit = precio('complex') + precio('h2') - precio('kit-bio-infinity');
+
+// Título en Google de cada producto; también lo usan las páginas de anuncios.
+export const tituloProducto: Record<string, string> = {
+  complex: 'Complex Bio Infinity: vitaminas del complejo B en gotas',
+  h2: 'Essential H2: tabletas de hidrógeno molecular en Colombia',
+  'kit-bio-infinity': 'Kit Bio Infinity: gotas Complex y tabletas Essential H2',
+};
+/** Imagen que aparece al compartir el enlace de un producto. */
+export const compartir = (p: Producto) => p.imagenes[0].src.replace(/([^/]+)\.webp$/, 'compartir-$1.jpg');

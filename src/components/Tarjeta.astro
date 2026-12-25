@@ -4,7 +4,7 @@ const { p } = Astro.props as { p: Producto };
 ---
 <article class="tarjeta">
   <a href={`/producto/${p.slug}/`}>
-    <img src={p.imagenes[0].src} alt={p.imagenes[0].alt} width="1000" height="1000" loading="lazy" />
+    <img src={p.imagenes[0].src} srcset={`${p.imagenes[0].src.replace('.webp', '-560.webp')} 560w, ${p.imagenes[0].src} 1000w`} sizes="(max-width: 800px) 280px, 340px" alt={p.imagenes[0].alt} width="1000" height="1000" loading="lazy" />
     {p.slug === 'kit-bio-infinity' && <span class="ahorro">Ahorras <b>{pesos(ahorroKit)}</b></span>}
     <h3>{p.nombre}</h3>
   </a>

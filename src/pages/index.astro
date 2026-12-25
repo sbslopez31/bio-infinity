@@ -19,8 +19,8 @@ const testimonios = [
   ['Karina Fernandez', 'Complex', 'complex', 'El Complex Bio Infinity es una joya. … Ahora me siento mucho más enfocada en el trabajo … ¡Gracias, Bio Infinity!'],
   ['Adriana Ortiz', 'Kit Bio Infinity', 'kit-bio-infinity', 'Siempre he cuidado mi salud, pero el Kit Bio Infinity llevó mi bienestar a otro nivel. … El H2 me da una sensación de vitalidad y juventud que no sentía hace años. ¡Ya no los cambio por nada!'],
 ];
-const empresa = { '@type': 'Organization', name: negocio.nombre, url: Astro.site!.href, logo: new URL('/img/logo.webp', Astro.site).href, email: negocio.email, telephone: '+' + negocio.whatsapp, sameAs: [negocio.instagram] };
-const datos = { '@context': 'https://schema.org', '@graph': [empresa, { '@type': 'WebSite', name: negocio.nombre, url: Astro.site!.href, inLanguage: 'es-CO' }] };
+const empresa = { '@type': 'OnlineStore', '@id': new URL('/#empresa', Astro.site).href, name: negocio.nombre, alternateName: 'Bio Infinity', url: Astro.site!.href, address: { '@type': 'PostalAddress', addressLocality: 'Bogotá', addressCountry: 'CO' }, areaServed: 'CO', contactPoint: { '@type': 'ContactPoint', contactType: 'customer service', telephone: '+' + negocio.whatsapp, email: negocio.email, availableLanguage: 'es' }, logo: new URL('/img/logo.webp', Astro.site).href, email: negocio.email, telephone: '+' + negocio.whatsapp, sameAs: [negocio.instagram] };
+const datos = { '@context': 'https://schema.org', '@graph': [empresa, { '@type': 'WebSite', name: negocio.nombre, alternateName: 'Bio Infinity', url: Astro.site!.href, inLanguage: 'es-CO', publisher: { '@id': new URL('/#empresa', Astro.site).href } }] };
 ---
 <Base titulo="Productos Bio Infinity – Suplementos dietarios en Colombia" descripcion="Complex Bio Infinity y Essential H2: suplementos dietarios elaborados en EE. UU. con ingredientes naturales. Compra en línea con envío gratis a toda Colombia." datos={datos}>
   <Comparador />
@@ -29,8 +29,8 @@ const datos = { '@context': 'https://schema.org', '@graph': [empresa, { '@type':
   <section class="ancho seccion">
     <h2 class="titulo">Ciencia de vanguardia a tu alcance</h2>
     <div class="ciencia">
-      {ciencia.map(([i, t, alt]) => <figure><img src={`/img/${i}.webp`} alt={alt} width="700" height="700" loading="lazy" /><figcaption>{t}</figcaption></figure>)}
-      <figure class="alta"><img src="/img/laboratorio.webp" alt="Técnicos con traje de protección en una planta de producción" width="1024" height="560" loading="lazy" /><figcaption>Fabricados y elaborados en Estados Unidos en instalaciones registradas ante la FDA</figcaption></figure>
+      {ciencia.map(([i, t, alt]) => <figure><img src={`/img/${i}.webp`} srcset={`/img/${i}-400.webp 400w, /img/${i}.webp 700w`} sizes="(max-width: 800px) 45vw, 260px" alt={alt} width="700" height="700" loading="lazy" /><figcaption>{t}</figcaption></figure>)}
+      <figure class="alta"><img src="/img/laboratorio.webp" srcset="/img/laboratorio-660.webp 660w, /img/laboratorio.webp 1024w" sizes="(max-width: 800px) 92vw, 600px" alt="Técnicos con traje de protección en una planta de producción" width="1024" height="560" loading="lazy" /><figcaption>Fabricados y elaborados en Estados Unidos en instalaciones registradas ante la FDA</figcaption></figure>
     </div>
   </section>
   <section class="testimonios seccion"><div class="ancho"><h2 class="titulo">Testimonios</h2><div class="citas">{testimonios.map(([n, prod, slug, t]) => <figure class="cita"><blockquote><p>{t}</p></blockquote><figcaption><span class="inicial" aria-hidden="true">{n[0]}</span><span><b>{n}</b><a href={`/producto/${slug}/`}>Sobre {prod}</a></span></figcaption></figure>)}</div>
