@@ -2,11 +2,12 @@
 import Base from '../../layouts/Base.astro';
 import Explorador from '../../components/Explorador.astro';
 import Tarjeta from '../../components/Tarjeta.astro';
-import { cuentas, leyenda, negocio, pesos, preguntas, productos, wa, type Producto } from '../../data/tienda';
+import { cuentas, leyenda, negocio, pesos, productos, wa, type Producto } from '../../data/tienda';
+import { preguntasCompra } from '../../data/preguntas';
 export const getStaticPaths = () => productos.map((p) => ({ params: { slug: p.slug }, props: { p } }));
 const { p } = Astro.props as { p: Producto };
 const abs = (r: string) => new URL(r, Astro.site).href;
-const titulos: Record<string, string> = { complex: 'Complex Bio Infinity: gotas con vitaminas B – 60 ml', h2: 'Essential H2: tabletas de hidrógeno molecular', 'kit-bio-infinity': 'Kit Bio Infinity: Complex + Essential H2' };
+const titulos: Record<string, string> = { complex: 'Complex Bio Infinity: vitaminas del complejo B en gotas', h2: 'Essential H2: tabletas de hidrógeno molecular en Colombia', 'kit-bio-infinity': 'Kit Bio Infinity: gotas Complex y tabletas Essential H2' };
 const migas = { '@type': 'BreadcrumbList', itemListElement: [['Inicio', '/'], ['Productos', '/productos/'], [p.nombre, `/producto/${p.slug}/`]].map(([name, r], i) => ({ '@type': 'ListItem', position: i + 1, name, item: abs(r) })) };
 const ficha = {
   '@type': 'Product', sku: p.slug, category: 'Suplementos dietarios', name: p.nombre, description: p.resumen, image: p.imagenes.map((i) => new URL(i.src, Astro.site).href), brand: { '@type': 'Brand', name: 'Bio Infinity' },
@@ -36,7 +37,7 @@ const datos = { '@context': 'https://schema.org', '@graph': [ficha, migas] };
     </div>
     <Explorador slug={p.slug} />
     <div class="texto descripcion"><div set:html={p.descripcion} />{p.sellos && <ul class="sellos">{p.sellos.map((s) => <li>{s}</li>)}</ul>}<p class="nota">{p.registro && <strong>Registro sanitario INVIMA: {p.registro}. </strong>}{leyenda}</p></div>
-    <div class="texto"><h2 class="rel">Preguntas sobre tu compra</h2>{preguntas.map(([q, r]) => <details class="preg"><summary>{q}</summary><p>{r}</p></details>)}</div>
+    <div class="texto"><h2 class="rel">Preguntas sobre tu compra</h2>{preguntasCompra.map((x) => <details class="preg"><summary>{x.q}</summary><p set:html={x.r} /></details>)}<p style="margin-top:18px"><a class="enlace" href="/preguntas-frecuentes/">Ver todas las preguntas frecuentes</a></p></div>
     <h2 class="rel">Productos relacionados</h2>
     <div class="rejilla pareja">{productos.filter((x) => x !== p).map((x) => <Tarjeta p={x} />)}</div>
   </div>

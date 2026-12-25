@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import { negocio, wa } from '../data/tienda';
+import { temas, textoPlano } from '../data/preguntas';
+import '../styles/preguntas.css';
+const datos = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: temas.flatMap((t) => t.p).map((p) => ({ '@type': 'Question', name: p.q, acceptedAnswer: { '@type': 'Answer', text: textoPlano(p.r) } })) };
+const total = temas.reduce((n, t) => n + t.p.length, 0);
+---
+<Base sinFlotante titulo="Preguntas frecuentes: envíos, pagos y uso – Bio Infinity" descripcion="Resuelve tus dudas sobre las gotas Complex, las tabletas de hidrógeno molecular Essential H2, pagos por Nequi o Bancolombia y envíos gratis en Colombia." datos={datos}>
+  <section class="pf-hero">
+    <div class="ancho">
+      <h1>Preguntas frecuentes</h1>
+      <p>Escribe tu duda o elige un tema. La respuesta está a un toque.</p>
+      <div class="pf-buscar"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></svg><input id="pf-q" type="text" placeholder="Ej.: envío, Nequi, cómo se toma…" aria-label="Buscar en las preguntas frecuentes" autocomplete="off" enterkeyhint="search" /></div>
+      <div class="pf-temas" role="group" aria-label="Temas">
+        <button type="button" data-tema="" aria-pressed="true"><span aria-hidden="true">✨</span><b>Todas</b><small>{total} respuestas</small></button>
+        {temas.map((t) => <button type="button" data-tema={t.id} aria-pressed="false"><span aria-hidden="true">{t.i}</span><b>{t.t}</b><small>{t.d}</small></button>)}
+      </div>
+    </div>
+  </section>
+  <div class="ancho pf-cuerpo">
+    <div class="pf-lista">
+      <p id="pf-cuenta" class="nota" role="status">{total} preguntas</p>
+      {temas.map((t) => <section data-grupo={t.id} aria-labelledby={`t-${t.id}`}><h2 id={`t-${t.id}`}><span aria-hidden="true">{t.i}</span> {t.t}</h2>{t.p.map((p) => <details id={p.id}><summary>{p.q}</summary><p set:html={p.r} /></details>)}</section>)}
+      <div id="pf-nada" hidden><h2>No encontramos esa respuesta</h2><p>Envíanos tu pregunta y te respondemos por WhatsApp.</p><a class="boton" id="pf-wa" href={wa('Hola, tengo una pregunta: ')} data-wa={negocio.whatsapp} target="_blank" rel="noopener">Preguntar por WhatsApp</a></div>
+    </div>
+    <aside class="chat" aria-labelledby="chat-t">
+      <div class="chat-top"><img src="/favicon.png" alt="" width="40" height="40" /><div><h2 id="chat-t">Respuestas rápidas</h2><small>Guía automática. Toca y te responde.</small></div><button type="button" id="chat-otra" hidden>Reiniciar</button></div>
+      <div class="chat-hilo" id="chat-hilo" role="log" aria-live="polite" tabindex="0" aria-label="Conversación"><p class="globo bio">¡Hola! ¿Sobre qué tema tienes dudas?</p></div>
+      <div class="chat-op" id="chat-op">{temas.map((t) => <button type="button" data-chat-tema={t.id}>{t.i} {t.t}</button>)}</div>
+      <a class="chat-wa" href={wa('Hola, tengo una pregunta.')} target="_blank" rel="noopener">¿Prefieres hablar con una persona? Escríbenos por WhatsApp</a>
+    </aside>
+  </div>
+</Base>
+<script>
+  import '../scripts/preguntas';
+</script>

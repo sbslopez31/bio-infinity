@@ -12,7 +12,7 @@ import { medicion, negocio, productos, wa } from '../data/tienda';
 interface Props { titulo: string; descripcion: string; imagen?: string; datos?: object; noindex?: boolean; crema?: boolean; producto?: string; simple?: boolean; sinFlotante?: boolean }
 const { titulo, descripcion, imagen = '/img/compartir.jpg', datos, noindex, crema, producto, simple, sinFlotante } = Astro.props;
 const url = new URL(Astro.url.pathname, Astro.site).href;
-const menu = [['Inicio', '/'], ['Productos', '/productos/'], ['Bio Diet', '/biodiet/'], ['Nosotros', '/nosotros/'], ['Contacto', '/contacto/']];
+const menu = [['Inicio', '/'], ['Productos', '/productos/'], ['Bio Diet', '/biodiet/'], ['Nosotros', '/nosotros/'], ['Preguntas frecuentes', '/preguntas-frecuentes/'], ['Contacto', '/contacto/']];
 const actual = (h: string) => (h === '/' ? Astro.url.pathname === '/' : Astro.url.pathname.startsWith(h) || (h === '/productos/' && Astro.url.pathname.startsWith('/producto/')));
 ---
 <!doctype html>
@@ -56,13 +56,13 @@ const actual = (h: string) => (h === '/' ? Astro.url.pathname === '/' : Astro.ur
 
     <footer class="pie">
       {!simple && <div class="ancho ayuda">
-        <div><h2 class="grande">¿Tienes preguntas?</h2><a class="boton" href={wa('Hola, tengo una pregunta sobre sus productos.')} target="_blank" rel="noopener">Escríbenos</a></div>
+        <div><h2 class="grande">¿Tienes preguntas?</h2><a class="boton claro" href="/preguntas-frecuentes/">Ver respuestas</a> <a class="boton" href={wa('Hola, tengo una pregunta sobre sus productos.')} target="_blank" rel="noopener">Escríbenos</a></div>
         <div><h3>Rastrea tu pedido</h3><p>Te enviaremos tu número de pedido y de guía para que puedas rastrearlo.</p><a class="enlace" href={wa('Hola, quiero saber la guía de mi pedido.')} target="_blank" rel="noopener">Pregunta por tu guía</a></div>
         <div><h3>Políticas y envíos</h3><p>Conoce nuestros tiempos de envío, pagos, reembolsos e información importante.</p><a class="enlace" href="/politicas/">Ver todo</a></div>
       </div>}
       {!simple && <div class="ancho columnas">
         <div><h3>Productos</h3>{productos.map((p) => <a href={`/producto/${p.slug}/`}>{p.corto}</a>)}</div>
-        <div><h3>Menú</h3><a href="/nosotros/">Nosotros</a><a href="/productos/">Productos</a><a href="/biodiet/">Bio Diet</a><a href="/contacto/">Contacto</a></div>
+        <div><h3>Menú</h3><a href="/nosotros/">Nosotros</a><a href="/productos/">Productos</a><a href="/biodiet/">Bio Diet</a><a href="/preguntas-frecuentes/">Preguntas frecuentes</a><a href="/contacto/">Contacto</a></div>
         <div><h3>Contáctanos</h3><a href={`tel:+${negocio.whatsapp}`}>{negocio.telefono}</a><span>{negocio.ciudad}</span><a href={`mailto:${negocio.email}`}>{negocio.email}</a><a href={negocio.instagram} target="_blank" rel="noopener">Instagram</a></div>
         <div><h3>Noticias y descuentos</h3><p>Recibe novedades y promociones directamente en tu WhatsApp.</p><a class="boton" href={wa('Hola, quiero recibir noticias y descuentos de Bio Infinity.')} target="_blank" rel="noopener">Suscribirme</a></div>
       </div>}

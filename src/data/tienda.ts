@@ -45,10 +45,10 @@ export const productos: Producto[] = [
     precio: 269900,
     registro: '',
     imagenes: [{ src: '/img/complex.webp', alt: 'Frasco gotero de Complex Bio Infinity de 60 ml' }],
-    resumen: 'Suplemento dietario en gotas sublinguales con vitaminas B2, B5, B6 y B12 y extractos botánicos. Frasco de 60 ml. Envío gratis en Colombia.',
+    resumen: 'Vitaminas del complejo B en gotas sublinguales (B2, B5, B6 y B12) con extractos botánicos. Suplemento dietario de 60 ml con envío gratis en Colombia.',
     lema: 'Vitaminas del complejo B y extractos botánicos, en gotas.',
     puntos: ['Vitaminas B2, B5, B6 y B12', 'Más de 25 ingredientes', 'Sin gluten y sin alcohol', 'Frasco de 60 ml con gotero'],
-    intro: `<p><strong>Complex Bio Infinity</strong> es un suplemento dietario líquido en gotas sublinguales, elaborado en Estados Unidos. Combina vitaminas del complejo B con una mezcla de extractos botánicos que incluye Garcinia Cambogia, raíz de maca, guaraná y té verde.</p>
+    intro: `<p><strong>Complex Bio Infinity</strong> es un suplemento dietario líquido en gotas sublinguales, elaborado en Estados Unidos. Combina vitaminas del complejo B, entre ellas vitamina B12 en forma de metilcobalamina, con una mezcla de extractos botánicos que incluye Garcinia Cambogia, raíz de maca, guaraná y té verde.</p>
 <p>Fórmula libre de hormonas, sin alcohol y sin gluten.</p>`,
     descripcion: `<h2>Qué contiene</h2>
 <ul>
@@ -80,10 +80,10 @@ export const productos: Producto[] = [
       { src: '/img/h2-caja.webp', alt: 'Caja y frasco de Essential H2' },
       { src: '/img/h2-frascos.webp', alt: 'Tres caras del frasco de Essential H2 con la información nutricional' },
     ],
-    resumen: 'Suplemento dietario en tabletas efervescentes de hidrógeno molecular, sin sabor. Se disuelve en agua en cerca de un minuto. Envío gratis en Colombia.',
+    resumen: 'Tabletas efervescentes de hidrógeno molecular con magnesio para preparar agua hidrogenada, sin sabor. Suplemento dietario con envío gratis en Colombia.',
     lema: 'Agua con hidrógeno molecular, en una tableta efervescente.',
     puntos: ['Tabletas efervescentes', 'Se disuelve en cerca de 1 minuto', 'Sin sabor', 'Tecnología de nanoburbujas, 10 PPM'],
-    intro: `<p><strong>Essential H2</strong> es un suplemento dietario en tabletas efervescentes que liberan hidrógeno molecular (H₂) al disolverse en agua.</p>
+    intro: `<p><strong>Essential H2</strong> es un suplemento dietario en tabletas efervescentes que liberan hidrógeno molecular (H₂) al disolverse. Con una tableta preparas un vaso de agua hidrogenada en cerca de un minuto.</p>
 <p>Su tecnología de nanoburbujas alcanza una concentración de 10 PPM (partes por millón). No tiene sabor, así que puedes tomarlo en tu vaso de agua de siempre.</p>`,
     descripcion: `<h2>Características</h2>
 <ul>
@@ -133,11 +133,3 @@ export const productos: Producto[] = [
 // Lo que se ahorra con el kit frente a comprar los dos por separado.
 const precio = (slug: string) => productos.find((p) => p.slug === slug)!.precio;
 export const ahorroKit = precio('complex') + precio('h2') - precio('kit-bio-infinity');
-
-// Preguntas de compra, según las políticas de la tienda.
-export const preguntas = [
-  ['¿Cuánto cuesta el envío?', 'El envío es gratis a toda Colombia.'],
-  ['¿Cuánto se demora?', 'El despacho se hace entre 2 y 3 días hábiles después de la compra. El tiempo de entrega depende de la transportadora y de tu ciudad. Te enviamos el número de guía.'],
-  ['¿Puedo pagar con tarjeta?', 'Por ahora recibimos transferencias a Bancolombia, Nequi, DaviPlata y Bre-B.'],
-  ['¿Puedo devolverlo?', 'Sí, puedes solicitarlo. Revisamos cada caso y, si se aprueba, el reembolso se hace en un plazo máximo de 15 días hábiles.'],
-];
