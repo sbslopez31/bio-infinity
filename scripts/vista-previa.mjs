@@ -11,6 +11,7 @@ for (const nombre of readdirSync(dist, { recursive: true })) {
   const ruta = join(dist, nombre);
   let t = readFileSync(ruta, 'utf8');
   if (nombre.endsWith('.html')) {
+    t = t.replace(/, \/img\//g, `, ${base}/img/`); // segunda foto de cada srcset
     t = t.replace(/<meta name="robots"[^>]*>/g, '').replace('</title>', '</title><meta name="robots" content="noindex">');
   }
   t = t
