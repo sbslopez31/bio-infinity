@@ -4,7 +4,7 @@ Sitio estático hecho con Astro. No necesita WordPress ni base de datos.
 
 - Precios, textos de productos, cuentas de pago y WhatsApp: `src/data/tienda.ts`
 - Páginas: `src/pages/`
-- Redirecciones de las direcciones antiguas: `public/.htaccess`
+- Publicar junto a WordPress: `dist/` va en `public_html/pagina/` y el contenido de `hosting/bloque.txt` al comienzo de `public_html/.htaccess`. Al borrar ese bloque vuelve la página anterior.
 
 ```bash
 npm install

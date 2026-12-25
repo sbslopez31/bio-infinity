@@ -1,0 +1,34 @@
+# BEGIN Pagina Bio Infinity
+# Muestra la pagina nueva (carpeta "pagina"). Para volver a la anterior, borra este bloque.
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteCond %{REQUEST_URI} !^/\.well-known/
+RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
+RewriteCond %{REQUEST_URI} !^/\.well-known/
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+# La carpeta no se visita directamente
+RewriteCond %{THE_REQUEST} \s/pagina/
+RewriteRule ^pagina/(.*)$ /$1 [L,R=301]
+RewriteRule ^pagina/ - [L]
+# Direcciones de la pagina anterior
+RewriteRule ^wp-sitemap.*\.xml$ /sitemap-index.xml [L,R=301]
+RewriteRule ^(categoria-producto|product-category)(/.*)?$ /productos/ [L,R=301]
+RewriteRule ^step/finalizar-compra/?$ /checkout/ [L,R=301]
+RewriteRule ^step/gracias/?$ / [L,R=301]
+RewriteRule ^3d-flip-book(/.*)?$ /biodiet/ [L,R=301]
+RewriteRule ^(sample-page|11-2|12-2|2026/01/25/hello-world|author/.*|category/.*)/?$ / [L,R=301]
+# Vistas internas de WordPress en la portada
+RewriteCond %{QUERY_STRING} (^|&)(rest_route|wc-ajax|wc-api|p|page_id|preview|elementor-preview|customize_changeset_uuid)=
+RewriteRule ^$ /index.php [L]
+# Pagina nueva: primero archivos, luego carpetas
+RewriteCond %{DOCUMENT_ROOT}/pagina/$1 -f
+RewriteRule ^(.+)$ /pagina/$1 [L]
+RewriteCond %{DOCUMENT_ROOT}/pagina/$1index.html -f
+RewriteRule ^(|.+/)$ /pagina/$1index.html [L]
+RewriteCond %{DOCUMENT_ROOT}/pagina/$1/index.html -f
+RewriteRule ^(.+[^/])$ /$1/ [L,R=301]
+</IfModule>
+# END Pagina Bio Infinity
