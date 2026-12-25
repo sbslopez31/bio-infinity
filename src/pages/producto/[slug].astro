@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Explorador from '../../components/Explorador.astro';
 import Tarjeta from '../../components/Tarjeta.astro';
-import { cuentas, leyenda, negocio, pesos, productos, wa, type Producto } from '../../data/tienda';
+import { contraEntrega, cuentas, leyenda, negocio, pesos, productos, wa, type Producto } from '../../data/tienda';
 import { preguntasCompra } from '../../data/preguntas';
 export const getStaticPaths = () => productos.map((p) => ({ params: { slug: p.slug }, props: { p } }));
 const { p } = Astro.props as { p: Producto };
@@ -33,6 +33,7 @@ const datos = { '@context': 'https://schema.org', '@graph': [ficha, migas] };
         <div class="compra"><label class="oculto" for="cantidad">Cantidad</label><input id="cantidad" type="number" min="1" max="20" value="1" /><button type="button" class="boton" data-agregar={p.slug} data-usa-cantidad>Añadir al carrito</button></div>
         <a class="enlace" href={wa(`Hola, tengo una pregunta sobre ${p.nombre}.`)} target="_blank" rel="noopener">Preguntar por WhatsApp</a>
         <fieldset><legend>Medios de pago</legend>{cuentas.map((c) => <img src={c.logo} alt={c.nombre} width="158" height="107" />)}</fieldset>
+        <p class="nota contra"><strong>Pago contra entrega en Bogotá*</strong><br />*{contraEntrega}</p>
       </div>
     </div>
     <Explorador slug={p.slug} />
@@ -64,6 +65,7 @@ const compra = document.querySelector('.compra')!;
   .pareja { grid-template-columns: repeat(2, minmax(0, 340px)); justify-content: center; }
   .comprar-fijo { display: none; }
   @media (max-width: 800px) { .pareja { grid-template-columns: minmax(0, 1fr); } .comprar-fijo { position: fixed; inset: auto 0 0; z-index: 16; display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 10px 18px calc(10px + env(safe-area-inset-bottom)); background: #fff; border-top: 1px solid var(--borde); box-shadow: 0 -4px 20px #0002; } .comprar-fijo strong { display: block; } .comprar-fijo span { line-height: 1.25; } :global(.con-barra .flotante) { display: none; } }
+  .contra { margin-top: 12px; }
   .rel { font: 900 1.4rem Raleway, sans-serif; margin: 60px 0 30px; }
   @media (max-width: 800px) { .ficha { grid-template-columns: 1fr; gap: 26px; } }
 </style>

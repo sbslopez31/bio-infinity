@@ -1,6 +1,6 @@
 // Preguntas frecuentes. Alimentan la página /preguntas-frecuentes/, las fichas de producto y los datos para Google.
 // Cada respuesta sale de las políticas, las fichas y las etiquetas. Se puede usar HTML sencillo.
-import { ahorroKit, pesos } from './tienda';
+import { ahorroKit, contraEntrega, pesos } from './tienda';
 
 export type Pregunta = { id: string; q: string; r: string };
 export type Tema = { id: string; t: string; i: string; d: string; p: Pregunta[] };
@@ -23,10 +23,10 @@ export const temas: Tema[] = [
     { id: 'quien-no', q: '¿Quién no debería consumirlos?', r: 'No se deben consumir durante el embarazo ni la lactancia, y deben mantenerse fuera del alcance de los niños. Si tomas medicamentos o tienes alguna condición médica, consulta antes con tu médico. Si tienes diabetes, ten en cuenta que Essential H2 contiene dextrosa, un tipo de azúcar.' },
   ] },
   { id: 'pagos', t: 'Compra y pagos', i: '💳', d: 'Cómo pedir y pagar', p: [
-    { id: 'comprar', q: '¿Cómo hago mi pedido?', r: 'Añade los productos al carrito, completa tus datos de envío y envía el pedido por WhatsApp. Luego haces la transferencia y nos mandas el soporte por el mismo chat.' },
-    { id: 'medios', q: '¿Qué medios de pago reciben?', r: 'Recibimos transferencias por Bancolombia, Nequi, DaviPlata y Bre-B. Al finalizar la compra puedes copiar el número de cada cuenta con un toque.' },
+    { id: 'comprar', q: '¿Cómo hago mi pedido?', r: 'Añade los productos al carrito, completa tus datos de envío y envía el pedido por WhatsApp. Luego haces la transferencia y nos mandas el soporte por el mismo chat. En Bogotá también puedes pedir pago contra entrega*, con coordinación previa.' },
+    { id: 'medios', q: '¿Qué medios de pago reciben?', r: 'Recibimos transferencias por Bancolombia, Nequi, DaviPlata y Bre-B. Al finalizar la compra puedes copiar el número de cada cuenta con un toque. En Bogotá también manejamos pago contra entrega*, sujeto a condiciones.' },
     { id: 'tarjeta', q: '¿Puedo pagar con tarjeta?', r: 'Por ahora no. Recibimos transferencias por Bancolombia, Nequi, DaviPlata y Bre-B.' },
-    { id: 'contraentrega', q: '¿Puedo pagar contra entrega?', r: 'Por ahora no. Tu pedido se procesa cuando recibimos el pago por transferencia.' },
+    { id: 'contraentrega', q: '¿Puedo pagar contra entrega?', r: `Sí, únicamente en Bogotá* y lo coordinamos contigo antes de enviar. Elige esa opción al finalizar tu compra y te confirmamos por WhatsApp si llegamos a tu dirección. <br /><small>*${contraEntrega}</small>` },
     { id: 'datos', q: '¿Qué pasa con mis datos?', r: 'Tu nombre, celular y dirección no se guardan en esta página. Viajan en tu mensaje de WhatsApp y los usamos para despachar tu pedido y atenderte. Conoce más en <a href="/politicas/#privacidad">privacidad</a>.' },
   ] },
   { id: 'envios', t: 'Envíos', i: '🚚', d: 'Costos, tiempos y guía', p: [
@@ -47,5 +47,5 @@ export const temas: Tema[] = [
 
 const todas = temas.flatMap((t) => t.p);
 /** Las que se repiten en las fichas de producto. */
-export const preguntasCompra = ['costo-envio', 'demora', 'medios', 'devolver'].map((id) => todas.find((p) => p.id === id)!);
+export const preguntasCompra = ['costo-envio', 'demora', 'medios', 'contraentrega', 'devolver'].map((id) => todas.find((p) => p.id === id)!);
 export const textoPlano = (h: string) => h.replace(/<[^>]+>/g, '');

@@ -6,7 +6,7 @@ const fichas = grupos.flatMap((g) => [...g.querySelectorAll('details')].map((d) 
 const campo = $<HTMLInputElement>('#pf-q'), wa = $<HTMLAnchorElement>('#pf-wa');
 const VACIAS = new Set(['como', 'que', 'cual', 'cuanto', 'cuando', 'donde', 'puedo', 'para', 'los', 'las', 'una', 'uno', 'con', 'por', 'del', 'mi', 'el', 'la', 'de', 'en', 'se', 'es', 'un', 'y', 'o', 'a', 'me', 'si', 'hay', 'tiene', 'son']);
 // Palabras que la gente usa y que no están escritas igual en las respuestas.
-const IGUAL: Record<string, string> = { domicilio: 'envio', despacho: 'envio', flete: 'envio', llega: 'entrega', plata: 'pago', credito: 'tarjeta', valor: 'cuesta', garantia: 'devol', cambio: 'devol', dosis: 'gotas', embarazada: 'embarazo', bebe: 'lactancia', rastrear: 'rastre', dieta: 'biodiet', pastillas: 'tableta', pastilla: 'tableta', ingredientes: 'contiene' };
+const IGUAL: Record<string, string> = { domicilio: 'envio', despacho: 'envio', flete: 'envio', llega: 'entrega', plata: 'pago', credito: 'tarjeta', contraentrega: 'contra entrega', efectivo: 'contra entrega', soacha: 'contra entrega', valor: 'cuesta', garantia: 'devol', cambio: 'devol', dosis: 'gotas', embarazada: 'embarazo', bebe: 'lactancia', rastrear: 'rastre', dieta: 'biodiet', pastillas: 'tableta', pastilla: 'tableta', ingredientes: 'contiene' };
 let tema = '';
 
 function filtrar() {

@@ -15,6 +15,9 @@ export const cuentas = [
   { nombre: 'Bre-B', numero: '304 573 7547', logo: '/img/breb.webp' },
 ];
 
+// Pago contra entrega: solo Bogotá y con confirmación previa.
+export const contraEntrega = 'Aplican condiciones: disponible solo en Bogotá, según la zona y con coordinación previa por WhatsApp. No cubre Soacha ni otros municipios.';
+
 // Pega aquí los identificadores cuando existan. Vacíos = no se mide nada ni aparece el aviso de cookies.
 export const medicion = {
   metaPixel: '', // solo números, por ejemplo 123456789012345

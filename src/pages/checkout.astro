@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { cuentas, negocio } from '../data/tienda';
+import { contraEntrega, cuentas, negocio } from '../data/tienda';
 const deptos = ['Amazonas','Antioquia','Arauca','Atlántico','Bogotá D.C.','Bolívar','Boyacá','Caldas','Caquetá','Casanare','Cauca','Cesar','Chocó','Córdoba','Cundinamarca','Guainía','Guaviare','Huila','La Guajira','Magdalena','Meta','Nariño','Norte de Santander','Putumayo','Quindío','Risaralda','San Andrés y Providencia','Santander','Sucre','Tolima','Valle del Cauca','Vaupés','Vichada'];
 ---
 <Base crema noindex sinFlotante titulo="Finalizar compra – Productos Bio Infinity" descripcion="Completa los datos de envío de tu pedido.">
@@ -18,14 +18,20 @@ const deptos = ['Amazonas','Antioquia','Arauca','Atlántico','Bogotá D.C.','Bol
         </div>
         <div class="campo"><label for="direccion">Dirección *</label><input id="direccion" name="direccion" type="text" autocomplete="street-address" required /></div>
         <div class="campo"><label for="notas">Notas (opcional)</label><textarea id="notas" name="notas" rows="2"></textarea></div>
+        <fieldset class="pago" id="pago" hidden><legend>¿Cómo quieres pagar?</legend>
+          <label><input type="radio" name="pago" value="transferencia" checked /> Transferencia</label>
+          <label><input type="radio" name="pago" value="contraentrega" /> Contra entrega en Bogotá*</label>
+          <p class="nota">*{contraEntrega}</p>
+        </fieldset>
         <h2>2. Envía tu pedido</h2>
         <button class="boton ancho-total">Enviar pedido por WhatsApp</button>
         <p class="nota">Se abrirá WhatsApp con tu pedido escrito. Envía el mensaje para confirmarlo. Tus datos no se guardan en esta página. <a href="/politicas/#privacidad">Privacidad</a></p>
       </form>
       <div>
         <h2>Tu pedido</h2><ul data-carrito-lista class="lista"></ul><p class="nota">Envío gratis</p><p class="suma"><span>Total</span><strong data-carrito-total></strong></p>
-        <h2 style="margin-top:40px">3. Realiza el pago</h2><p>Transfiere el total a cualquiera de estas cuentas y envíanos el soporte por el mismo chat. Tu pedido se procesa al recibir el pago.</p>
-        <ul class="cuentas">{cuentas.map((c) => <li><img src={c.logo} alt="" width="158" height="107" /><span>{c.nombre}<strong>{c.numero}</strong></span><button type="button" data-copiar={c.numero.replace(/ /g, '')} aria-label={`Copiar número de ${c.nombre}`}>Copiar</button></li>)}</ul>
+        <div id="transferencia"><h2 style="margin-top:40px">3. Realiza el pago</h2><p>Transfiere el total a cualquiera de estas cuentas y envíanos el soporte por el mismo chat. Tu pedido se procesa al recibir el pago.</p>
+        <ul class="cuentas">{cuentas.map((c) => <li><img src={c.logo} alt="" width="158" height="107" /><span>{c.nombre}<strong>{c.numero}</strong></span><button type="button" data-copiar={c.numero.replace(/ /g, '')} aria-label={`Copiar número de ${c.nombre}`}>Copiar</button></li>)}</ul></div>
+        <div id="contra" hidden><h2 style="margin-top:40px">3. Pagas al recibir</h2><p>Envíanos el pedido por WhatsApp. Te confirmamos si llegamos a tu dirección y acordamos el día de la entrega.</p></div>
       </div>
     </div>
   </div>
@@ -36,6 +42,11 @@ const deptos = ['Amazonas','Antioquia','Arauca','Atlántico','Bogotá D.C.','Bol
   import { evento, origen } from '../scripts/medicion';
   if (lineas().length) evento('pago', { valor: total(), productos: lineas().map((l) => l.slug) });
   const f = document.querySelector<HTMLFormElement>('#pedido')!;
+  // El pago contra entrega solo aparece para Bogotá.
+  const depto = f.querySelector<HTMLSelectElement>('#departamento')!, pago = f.querySelector<HTMLElement>('#pago')!;
+  const contra = () => !pago.hidden && new FormData(f).get('pago') === 'contraentrega';
+  const verPago = () => { pago.hidden = depto.value !== 'Bogotá D.C.'; document.querySelector<HTMLElement>('#transferencia')!.hidden = contra(); document.querySelector<HTMLElement>('#contra')!.hidden = !contra(); };
+  f.addEventListener('change', verPago); verPago();
   f.addEventListener('submit', (e) => {
     e.preventDefault();
     if (!lineas().length) return;
@@ -43,7 +54,7 @@ const deptos = ['Amazonas','Antioquia','Arauca','Atlántico','Bogotá D.C.','Bol
     const ahora = new Date();
     const ref = 'BIO-' + [ahora.getMonth() + 1, ahora.getDate(), ahora.getHours(), ahora.getMinutes(), ahora.getSeconds()].map((n) => String(n).padStart(2, '0')).join('');
     const texto = [`Hola, quiero hacer este pedido:`, `*Pedido ${ref}*`, '', ...lineas().map((l) => `• ${l.cantidad} x ${l.nombre}: ${pesos(l.precio * l.cantidad)}`), 'Envío: gratis', `*Total: ${pesos(total())}*`, '',
-      `Nombre: ${d('nombre')}`, `Celular: ${d('telefono')}`, `Dirección: ${d('direccion')}, ${d('ciudad')}, ${d('departamento')}`, ...(d('notas') ? [`Notas: ${d('notas')}`] : []), '', 'Enviaré el soporte de pago por este chat.', ...(origen() ? [`(Origen: ${origen()})`] : [])].join('\n');
+      `Nombre: ${d('nombre')}`, `Celular: ${d('telefono')}`, `Dirección: ${d('direccion')}, ${d('ciudad')}, ${d('departamento')}`, ...(d('notas') ? [`Notas: ${d('notas')}`] : []), '', contra() ? 'Pago: contra entrega en Bogotá. Quedo pendiente de la confirmación.' : 'Pago: transferencia. Enviaré el soporte por este chat.', ...(origen() ? [`(Origen: ${origen()})`] : [])].join('\n');
     evento('pedido', { valor: total(), productos: lineas().map((l) => l.slug) });
     window.open(`https://wa.me/${f.dataset.wa}?text=${encodeURIComponent(texto)}`, '_blank', 'noopener');
   });
@@ -53,5 +64,6 @@ const deptos = ['Amazonas','Antioquia','Arauca','Atlántico','Bogotá D.C.','Bol
   }));
 </script>
 <style>
+  .pago { border: 1px solid #000; padding: 14px 18px; margin: 0 0 24px; } .pago legend { font-weight: 700; padding: 0 8px; } .pago label { display: flex; align-items: center; gap: 10px; padding: 8px 0; } .pago input { width: 20px; height: 20px; accent-color: var(--oro-oscuro); } .pago .nota { margin: 6px 0 0; }
   .arriba { align-items: start; } h1 { font-size: 1.8rem; } h2 { font-size: 1.2rem; } .cuentas { list-style: none; padding: 0; } .cuentas li { display: flex; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--borde); } .cuentas img { width: 56px; height: 38px; object-fit: contain; } .cuentas span { flex: 1; } .cuentas strong { display: block; } .cuentas button { padding: 6px 12px; border: 1px solid #000; font-size: .9rem; }
 </style>
