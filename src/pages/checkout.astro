@@ -28,7 +28,6 @@ const deptos = ['Amazonas','Antioquia','Arauca','Atlántico','Bogotá D.C.','Bol
         <label class="acepto"><input type="checkbox" name="acepta" required /><span>Autorizo a {negocio.nombre} a guardar y usar mis datos para gestionar mi pedido, según la <a href="/politicas/#privacidad" target="_blank" rel="noopener">política de privacidad</a>. *</span></label>
         <button class="boton ancho-total">Enviar pedido por WhatsApp</button>
         <p class="nota">Se abrirá WhatsApp con tu pedido escrito. Envía el mensaje para confirmarlo.</p>
-        <p id="registro" role="status"></p>
       </form>
       <div>
         <h2>Tu pedido</h2><ul data-carrito-lista class="lista"></ul><p class="nota">Envío gratis</p><p class="suma"><span>Total</span><strong data-carrito-total></strong></p>
@@ -38,9 +37,21 @@ const deptos = ['Amazonas','Antioquia','Arauca','Atlántico','Bogotá D.C.','Bol
       </div>
     </div>
   </div>
+  <dialog id="gracias" aria-labelledby="gracias-titulo" aria-describedby="gracias-texto">
+    <div class="caja">
+      <span class="visto" aria-hidden="true"><svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg></span>
+      <h2 id="gracias-titulo" tabindex="-1">¡Gracias por tu compra!</h2>
+      <p class="ref">Pedido <strong data-ref></strong> · <span data-suma></span></p>
+      <p id="gracias-texto" role="status"></p>
+      <a class="boton ancho-total" data-whatsapp href={`https://wa.me/${negocio.whatsapp}`} target="_blank" rel="noopener" data-origen="1">Continuar en WhatsApp</a>
+      <div data-cuentas hidden><h3>¿Vas a transferir ahora?</h3><ul class="cuentas">{cuentas.map((c) => <li><img src={c.logo} alt="" width="158" height="107" /><span>{c.nombre}<strong>{c.numero}</strong></span><button type="button" data-copiar={c.numero.replace(/ /g, '')} aria-label={`Copiar número de ${c.nombre}`}>Copiar</button></li>)}</ul></div>
+      <a class="enlace" data-volver href="/">Volver a la tienda</a>
+      <button type="button" class="enlace" data-corregir hidden>Revisar mis datos</button>
+    </div>
+  </dialog>
 </Base>
 <script>
-  import { lineas, total } from '../scripts/carrito';
+  import { fijar, lineas, total } from '../scripts/carrito';
   import { panel, pesos } from '../data/tienda';
   import { evento, origen } from '../scripts/medicion';
   if (lineas().length) evento('pago', { valor: total(), productos: lineas().map((l) => l.slug) });
@@ -51,18 +62,44 @@ const deptos = ['Amazonas','Antioquia','Arauca','Atlántico','Bogotá D.C.','Bol
   const verPago = () => { pago.hidden = depto.value !== 'Bogotá D.C.'; document.querySelector<HTMLElement>('#transferencia')!.hidden = contra(); document.querySelector<HTMLElement>('#contra')!.hidden = !contra(); };
   f.addEventListener('change', verPago); verPago();
   // Guarda el pedido en el panel. Si falla, reintenta; el pedido igual llega por WhatsApp.
-  const aviso = document.querySelector<HTMLElement>('#registro')!;
-  async function registrar(pedido: object, numero: string) {
-    if (!panel) return;
+  async function registrar(pedido: object) {
+    if (!panel) return false;
     for (const espera of [0, 2000, 6000, 15000]) {
       if (espera) await new Promise((r) => setTimeout(r, espera));
       try {
         const r = await fetch(`${panel}/api/web/pedido`, { method: 'POST', keepalive: true, headers: { 'content-type': 'application/json' }, body: JSON.stringify(pedido) });
-        if (r.ok) { aviso.textContent = `Registramos tu pedido ${numero}. Envía el mensaje de WhatsApp para confirmarlo.`; return; }
-        if (r.status < 500) return;
+        if (r.ok) return true;
+        if (r.status < 500) return false;
       } catch { /* sin conexión: se intenta otra vez */ }
     }
+    return false;
   }
+  // Ventana de agradecimiento. Solo promete que el equipo escribirá cuando el pedido quedó guardado en el panel.
+  type Hecho = { ref: string; total: number; nombre: string; contra: boolean; ok: boolean | null; wa: string };
+  const ventana = document.querySelector<HTMLDialogElement>('#gracias')!;
+  const en = <T extends HTMLElement>(q: string) => ventana.querySelector<T>(q)!;
+  const RECIENTE = 'bio-ultimo-pedido';
+  const recordar = (x: Hecho | null) => { try { x ? sessionStorage.setItem(RECIENTE, JSON.stringify({ ref: x.ref, total: x.total, contra: x.contra, hora: Date.now() })) : sessionStorage.removeItem(RECIENTE); } catch { /* sin almacenamiento */ } };
+  function agradecer(x: Hecho) {
+    en('#gracias-titulo').textContent = x.ok === false ? 'Falta un paso' : `¡Gracias por tu compra${x.nombre ? ', ' + x.nombre : ''}!`;
+    en('[data-ref]').textContent = x.ref; en('[data-suma]').textContent = pesos(x.total);
+    const pago = x.contra ? 'Confirmaremos contigo si llegamos a tu dirección y el día de la entrega.' : 'Cuando transfieras, envíanos el soporte por el mismo chat.';
+    en('#gracias-texto').textContent = x.ok === null ? 'Estamos registrando tu pedido…'
+      : x.ok ? `Recibimos tu pedido. Comunícate con nosotros por WhatsApp para terminar de coordinarlo o, si prefieres, uno de nuestros asesores se comunicará contigo. ${pago}`
+      : 'No pudimos registrar tu pedido automáticamente. Envíanos el mensaje por WhatsApp para recibirlo y atenderte.';
+    en<HTMLAnchorElement>('[data-whatsapp]').href = x.wa;
+    en('[data-cuentas]').hidden = x.contra || x.ok === false; en('[data-volver]').hidden = x.ok !== true; en('[data-corregir]').hidden = x.ok !== false;
+    en('.visto').classList.toggle('falta', x.ok === false);
+    if (!ventana.open) { ventana.showModal(); en('#gracias-titulo').focus(); }
+  }
+  en('[data-corregir]').addEventListener('click', () => ventana.close());
+  en('[data-volver]').addEventListener('click', () => recordar(null));
+  ventana.addEventListener('close', () => { if (!lineas().length) { recordar(null); location.href = '/'; } });
+  // Al volver de WhatsApp, algunos celulares recargan la página: se muestra otra vez el agradecimiento.
+  try {
+    const u = JSON.parse(sessionStorage.getItem(RECIENTE) || 'null');
+    if (u && !lineas().length && Date.now() - u.hora < 36e5) agradecer({ ref: u.ref, total: u.total, contra: u.contra, nombre: '', ok: true, wa: `https://wa.me/${f.dataset.wa}?text=${encodeURIComponent(`Hola, acabo de hacer el pedido ${u.ref} en la página.`)}` });
+  } catch { /* dato dañado: se ignora */ }
   // Volver a enviar el mismo pedido no lo duplica.
   let anterior = { huella: '', id: '', ref: '' };
   f.addEventListener('submit', (e) => {
@@ -75,9 +112,16 @@ const deptos = ['Amazonas','Antioquia','Arauca','Atlántico','Bogotá D.C.','Bol
     const { id, ref } = anterior;
     const texto = [`Hola, quiero hacer este pedido:`, `*Pedido ${ref}*`, '', ...lineas().map((l) => `• ${l.cantidad} x ${l.nombre}: ${pesos(l.precio * l.cantidad)}`), 'Envío: gratis', `*Total: ${pesos(total())}*`, '',
       `Nombre: ${d('nombre')}`, `Celular: ${d('telefono')}`, `Dirección: ${d('direccion')}, ${d('ciudad')}, ${d('departamento')}`, ...(d('notas') ? [`Notas: ${d('notas')}`] : []), '', contra() ? 'Pago: contra entrega en Bogotá. Quedo pendiente de la confirmación.' : 'Pago: transferencia. Enviaré el soporte por este chat.', ...(origen() ? [`(Origen: ${origen()})`] : [])].join('\n');
-    registrar({ id, numero: ref, ...datos }, ref);
+    const wa = `https://wa.me/${f.dataset.wa}?text=${encodeURIComponent(texto)}`;
+    const hecho: Hecho = { ref, total: total(), nombre: d('nombre').split(/\s+/)[0].slice(0, 24), contra: contra(), ok: null, wa };
+    agradecer(hecho);
+    registrar({ id, numero: ref, ...datos }).then((ok) => {
+      hecho.ok = ok;
+      if (ok) { recordar(hecho); lineas().forEach((l) => fijar(l.slug, 0)); }
+      agradecer(hecho);
+    });
     evento('pedido', { valor: total(), productos: lineas().map((l) => l.slug) });
-    window.open(`https://wa.me/${f.dataset.wa}?text=${encodeURIComponent(texto)}`, '_blank', 'noopener');
+    window.open(wa, '_blank', 'noopener');
   });
   document.querySelectorAll<HTMLButtonElement>('[data-copiar]').forEach((b) => b.addEventListener('click', async () => {
     try { await navigator.clipboard.writeText(b.dataset.copiar!); b.textContent = 'Copiado'; } catch { b.textContent = b.dataset.copiar!; }
@@ -85,7 +129,11 @@ const deptos = ['Amazonas','Antioquia','Arauca','Atlántico','Bogotá D.C.','Bol
   }));
 </script>
 <style>
+  #gracias { inset: 0; margin: auto; width: min(520px, 100% - 28px); height: fit-content; max-height: calc(100dvh - 28px); padding: 0; border: 0; border-top: 6px solid var(--oro); background: #fff; color: #000; overflow-y: auto; } #gracias::backdrop { background: #000000b3; }
+  .caja { padding: 30px clamp(20px, 5vw, 38px) 28px; text-align: center; } .caja h2 { font-size: clamp(1.35rem, 5vw, 1.7rem); margin: 0 0 8px; outline: 0; } .caja p { text-align: center; } .caja .ref { margin: 0 0 14px; color: var(--gris); } .caja .ref strong { color: #000; } #gracias-texto { margin: 0 0 20px; }
+  .visto { display: grid; place-items: center; width: 70px; height: 70px; margin: 0 auto 16px; border-radius: 50%; background: var(--oro-oscuro); color: #fff; } .visto.falta { display: none; }
+  .caja h3 { font-size: 1rem; margin: 26px 0 0; } .caja .cuentas { margin: 6px 0 0; text-align: left; } .caja > .enlace { display: inline-block; margin-top: 18px; padding: 8px; }
   .pago { border: 1px solid #000; padding: 14px 18px; margin: 0 0 24px; } .pago legend { font-weight: 700; padding: 0 8px; } .pago label { display: flex; align-items: center; gap: 10px; padding: 8px 0; } .pago input { width: 20px; height: 20px; accent-color: var(--oro-oscuro); } .pago .nota { margin: 6px 0 0; }
-  .acepto { display: flex; gap: 12px; align-items: flex-start; margin: 0 0 20px; line-height: 1.45; } .acepto input { flex: none; width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--oro-oscuro); } #registro { margin: 12px 0 0; font-weight: 700; } #registro:empty { display: none; }
+  .acepto { display: flex; gap: 12px; align-items: flex-start; margin: 0 0 20px; line-height: 1.45; } .acepto input { flex: none; width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--oro-oscuro); }
   .arriba { align-items: start; } h1 { font-size: 1.8rem; } h2 { font-size: 1.2rem; } .cuentas { list-style: none; padding: 0; } .cuentas li { display: flex; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--borde); } .cuentas img { width: 56px; height: 38px; object-fit: contain; } .cuentas span { flex: 1; } .cuentas strong { display: block; } .cuentas button { padding: 6px 12px; border: 1px solid #000; font-size: .9rem; }
 </style>
