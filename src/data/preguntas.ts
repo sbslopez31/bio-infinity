@@ -35,7 +35,7 @@ export const temas: Tema[] = [
   ] },
   { id: 'envios', t: 'Envíos', i: '🚚', d: 'Costos, tiempos y guía', p: [
     { id: 'costo-envio', q: '¿Cuánto cuesta el envío?', r: 'El envío es gratis a toda Colombia.' },
-    { id: 'demora', q: '¿Cuánto se demora?', r: 'El despacho se hace entre 2 y 3 días hábiles después de la compra. El tiempo de entrega depende de la transportadora y de tu ciudad.' },
+    { id: 'demora', q: '¿Cuánto se demora?', r: 'El despacho se hace entre 1 y 4 días hábiles después de la compra. El tiempo de entrega depende de la transportadora y de tu ciudad.' },
     { id: 'guia', q: '¿Cómo rastreo mi pedido?', r: 'Te enviamos tu número de pedido y de guía para que lo rastrees con la transportadora. Si no lo tienes a la mano, escríbenos por WhatsApp.' },
   ] },
   { id: 'cambios', t: 'Devoluciones', i: '🔄', d: 'Cambios y reembolsos', p: [
