@@ -48,7 +48,7 @@ p, .texto li, .fases li { text-align: justify; hyphens: none; -webkit-hyphens: n
 .atributos img { margin: 0 auto 12px; }
 .fabricacion { padding: 60px 20px; text-align: center; background: linear-gradient(#f3ebe5, var(--crema)); }
 .fabricacion h2 { font-size: 1.2rem; text-transform: uppercase; } .fabricacion div { display: flex; gap: 20px; align-items: center; justify-content: center; } .fabricacion p { max-width: 390px; margin: 0; }
-.crema { background: var(--crema); padding-block: 60px; } .hoja { background: #fff; padding: clamp(22px, 4vw, 50px); }
+.crema { background: var(--crema); padding-block: 60px; } .blanca { padding-block: clamp(34px, 5vw, 70px) clamp(50px, 7vw, 90px); } .hoja { background: #fff; padding: clamp(22px, 4vw, 50px); }
 .texto { max-width: 820px; } .texto h2 { font-size: 1.35rem; margin-top: 1.6em; } .texto h3 { font-size: 1.1rem; margin-top: 1.2em; } .texto li { margin-bottom: .45em; }
 
 .campo { display: grid; gap: 6px; margin-bottom: 18px; } .campo label { font-weight: 700; }
