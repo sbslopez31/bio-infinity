@@ -5,17 +5,11 @@ import Fabricacion from '../components/Fabricacion.astro';
 import Tarjeta from '../components/Tarjeta.astro';
 import { productos } from '../data/tienda';
 // Solo datos que ya aparecen en las fichas y en las políticas.
-const cifras = [['+25', 'ingredientes en Complex'], ['10 PPM', 'de hidrógeno en Essential H2'], ['$ 0', 'de envío a toda Colombia'], ['2 a 3', 'días hábiles para despachar tu pedido']];
+const cifras = [['+25', 'ingredientes en Complex'], ['10 PPM', 'de hidrógeno en Essential H2'], ['Envío gratis', 'a toda Colombia'], ['1 día hábil', 'para despachar tu pedido']];
 const pilares = [
   ['Pureza', 'Ingredientes seleccionados. Sabemos de dónde vienen y te contamos qué contiene cada producto.', '<path d="M12 3s6.5 6.8 6.5 11.300a6.5 6.5 0 0 1-13 0C5.5 9.8 12 3 12 3Z"/><path d="M9 14.500a3 3 0 0 0 3 3"/>'],
   ['Ciencia', 'Respaldo de laboratorios en Estados Unidos, con certificación GMP.', '<path d="M9.5 3h5M10.5 3v6.200L5.2 18a2 2 0 0 0 1.7 3h10.200a2 2 0 0 0 1.7-3l-5.3-8.800V3"/><path d="M7.8 15h8.4"/>'],
   ['Compromiso', 'Soporte personalizado. Te atendemos por WhatsApp antes y después de tu compra.', '<path d="M12 20s-7.5-4.6-7.5-10.200A4.3 4.3 0 0 1 12 7.200a4.3 4.3 0 0 1 7.5 2.600C19.5 15.4 12 20 12 20Z"/>'],
-];
-const camino = [
-  ['Se elabora en Estados Unidos', 'En instalaciones registradas ante la FDA y con certificación GMP de buenas prácticas de manufactura.'],
-  ['Lo traemos a Colombia', 'Somos una marca colombiana y nuestro equipo te atiende desde Bogotá.'],
-  ['Llega a tu casa', 'Despachamos entre 2 y 3 días hábiles después de tu compra, con envío gratis y número de guía.'],
-  ['Seguimos contigo', 'Resolvemos tus dudas por WhatsApp y recibes acceso a Bio Diet, nuestra guía incluida para clientes.'],
 ];
 ---
 <Base titulo="Quiénes somos – Productos Bio Infinity Colombia" descripcion="Somos una marca colombiana con visión global. Traemos a Colombia suplementos de alta pureza elaborados con laboratorios de Estados Unidos.">
@@ -32,7 +26,7 @@ const camino = [
   <section class="cifras" aria-label="Bio Infinity en datos"><dl class="ancho">{cifras.map(([n, t]) => <div><dt>{n}</dt><dd>{t}</dd></div>)}</dl></section>
 
   <section class="ancho seccion historia">
-    <figure><img src="/img/laboratorio.webp" srcset="/img/laboratorio-660.webp 660w, /img/laboratorio.webp 1024w" sizes="(max-width: 800px) 92vw, 560px" alt="Técnicos con traje de protección en una planta de producción" width="1024" height="560" loading="lazy" /></figure>
+    <figure><img src="/img/frutas-plantas.webp" srcset="/img/frutas-plantas-560.webp 560w, /img/frutas-plantas.webp 1000w" sizes="(max-width: 800px) 92vw, 520px" alt="Frasco de vidrio con frutas, hojas y raíces" width="1000" height="1000" loading="lazy" /></figure>
     <div>
       <p class="ceja">Nuestra historia</p>
       <h2>Tu puente hacia una vida más vital</h2>
@@ -46,21 +40,6 @@ const camino = [
     <h2 class="titulo">Nuestros pilares</h2>
     <div class="pilares">{pilares.map(([t, d, i]) => <article><span aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" set:html={i} /></span><h3>{t}</h3><p>{d}</p></article>)}</div>
   </div></section>
-
-  <section class="real">
-    <div class="foto"><img src="/img/naturales.webp" alt="Frutas y plantas en un laboratorio" width="700" height="700" loading="lazy" /></div>
-    <div class="oro">
-      <h2>Bienestar real en un mundo de promesas falsas</h2>
-      <p>Después de años en la industria del bienestar y de conectar con personas que buscaban un cambio real, decidimos crear <strong>Bio Infinity</strong>.</p>
-      <p>Nuestra marca es el resultado de la transparencia: sabemos de dónde vienen nuestros ingredientes (EE. UU.) y te contamos con claridad qué contiene cada producto.</p>
-      <a class="boton claro" href="/producto/complex/#explorar">Descubre los ingredientes</a>
-    </div>
-  </section>
-
-  <section class="ancho seccion">
-    <h2 class="titulo">De Estados Unidos a tu casa</h2>
-    <ol class="camino">{camino.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}</ol>
-  </section>
 
   <section class="ancho linea-p">
     <h2 class="titulo">Nuestra línea</h2>
@@ -76,18 +55,13 @@ const camino = [
   .portada h1 { font: 900 clamp(2rem, 4.6vw, 3.5rem)/1.05 Raleway, sans-serif; text-transform: uppercase; margin-bottom: .5em; } .portada p { margin-bottom: 0; font-size: 1.12rem; } .portada .ceja { margin-bottom: 10px; color: var(--oro-claro); font-size: .88rem; } .portada img { width: min(100%, 460px); aspect-ratio: 1; margin: auto; }
   .cifras { background: #000; color: #fff; border-top: 1px solid var(--oro-borde); } .cifras dl { display: grid; grid-template-columns: repeat(4, 1fr); margin-block: 0; } .cifras dl div { padding: 30px 16px; text-align: center; border-left: 1px solid var(--oro-borde); } .cifras dl div:first-child { border: 0; }
   .cifras dt { color: var(--oro-claro); font: 700 clamp(1.6rem, 3vw, 2.3rem)/1.1 Poppins, sans-serif; } .cifras dd { margin: 8px 0 0; line-height: 1.35; }
-  .historia { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; } .historia figure { margin: 0; position: relative; padding: 0 18px 18px 0; } .historia figure::before { content: ''; position: absolute; inset: 18px 0 0 18px; border: 2px solid var(--oro); } .historia img { position: relative; width: 100%; aspect-ratio: 1 / .86; object-fit: cover; }
+  .historia { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; } .historia figure { margin: 0; position: relative; padding: 0 18px 18px 0; } .historia figure::before { content: ''; position: absolute; inset: 18px 0 0 18px; border: 2px solid var(--oro); } .historia img { position: relative; width: 100%; aspect-ratio: 1; object-fit: cover; }
   .historia h2 { font: 900 clamp(1.6rem, 3vw, 2.2rem)/1.12 Raleway, sans-serif; } .promesa { padding: 16px 20px; border-left: 4px solid var(--oro); background: var(--crema); margin-bottom: 0; }
   .fondo-pilares { background: url(/img/fondo-claro.webp) center / cover; } .pilares { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; } .pilares article { padding: 36px 30px; background: #fff; border: 1px solid var(--borde); border-top: 4px solid var(--oro); text-align: center; } .pilares span { display: grid; place-items: center; width: 72px; height: 72px; margin: 0 auto 18px; border-radius: 50%; background: #000; color: var(--oro-claro); } .pilares p { margin: 0; text-align: justify; text-align-last: center; }
-  .real { display: grid; grid-template-columns: 1fr 1fr; } .foto { position: relative; min-height: 440px; } .foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .oro { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; background: var(--oro-oscuro); color: #fff; padding: clamp(36px, 6vw, 90px) clamp(22px, 6vw, 90px); } .oro h2 { font: 900 clamp(1.7rem, 3.2vw, 2.5rem)/1.08 Raleway, sans-serif; } .oro .boton { margin-top: 12px; box-shadow: none; } .oro .boton:hover { background: #000; color: #fff; }
-  .camino { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; margin: 0; padding: 0; list-style: none; counter-reset: c; } .camino li { position: relative; counter-increment: c; text-align: center; } .camino li::before { content: counter(c); position: relative; z-index: 1; display: grid; place-items: center; width: 58px; height: 58px; margin: 0 auto 18px; border-radius: 50%; background: var(--oro-oscuro); color: #fff; font: 700 1.3rem Poppins, sans-serif; }
-  .camino li:not(:last-child)::after { content: ''; position: absolute; top: 28px; left: 50%; width: calc(100% + 30px); height: 2px; background: var(--oro); } .camino h3 { font-size: 1.08rem; } .camino p { margin: 0; text-align: justify; text-align-last: center; }
-  .linea-p { padding-bottom: clamp(56px, 8vw, 100px); } .linea-p .titulo { margin-bottom: .6em; } .frase { max-width: 640px; margin: 0 auto 44px; text-align: center; font: 500 1.08rem/1.5 Poppins, sans-serif; } .sellos-n { max-width: 820px; margin: 70px auto 0; padding-top: 46px; border-top: 1px solid var(--borde); }
+  .linea-p { padding-top: clamp(56px, 8vw, 100px); padding-bottom: clamp(56px, 8vw, 100px); } .linea-p .titulo { margin-bottom: .6em; } .frase { max-width: 640px; margin: 0 auto 44px; text-align: center; font: 500 1.08rem/1.5 Poppins, sans-serif; } .sellos-n { max-width: 820px; margin: 70px auto 0; padding-top: 46px; border-top: 1px solid var(--borde); }
   @media (max-width: 800px) {
     .portada .ancho { grid-template-columns: minmax(0, 1fr); gap: 10px; padding-block: 40px 30px; } .portada img { width: 280px; }
     .cifras dl { grid-template-columns: 1fr 1fr; } .cifras dl div { padding: 22px 10px; } .cifras dl div:nth-child(odd) { border-left: 0; } .cifras dl div:nth-child(n + 3) { border-top: 1px solid var(--oro-borde); }
-    .historia, .real, .pilares { grid-template-columns: minmax(0, 1fr); } .historia { gap: 34px; } .historia img { aspect-ratio: 1.5; } .pilares { gap: 16px; } .pilares article { padding: 28px 22px; } .foto { min-height: 260px; }
-    .camino { grid-template-columns: minmax(0, 1fr); gap: 0; } .camino li { padding: 0 0 30px 78px; text-align: left; } .camino li:last-child { padding-bottom: 0; } .camino li::before { position: absolute; left: 0; top: 0; margin: 0; } .camino li:not(:last-child)::after { top: 0; left: 28px; width: 2px; height: 100%; } .camino p { text-align-last: left; }
+    .historia, .pilares { grid-template-columns: minmax(0, 1fr); } .historia { gap: 34px; } .pilares { gap: 16px; } .pilares article { padding: 28px 22px; }
   }
 </style>
