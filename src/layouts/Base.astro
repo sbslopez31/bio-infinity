@@ -68,7 +68,7 @@ const actual = (h: string) => (h === '/' ? Astro.url.pathname === '/' : Astro.ur
         <div><h3>Contáctanos</h3><a href={`tel:+${negocio.whatsapp}`}>{negocio.telefono}</a><span>{negocio.ciudad}</span><a href={`mailto:${negocio.email}`}>{negocio.email}</a><a href={negocio.instagram} target="_blank" rel="noopener">Instagram</a></div>
         <div><h3>Noticias y descuentos</h3><p>Recibe novedades y promociones directamente en tu WhatsApp.</p><a class="boton" href={wa('Hola, quiero recibir noticias y descuentos de Bio Infinity.')} target="_blank" rel="noopener">Suscribirme</a></div>
       </div>}
-      <p class="copia">Los productos de esta tienda son suplementos dietarios, no son medicamentos y no suplen una alimentación equilibrada.<br />Copyright © {new Date().getFullYear()} Productos Bio Infinity · By: SBS · <a href="/politicas/">Políticas y privacidad</a> · <a href="https://www.sic.gov.co" target="_blank" rel="noopener">Superintendencia de Industria y Comercio</a>{negocio.identificacion && <><br />{negocio.identificacion}</>}</p>
+      <p class="copia">Los productos de Bio Infinity no son medicamentos y no suplen una alimentación equilibrada.<br />Copyright © {new Date().getFullYear()} By SBS · <a href="/politicas/">Políticas y privacidad</a>{negocio.identificacion && <><br />{negocio.identificacion}</>}</p>
     </footer>
 
     {!simple && !sinFlotante && <aside aria-label="Ayuda"><a class="flotante" href={wa('Hola, necesito ayuda.')} target="_blank" rel="noopener" aria-label="¿Necesitas ayuda? Escríbenos por WhatsApp"><Icono n="whatsapp" /></a></aside>}
