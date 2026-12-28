@@ -25,7 +25,7 @@ export const contraEntrega = 'Aplican condiciones: disponible solo en Bogotá, s
 
 // Pega aquí los identificadores cuando existan. Vacíos = no se mide nada.
 export const medicion = {
-  metaPixel: '', // solo números, por ejemplo 123456789012345
+  metaPixel: '1235591955806001', // solo números, por ejemplo 123456789012345
   ga4: 'G-HXGLM37DTZ', // Google Analytics
 };
 
