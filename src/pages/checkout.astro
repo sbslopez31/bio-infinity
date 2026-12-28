@@ -94,7 +94,6 @@ const deptos = ['Amazonas','Antioquia','Arauca','Atlántico','Bogotá D.C.','Bol
     en('#gracias-texto').textContent = cerrada
       ? (x.ok ? (x.contra ? 'Uno de nuestros asesores se comunicará contigo para confirmar la entrega.' : 'Uno de nuestros asesores revisará tu comprobante y se comunicará contigo para confirmar tu pedido.') : 'Cuando recibamos tu mensaje de WhatsApp, uno de nuestros asesores te confirmará el pedido.')
       : x.ok ? `${paso} Uno de nuestros asesores también se comunicará contigo para confirmar tu compra.` : `${paso} Envíalo por WhatsApp junto con el mensaje de tu pedido.`;
-    en<HTMLAnchorElement>('[data-whatsapp]').href = x.wa;
     en('[data-enviado]').textContent = x.contra ? 'Ya escribí por WhatsApp' : 'Ya envié el comprobante';
     en('[data-cuentas]').hidden = cerrada || x.contra; en('[data-abierta]').hidden = cerrada; en('.visto').hidden = !cerrada;
     if (!ventana.open) ventana.showModal();
@@ -103,6 +102,8 @@ const deptos = ['Amazonas','Antioquia','Arauca','Atlántico','Bogotá D.C.','Bol
     if (actual && !lineas().length) actual.items.forEach(([s, n]) => fijar(s, n));
     ventana.close(); f.scrollIntoView();
   };
+  // El mensaje lleva datos del cliente: no se escribe en el enlace para que ninguna herramienta de medición lo lea.
+  en('[data-whatsapp]').addEventListener('click', (e) => { e.preventDefault(); if (actual) window.open(actual.wa, '_blank', 'noopener'); });
   en('[data-corregir]').addEventListener('click', revisarDatos);
   en('[data-enviado]').addEventListener('click', () => { cerrada = true; olvidar(); mostrar(actual!); en('#gracias-titulo').focus(); });
   en('[data-finalizar]').addEventListener('click', () => { olvidar(); lineas().forEach((l) => fijar(l.slug, 0)); });
@@ -120,7 +121,8 @@ const deptos = ['Amazonas','Antioquia','Arauca','Atlántico','Bogotá D.C.','Bol
     const d = (k: string) => String(new FormData(f).get(k) || '').trim();
     const datos = { nombre: d('nombre'), telefono: d('telefono'), departamento: d('departamento'), ciudad: d('ciudad'), direccion: d('direccion'), notas: d('notas'), pago: contra() ? 'contraentrega' : 'transferencia', acepta: !!d('acepta'), empresa: d('empresa'), origen: origen(), total: total(), items: lineas().map((l) => ({ id: l.id, n: l.cantidad })) };
     const ahora = new Date();
-    if (!anterior.id || Date.now() - anterior.hora > 36e5) anterior = { id: crypto.randomUUID(), hora: Date.now(), ref: 'BIO-' + [ahora.getMonth() + 1, ahora.getDate(), ahora.getHours(), ahora.getMinutes(), ahora.getSeconds()].map((n) => String(n).padStart(2, '0')).join('') };
+    const nuevo = !anterior.id || Date.now() - anterior.hora > 36e5;
+    if (nuevo) anterior = { id: crypto.randomUUID(), hora: Date.now(), ref: 'BIO-' + [ahora.getMonth() + 1, ahora.getDate(), ahora.getHours(), ahora.getMinutes(), ahora.getSeconds()].map((n) => String(n).padStart(2, '0')).join('') };
     const { id, ref } = anterior;
     const texto = [`Hola, quiero hacer este pedido:`, `*Pedido ${ref}*`, '', ...lineas().map((l) => `• ${l.cantidad} x ${l.nombre}: ${pesos(l.precio * l.cantidad)}`), 'Envío: gratis', `*Total: ${pesos(total())}*`, '',
       `Nombre: ${d('nombre')}`, `Celular: ${d('telefono')}`, `Dirección: ${d('direccion')}, ${d('ciudad')}, ${d('departamento')}`, ...(d('notas') ? [`Notas: ${d('notas')}`] : []), '', contra() ? 'Pago: contra entrega en Bogotá. Quedo pendiente de la confirmación.' : 'Pago: transferencia. Enviaré el soporte por este chat.', ...(origen() ? [`(Origen: ${origen()})`] : [])].join('\n');
@@ -133,7 +135,7 @@ const deptos = ['Amazonas','Antioquia','Arauca','Atlántico','Bogotá D.C.','Bol
       if (!cerrada) recordar(hecho);
       if (ventana.open) { lineas().forEach((l) => fijar(l.slug, 0)); mostrar(hecho); }
     });
-    evento('pedido', { valor: total(), productos: lineas().map((l) => l.slug) });
+    if (nuevo) evento('pedido', { valor: total(), productos: lineas().map((l) => l.slug) });
     window.open(wa, '_blank', 'noopener');
   });
   document.querySelectorAll<HTMLButtonElement>('[data-copiar]').forEach((b) => b.addEventListener('click', async () => {

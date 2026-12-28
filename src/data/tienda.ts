@@ -25,7 +25,7 @@ export const contraEntrega = 'Aplican condiciones: disponible solo en Bogotá, s
 // Pega aquí los identificadores cuando existan. Vacíos = no se mide nada ni aparece el aviso de cookies.
 export const medicion = {
   metaPixel: '', // solo números, por ejemplo 123456789012345
-  ga4: '', // por ejemplo G-XXXXXXXXXX
+  ga4: 'G-HXGLM37DTZ', // Google Analytics
 };
 
 export const leyenda =

@@ -14,6 +14,8 @@ const leer = (s: Storage, k: string) => { try { return s.getItem(k); } catch { r
 const guardar = (s: Storage, k: string, v: string) => { try { s.setItem(k, v); } catch { /* sin almacenamiento */ } };
 const hayMedicion = !!(medicion.metaPixel || medicion.ga4);
 let cargado = false;
+// La web de prueba muestra el aviso, pero no envía visitas a las cuentas reales.
+const esReal = /(^|\.)productosbioinfinity\.com$/.test(location.hostname);
 
 export function evento(tipo: string, d: Datos = {}) {
   if (!cargado) return;
@@ -33,13 +35,14 @@ function guardarOrigen() {
 }
 
 function cargar() {
-  if (cargado || !hayMedicion) return;
+  if (cargado || !hayMedicion || !esReal) return;
   cargado = true;
   const poner = (src: string) => { const s = document.createElement('script'); s.async = true; s.src = src; document.head.append(s); };
   if (medicion.metaPixel) {
     const f: any = (w.fbq = function () { f.callMethod ? f.callMethod.apply(f, arguments) : f.queue.push(arguments); });
     w._fbq = f; f.push = f; f.loaded = true; f.version = '2.0'; f.queue = [];
     poner('https://connect.facebook.net/es_LA/fbevents.js');
+    w.fbq('set', 'autoConfig', false, medicion.metaPixel); // sin eventos automáticos: solo los de esta lista
     w.fbq('init', medicion.metaPixel);
     w.fbq('track', 'PageView');
   }
@@ -47,7 +50,7 @@ function cargar() {
     w.dataLayer = w.dataLayer || [];
     w.gtag = function () { w.dataLayer.push(arguments); };
     w.gtag('js', new Date());
-    w.gtag('config', medicion.ga4);
+    w.gtag('config', medicion.ga4, { allow_google_signals: false, allow_ad_personalization_signals: false });
     poner(`https://www.googletagmanager.com/gtag/js?id=${medicion.ga4}`);
   }
   const p = productos.find((x) => x.slug === document.body.dataset.producto);
