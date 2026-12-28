@@ -61,7 +61,7 @@ export function iniciar() {
       const n = agregar.hasAttribute('data-usa-cantidad') && campo ? Math.max(1, Number(campo.value) || 1) : 1;
       const slug = agregar.dataset.agregar!;
       sumar(slug, n);
-      evento('carrito', { valor: (productos.find((p) => p.slug === slug)?.precio || 0) * n, productos: [slug] });
+      evento('carrito', { valor: (productos.find((p) => p.slug === slug)?.precio || 0) * n, productos: [[slug, n]] });
       if (panel && !panel.open) panel.showModal();
     } else if (fij) {
       // La lista se vuelve a dibujar: se devuelve el foco al mismo botón para quien usa teclado.

@@ -11,7 +11,7 @@ const migas = { '@type': 'BreadcrumbList', itemListElement: [['Inicio', '/'], ['
 const ficha = {
   '@type': 'Product', sku: p.slug, category: 'Suplementos dietarios', name: p.nombre, description: p.resumen, image: p.imagenes.map((i) => new URL(i.src, Astro.site).href), brand: { '@type': 'Brand', name: 'Bio Infinity' },
   offers: { '@type': 'Offer', url: new URL(`/producto/${p.slug}/`, Astro.site).href, price: p.precio, priceCurrency: 'COP', availability: 'https://schema.org/InStock', itemCondition: 'https://schema.org/NewCondition', seller: { '@type': 'OnlineStore', '@id': abs('/#empresa'), name: negocio.nombre },
-    shippingDetails: { '@type': 'OfferShippingDetails', shippingRate: { '@type': 'MonetaryAmount', value: 0, currency: 'COP' }, shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'CO' }, deliveryTime: { '@type': 'ShippingDeliveryTime', handlingTime: { '@type': 'QuantitativeValue', minValue: 2, maxValue: 3, unitCode: 'DAY' } } } },
+    shippingDetails: { '@type': 'OfferShippingDetails', shippingRate: { '@type': 'MonetaryAmount', value: 0, currency: 'COP' }, shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'CO' }, deliveryTime: { '@type': 'ShippingDeliveryTime', handlingTime: { '@type': 'QuantitativeValue', minValue: 1, maxValue: 4, unitCode: 'DAY' } } } },
 };
 const datos = { '@context': 'https://schema.org', '@graph': [ficha, migas] };
 ---

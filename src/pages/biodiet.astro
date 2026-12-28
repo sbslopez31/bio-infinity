@@ -38,7 +38,7 @@ const incluye = [
     <section class="ancho seccion"><h2 class="titulo">Qué encuentras adentro</h2><div class="incluye">{incluye.map(([i, t, d]) => <article><span aria-hidden="true">{i}</span><h3>{t}</h3><p>{d}</p></article>)}</div><p class="nota centro">Consulta con tu médico antes de iniciar un plan de alimentación o ejercicio.</p></section>
   </div>
   <div id="guia" hidden>
-    <div class="bd-top"><div class="ancho"><div><p class="etiqueta">Clientes BIO</p><h1>Mi Bio Diet</h1></div><button type="button" data-salir>Salir</button></div></div>
+    <div class="bd-top"><div class="ancho"><div><p class="etiqueta">Clientes BIO</p><h2>Mi Bio Diet</h2></div><button type="button" data-salir>Salir</button></div></div>
     <div class="bd-tabs"><div class="ancho" role="tablist" aria-label="Secciones de Bio Diet">{pestanas.map(([id, t]) => <button type="button" role="tab" id={`tab-${id}`} data-tab={id} aria-controls="vista">{t}</button>)}</div></div>
     <div id="vista" class="ancho" role="tabpanel"></div>
   </div>

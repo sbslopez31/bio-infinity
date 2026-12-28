@@ -17,8 +17,9 @@ import { negocio } from '../data/tienda';
   </div>
 </Base>
 <script>
+  import { evento, origen } from '../scripts/medicion';
   const f = document.querySelector<HTMLFormElement>('#contacto')!;
-  f.addEventListener('submit', (e) => { e.preventDefault(); const d = new FormData(f); location.href = `https://wa.me/${f.dataset.wa}?text=${encodeURIComponent(`Hola, soy ${d.get('nombre')}.\n\n${d.get('mensaje')}`)}`; });
+  f.addEventListener('submit', (e) => { e.preventDefault(); const d = new FormData(f); evento('whatsapp'); location.href = `https://wa.me/${f.dataset.wa}?text=${encodeURIComponent(`Hola, soy ${d.get('nombre')}.\n\n${d.get('mensaje')}${origen() ? `\n(Origen: ${origen()})` : ''}`)}`; });
 </script>
 <style>
   .arriba { align-items: start; } h1 { font-size: clamp(1.6rem, 3vw, 2rem); } .sub { display: block; margin-top: .5rem; font-size: 1.15rem; line-height: 1.35; color: var(--oro-oscuro); } .datos { display: grid; grid-template-columns: 1fr 1fr 1.4fr; gap: 30px; margin-top: 70px; overflow-wrap: anywhere; } .datos h2 { font-size: 1.1rem; margin-bottom: .3em; color: var(--oro-oscuro); }

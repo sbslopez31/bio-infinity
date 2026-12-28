@@ -57,7 +57,7 @@ const deptos = ['Amazonas','Antioquia','Arauca','Atlántico','Bogotá D.C.','Bol
   import { fijar, lineas, total } from '../scripts/carrito';
   import { panel, pesos } from '../data/tienda';
   import { evento, origen } from '../scripts/medicion';
-  if (lineas().length) evento('pago', { valor: total(), productos: lineas().map((l) => l.slug) });
+  if (lineas().length) evento('pago', { valor: total(), productos: lineas().map((l) => [l.slug, l.cantidad]) });
   const f = document.querySelector<HTMLFormElement>('#pedido')!;
   // El pago contra entrega solo aparece para Bogotá.
   const depto = f.querySelector<HTMLSelectElement>('#departamento')!, pago = f.querySelector<HTMLElement>('#pago')!;
@@ -135,7 +135,7 @@ const deptos = ['Amazonas','Antioquia','Arauca','Atlántico','Bogotá D.C.','Bol
       if (!cerrada) recordar(hecho);
       if (ventana.open) { lineas().forEach((l) => fijar(l.slug, 0)); mostrar(hecho); }
     });
-    if (nuevo) evento('pedido', { valor: total(), productos: lineas().map((l) => l.slug) });
+    if (nuevo) evento('pedido', { valor: total(), productos: lineas().map((l) => [l.slug, l.cantidad]) });
     window.open(wa, '_blank', 'noopener');
   });
   document.querySelectorAll<HTMLButtonElement>('[data-copiar]').forEach((b) => b.addEventListener('click', async () => {

@@ -1,7 +1,7 @@
 // Medición de visitas y anuncios. Se carga si hay identificadores en tienda.ts y el visitante no la desactivó en Políticas.
 import { medicion, productos } from '../data/tienda';
 
-type Datos = { valor?: number; productos?: string[] };
+type Datos = { valor?: number; productos?: [slug: string, cantidad: number][] };
 const NOMBRES: Record<string, [meta: string, google: string]> = {
   producto: ['ViewContent', 'view_item'],
   carrito: ['AddToCart', 'add_to_cart'],
@@ -20,9 +20,10 @@ const esReal = /(^|\.)productosbioinfinity\.com$/.test(location.hostname);
 export function evento(tipo: string, d: Datos = {}) {
   if (!cargado) return;
   const [meta, google] = NOMBRES[tipo];
-  const ids = d.productos || [];
-  if (medicion.metaPixel) w.fbq('track', meta, { currency: 'COP', value: d.valor || 0, content_ids: ids, content_type: 'product' });
-  if (medicion.ga4) w.gtag('event', google, { currency: 'COP', value: d.valor || 0, items: ids.map((id) => ({ item_id: id })) });
+  // El identificador es el mismo de la ficha y del catálogo, para que Google y Meta reconozcan cada producto.
+  const lista = (d.productos || []).flatMap(([slug, n]) => { const p = productos.find((x) => x.slug === slug); return p ? [{ p, n }] : []; });
+  if (medicion.metaPixel) w.fbq('track', meta, { currency: 'COP', value: d.valor || 0, content_type: 'product', content_ids: lista.map(({ p }) => p.slug), contents: lista.map(({ p, n }) => ({ id: p.slug, quantity: n, item_price: p.precio })) });
+  if (medicion.ga4) w.gtag('event', google, { currency: 'COP', value: d.valor || 0, items: lista.map(({ p, n }) => ({ item_id: p.slug, item_name: p.nombre, item_brand: 'Bio Infinity', price: p.precio, quantity: n })) });
 }
 
 /** Anuncio o enlace de llegada, por ejemplo "instagram / kit-enero". */
@@ -31,6 +32,8 @@ export const origen = () => leer(sessionStorage, 'bio-origen') || '';
 function guardarOrigen() {
   const q = new URLSearchParams(location.search);
   const partes = ['utm_source', 'utm_campaign', 'utm_content'].map((k) => (q.get(k) || '').replace(/[^\p{L}\p{N} _.-]/gu, '').slice(0, 40)).filter(Boolean);
+  // Si el anuncio no trae etiquetas, se reconoce por la marca que agregan Google y Meta al enlace.
+  if (!partes.length) { if (['gclid', 'gbraid', 'wbraid'].some((k) => q.has(k))) partes.push('google', 'anuncio'); else if (q.has('fbclid') && !origen()) partes.push('meta'); }
   if (partes.length) guardar(sessionStorage, 'bio-origen', partes.join(' / '));
 }
 
@@ -61,7 +64,7 @@ function cargar() {
     poner(`https://www.googletagmanager.com/gtag/js?id=${medicion.ga4}`);
   }
   const p = productos.find((x) => x.slug === document.body.dataset.producto);
-  if (p) evento('producto', { valor: p.precio, productos: [p.slug] });
+  if (p) evento('producto', { valor: p.precio, productos: [[p.slug, 1]] });
 }
 
 export function iniciarMedicion() {
@@ -90,6 +93,6 @@ export function iniciarMedicion() {
       a.href = u.href.replace(/\+/g, '%20'); a.dataset.origen = '1';
     }
     const p = productos.find((x) => x.slug === document.body.dataset.producto);
-    evento('whatsapp', p ? { valor: p.precio, productos: [p.slug] } : {});
+    evento('whatsapp', p ? { valor: p.precio, productos: [[p.slug, 1]] } : {});
   });
 }
