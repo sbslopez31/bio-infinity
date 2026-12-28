@@ -1,4 +1,4 @@
-// Medición de anuncios. Nada se carga hasta que haya identificadores en tienda.ts y el visitante acepte.
+// Medición de visitas y anuncios. Se carga si hay identificadores en tienda.ts y el visitante no la desactivó en Políticas.
 import { medicion, productos } from '../data/tienda';
 
 type Datos = { valor?: number; productos?: string[] };
@@ -37,7 +37,14 @@ function guardarOrigen() {
 function cargar() {
   if (cargado || !hayMedicion || !esReal) return;
   cargado = true;
-  const poner = (src: string) => { const s = document.createElement('script'); s.async = true; s.src = src; document.head.append(s); };
+  // Las herramientas se descargan cuando la página ya se ve, para no frenarla. Lo que pase antes queda en espera y se envía después.
+  const poner = (src: string) => {
+    let puesto = false;
+    const ya = () => { if (puesto) return; puesto = true; const s = document.createElement('script'); s.async = true; s.src = src; document.head.append(s); };
+    const luego = () => setTimeout(ya, 2500);
+    if (document.readyState === 'complete') luego(); else addEventListener('load', luego, { once: true });
+    ['pointerdown', 'keydown', 'scroll'].forEach((x) => addEventListener(x, ya, { once: true, passive: true }));
+  };
   if (medicion.metaPixel) {
     const f: any = (w.fbq = function () { f.callMethod ? f.callMethod.apply(f, arguments) : f.queue.push(arguments); });
     w._fbq = f; f.push = f; f.loaded = true; f.version = '2.0'; f.queue = [];
@@ -59,21 +66,22 @@ function cargar() {
 
 export function iniciarMedicion() {
   guardarOrigen();
-  const aviso = document.querySelector<HTMLElement>('#cookies');
-  const permiso = leer(localStorage, 'bio-medicion');
-  if (permiso === 'si') cargar();
-  else if (aviso && !permiso) aviso.hidden = false;
+  const activa = leer(localStorage, 'bio-medicion') !== 'no';
+  if (activa) cargar();
+  // Botón de Políticas para desactivar o volver a activar la medición.
+  const boton = document.querySelector<HTMLElement>('[data-medicion]');
+  if (boton) {
+    boton.textContent = activa ? 'desactivarla en este navegador' : 'volver a activarla en este navegador';
+    const estado = document.querySelector('[data-medicion-estado]');
+    if (estado) estado.textContent = activa ? '' : 'Ahora está desactivada.';
+    boton.addEventListener('click', () => {
+      guardar(localStorage, 'bio-medicion', activa ? 'no' : 'si');
+      if (activa) document.cookie.split(';').map((c) => c.split('=')[0].trim()).filter((c) => /^_(ga|fb)/.test(c)).forEach((c) => ['', '; domain=.' + location.hostname].forEach((d) => { document.cookie = `${c}=; path=/; max-age=0${d}`; }));
+      location.reload();
+    });
+  }
   document.addEventListener('click', (e) => {
     const el = e.target as HTMLElement;
-    const decision = el.closest<HTMLElement>('[data-permitir]')?.dataset.permitir;
-    if (decision) {
-      guardar(localStorage, 'bio-medicion', decision);
-      if (aviso) aviso.hidden = true;
-      if (decision === 'si') cargar();
-      else if (cargado) location.reload();
-      return;
-    }
-    if (el.closest('[data-cookies]') && aviso) { aviso.hidden = false; aviso.querySelector('button')?.focus(); return; }
     const a = el.closest<HTMLAnchorElement>('a[href^="https://wa.me/"]');
     if (!a) return;
     if (origen() && !a.dataset.origen) {

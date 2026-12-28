@@ -22,7 +22,7 @@ export const cuentas = [
 // Pago contra entrega: solo Bogotá y con confirmación previa.
 export const contraEntrega = 'Aplican condiciones: disponible solo en Bogotá, según la zona y con coordinación previa por WhatsApp. No cubre Soacha ni otros municipios.';
 
-// Pega aquí los identificadores cuando existan. Vacíos = no se mide nada ni aparece el aviso de cookies.
+// Pega aquí los identificadores cuando existan. Vacíos = no se mide nada.
 export const medicion = {
   metaPixel: '', // solo números, por ejemplo 123456789012345
   ga4: 'G-HXGLM37DTZ', // Google Analytics

@@ -7,7 +7,7 @@ import '@fontsource/raleway/latin-600.css';
 import '@fontsource/raleway/latin-900.css';
 import '../styles/global.css';
 import Icono from '../components/Icono.astro';
-import { medicion, negocio, productos, wa } from '../data/tienda';
+import { negocio, productos, wa } from '../data/tienda';
 
 interface Props { titulo: string; descripcion: string; imagen?: string; datos?: object; canonica?: string; noindex?: boolean; crema?: boolean; producto?: string; simple?: boolean; sinFlotante?: boolean }
 const { titulo, descripcion, imagen = '/img/compartir.jpg', datos, canonica, noindex, crema, producto, simple, sinFlotante } = Astro.props;
@@ -72,13 +72,6 @@ const actual = (h: string) => (h === '/' ? Astro.url.pathname === '/' : Astro.ur
     </footer>
 
     {!simple && !sinFlotante && <aside aria-label="Ayuda"><a class="flotante" href={wa('Hola, necesito ayuda.')} target="_blank" rel="noopener" aria-label="¿Necesitas ayuda? Escríbenos por WhatsApp"><Icono n="whatsapp" /></a></aside>}
-
-    {(medicion.metaPixel || medicion.ga4) && (
-      <div id="cookies" role="region" aria-label="Aviso de medición" hidden>
-        <p>¿Nos permites medir tu visita con Meta y Google para mejorar la página y los anuncios? <a href="/politicas/#privacidad">Ver privacidad</a></p>
-        <div><button type="button" class="boton" data-permitir="si">Aceptar</button><button type="button" class="boton claro" data-permitir="no">Rechazar</button></div>
-      </div>
-    )}
 
     <dialog id="carrito" aria-labelledby="carrito-titulo">
       <div class="panel">
