@@ -7,6 +7,7 @@ export const negocio = {
   ciudad: 'Bogotá – Colombia',
   identificacion: '', // razón social y NIT o cédula, por ejemplo 'Razón social · NIT 000.000.000-0'. Se muestra al pie solo si está escrito.
   instagram: 'https://www.instagram.com/productosbioinfinity',
+  facebook: 'https://www.facebook.com/productosbioinfinity/',
 };
 
 // Panel donde quedan registrados los pedidos. Vacío = solo WhatsApp.

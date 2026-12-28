@@ -28,4 +28,5 @@ ${productos.map((p) => `- [${p.nombre}](${u(`/producto/${p.slug}/`, site)}): ${p
 
 - [Bio Diet](${u('/biodiet/', site)}): guía para clientes; se abre con el código que reciben con su compra.
 - [Instagram](${negocio.instagram})
+- [Facebook](${negocio.facebook})
 `, { headers: { 'content-type': 'text/plain; charset=utf-8' } });
