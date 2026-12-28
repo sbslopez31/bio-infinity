@@ -183,7 +183,7 @@ async function intentar(codigo: string, recordar: boolean | null) {
     error.textContent = x instanceof TypeError || !(x as Error).message ? 'No pudimos comprobar tu código. Revisa tu internet e intenta de nuevo.' : (x as Error).message;
     if (recordar !== null) campo.focus();
   }
-  boton.disabled = false; boton.textContent = 'Entrar a mi guía';
+  boton.disabled = false; boton.textContent = 'Entrar a Bio Diet';
 }
 forma.addEventListener('submit', (ev) => { ev.preventDefault(); intentar(campo.value.trim(), $<HTMLInputElement>('#recordar').checked); });
 // El enlace que recibe el cliente trae su código después de #. Se quita de la dirección apenas se lee.
