@@ -45,6 +45,11 @@ const pasos = [
   <Fabricacion />
   <a class="fija" href={pedir} target="_blank" rel="noopener"><span>{pesos(p.precio)}<small>Envío gratis</small></span><b>Pedir por WhatsApp</b></a>
 </Base>
+<script>
+  // La barra de abajo aparece solo cuando el botón principal no se ve completo, para no taparlo.
+  const barra = document.querySelector<HTMLElement>('.fija')!;
+  new IntersectionObserver(([e]) => { barra.hidden = e.intersectionRatio >= .99; }, { threshold: [0, .99] }).observe(document.querySelector('.hero .boton')!);
+</script>
 <style>
   .hero { background: linear-gradient(#0000008c, #0000008c), #000 url(/img/fondo-oscuro.webp) center / cover; color: #fff; }
   .hero .ancho { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 40px; padding-block: 50px; }

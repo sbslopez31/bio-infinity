@@ -26,7 +26,7 @@ const datos = { '@context': 'https://schema.org', '@graph': [empresa, { '@type':
   <Comparador />
   <section class="ancho seccion"><h2 class="titulo">Nuestros productos</h2><div class="rejilla">{productos.map((p) => <Tarjeta p={p} />)}</div></section>
   <section class="ancho dos franja"><p>En Bio Infinity encuentras suplementos dietarios elaborados en Estados Unidos: vitaminas del complejo B en gotas sublinguales y tabletas de hidrógeno molecular para preparar agua hidrogenada. Con envío gratis a toda Colombia y atención personalizada por WhatsApp.</p><Atributos /></section>
-  <section class="ancho seccion">
+  <section class="ancho seccion antes-citas">
     <h2 class="titulo">Ciencia de vanguardia a tu alcance</h2>
     <div class="ciencia">
       {ciencia.map(([i, t, alt]) => <figure><img src={`/img/${i}.webp`} srcset={`/img/${i}-400.webp 400w, /img/${i}.webp 700w`} sizes="(max-width: 800px) 45vw, 260px" alt={alt} width="700" height="700" loading="lazy" /><figcaption>{t}</figcaption></figure>)}
@@ -45,10 +45,11 @@ const datos = { '@context': 'https://schema.org', '@graph': [empresa, { '@type':
   /* Las fotos y los textos comparten filas: la foto grande empieza y termina a la altura de las pequeñas. */
   .ciencia figure { display: grid; grid-row: span 2; grid-template-rows: subgrid; } .ciencia figcaption { margin: 0; } .ciencia figure:nth-child(n + 3):not(.alta) { margin-top: 18px; }
   .ciencia .alta { grid-column: 3; grid-row: 1 / span 4; margin-top: 0; } .alta picture { grid-row: 1 / span 3; position: relative; } .alta img { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; }
-  .testimonios { position: relative; overflow: hidden; } .testimonios::before { content: '”'; position: absolute; right: 4vw; top: -40px; font: 900 34rem/1 Poppins, sans-serif; color: #f1f0ec; z-index: -1; }
+  .antes-citas { padding-bottom: clamp(44px, 5.6vw, 80px); }
+  .testimonios { position: relative; overflow: hidden; padding-top: clamp(44px, 5.6vw, 80px); } .testimonios::before { content: '”'; position: absolute; right: 4vw; top: -40px; font: 900 34rem/1 Poppins, sans-serif; color: #f1f0ec; z-index: -1; }
   .citas { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; } .cita { padding: clamp(22px, 3vw, 38px); background: #fff; border: 1px solid var(--borde); border-top: 4px solid var(--oro); justify-content: space-between; gap: 22px; } blockquote { margin: 0; } blockquote p { margin: 0; font-size: 1.1rem; }
   .cita figcaption { display: flex; align-items: center; gap: 14px; margin: 0; line-height: 1.35; } .cita b { display: block; } .cita a { color: var(--oro-oscuro); font: 400 .95rem Lato, sans-serif; } .inicial { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: #000; color: var(--oro-claro); font-size: 1.3rem; }
-  .pie-citas { margin: 30px 0 22px; }
+  .pie-citas { margin-block: 30px 22px; }
   @media (max-width: 800px) {
     .ciencia { grid-template-columns: 1fr 1fr; gap: 12px 20px; } .ciencia figure:nth-child(n + 3):not(.alta) { margin-top: 8px; } .ciencia .alta { grid-column: 1 / -1; grid-row: span 2; margin-top: 8px; } .alta picture { grid-row: auto; } .alta img { position: static; height: auto; aspect-ratio: 3 / 2; }
     .citas { grid-template-columns: 1fr; gap: 16px; }

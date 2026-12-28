@@ -7,7 +7,7 @@ h1, h2, h3 { font-family: Poppins, sans-serif; font-weight: 700; line-height: 1.
 a { color: inherit; } button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
 :focus-visible { outline: 3px solid var(--oro); outline-offset: 3px; }
 /* Párrafos en bloque: justificados y con las palabras siempre completas. */
-p, .texto li, .fases li { text-align: justify; hyphens: none; -webkit-hyphens: none; text-wrap: pretty; overflow-wrap: break-word; }
+p, .texto li, .fases li { text-align: justify; hyphens: none; -webkit-hyphens: none; text-wrap: wrap; overflow-wrap: break-word; }
 [hidden] { display: none !important; }
 .ancho { width: min(1200px, 100% - 40px); margin-inline: auto; }
 .seccion { padding-block: clamp(56px, 8vw, 110px); }
@@ -66,7 +66,7 @@ dialog { position: fixed; inset: 0 0 0 auto; width: min(420px, 100%); height: 10
 .panel { display: flex; flex-direction: column; height: 100%; padding: 22px; } .panel-top { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--borde); padding-bottom: 14px; } .panel-top h2 { margin: 0; font-size: 1.25rem; }
 .vacio { padding: 50px 0; text-align: center; } .lista { list-style: none; margin: 0; padding: 0; } .panel .lista { flex: 1; overflow: auto; } .panel:has(.vacio:not([hidden])) .lista { display: none; }
 .linea { display: grid; grid-template-columns: 60px minmax(0, 1fr) auto; gap: 12px; padding: 16px 0; border-bottom: 1px solid var(--borde); } .linea a { display: block; font-weight: 700; text-decoration: none; } .linea span { color: var(--gris); } .linea > strong { white-space: nowrap; }
-.cantidad { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 6px; } .cantidad button { min-width: 40px; height: 40px; border: 1px solid #999; } .cantidad .quitar { border: 0; font-size: .88rem; text-decoration: underline; color: var(--gris); }
+.cantidad { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 6px; } .cantidad button { min-width: 40px; height: 40px; border: 1px solid #999; } .cantidad .quitar { padding: 0; border: 0; font-size: .88rem; text-decoration: underline; color: var(--gris); }
 .panel-pie { padding-top: 16px; text-align: center; } .panel-pie p, .suma { display: flex; justify-content: space-between; margin: 0; font-size: 1.25rem; } .panel-pie small { display: block; margin: 6px 0 14px; color: var(--gris); } .panel-pie .enlace { margin-top: 14px; }
 @media (max-width: 800px) {
   .rejilla, .dos, .ayuda, .columnas { grid-template-columns: minmax(0, 1fr); } .dos { gap: 36px; } .atributos { grid-template-columns: 1fr 1fr; } .columnas { gap: 34px; } .tarjeta img { max-width: 280px; }
@@ -83,9 +83,16 @@ html:has(dialog[open]) { overflow: hidden; }
   .flotante { right: 14px; bottom: 14px; width: 52px; height: 52px; } .flotante.aparte:not(:focus-visible) { transform: translateY(90px); opacity: 0; }
   .columnas { grid-template-columns: 1fr 1fr; } .columnas > :nth-child(n + 3) { grid-column: 1 / -1; } .columnas a:not(.boton) { padding: 7px 0; } .acciones a { padding: 8px 4px; }
 }
-/* Textos centrados: bloque justificado con la última línea al centro. */
-.copia, .expl .nota, .fichas p, p.centro { text-align-last: center; } .copia { max-width: 760px; margin-inline: auto; border-top: 0; }
-.tarjeta p, .expl-top p, .vacio p, .anillo p, .crono, .desliza, .panel-pie p, #error, .expl-pie p { text-align: center; hyphens: none; } .tarjeta p { text-align-last: center; }
+/* Los párrafos terminan siempre a la izquierda. El bloque va al centro, así una frase de una sola línea queda bajo su título. */
+.copia { max-width: 760px; margin-inline: auto; border-top: 0; } .copia span { display: block; }
+.copia span, p.centro, .intro, .frase, .pf-hero p, .expl .nota, .expl-top p, .fichas p, .pilares p, .vacio p, #error, #gracias-texto { width: fit-content; margin-inline: auto; text-align: justify; text-align-last: left; }
+@media (max-width: 800px) { .copia { text-align: left; } }
+/* En tablet, el pie reparte el espacio para no partir el correo ni abrir huecos entre palabras. */
+@media (min-width: 801px) and (max-width: 1000px) { .ayuda { grid-template-columns: 1fr 1fr; } .ayuda > :first-child { grid-column: 1 / -1; } .columnas { grid-template-columns: 1fr 1fr 1.5fr; } .columnas > :nth-child(4) { grid-column: 1 / -1; } .pilares article { padding: 28px 18px; } }
+/* En tarjetas muy angostas, justificar abriría huecos: el texto va a la izquierda. */
+@media (max-width: 1100px) { .incluye p { text-align: left; } } @media (min-width: 801px) and (max-width: 1100px) { .pilares p { text-align: left; } }
+/* Precios y avisos cortos de una línea: al centro. */
+.tarjeta p, .anillo p, .crono, .desliza, .panel-pie p { text-align: center; }
 /* Con Instagram, Facebook y carrito, el menú se aprieta un poco para que nada se monte. */
 @media (min-width: 1141px) and (max-width: 1340px) { .cabecera-in:has(#menu) { justify-content: flex-start; gap: 30px; padding: 0 170px 0 24px; } #menu { flex: 1; justify-content: center; gap: clamp(16px, 1.8vw, 24px); } }
 @media (max-width: 375px) { .acciones { gap: 8px; } .logo { flex: none; } .logo img { width: 118px; } }

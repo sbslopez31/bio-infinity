@@ -105,7 +105,7 @@ export const productos: Producto[] = [
 </ul>
 <h2>Modo de uso</h2>
 <ol>
-<li>Disuelve 1 tableta en un vaso de agua (350 - 450 ml).</li>
+<li>Disuelve 1 tableta en un vaso de agua (350 a 450 ml).</li>
 <li>Espera a que se disuelva completamente, aproximadamente 1 minuto.</li>
 <li>Bébelo de inmediato, antes de que el hidrógeno se disipe.</li>
 </ol>

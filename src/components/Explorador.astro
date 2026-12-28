@@ -42,7 +42,7 @@ const lugar = (i: number) => { const a = (i / ingredientes.length) * 2 * Math.PI
       <div class="horas" role="group" aria-label="Momentos del día">{diaKit.map((x, i) => <button type="button" data-hora={i} data-cielo={x.c} aria-pressed={i === 0 ? 'true' : 'false'}><span aria-hidden="true">{x.e}</span>{x.h}</button>)}</div>
       <div aria-live="polite">{diaKit.map((x, i) => <article data-momento={i} hidden={i !== 0}><img src={x.img} alt="" width="1000" height="1000" loading="lazy" /><div><small>{x.h}</small><h3>{x.p}</h3><p>{x.t}</p></div></article>)}</div>
     </div>
-    <div class="mas-kit"><a href="/producto/complex/#explorar"><b>Descubre qué hay en cada gota</b>Explora los ingredientes de Complex →</a><a href="/producto/h2/#explorar"><b>Mira la tableta en acción</b>Explora Essential H2 →</a></div>
+    <div class="mas-kit"><a href="/producto/complex/#explorar"><b>Descubre qué hay en cada gota</b>Explora los ingredientes de Complex →</a><a href="/producto/h2/#explorar"><b>Mira la tableta en acción</b>Explora Essential H2 →</a></div>
   </section>
 )}
 <script>
