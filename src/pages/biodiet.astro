@@ -25,9 +25,9 @@ const incluye = [
           <p class="sub">Tu guía interactiva de alimentación y entrenamiento en casa. Un extra incluido por ser parte de Bio Infinity.</p>
           <a class="enlace-claro" href="/productos/">¿Aún no eres cliente? Conoce los productos</a>
         </div>
-        <form id="acceso">
+        <form id="acceso" data-tienda={Astro.site!.origin}>
           <h2>Entra con tu código</h2>
-          <div class="campo"><label for="codigo">Código de cliente</label><input id="codigo" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="BIO-XXXX-XXXX-XXXX-XXXX" aria-describedby="error" required /></div>
+          <div class="campo"><label for="codigo">Código de cliente</label><input id="codigo" type="text" autocomplete="off" autocapitalize="words" autocorrect="off" spellcheck="false" maxlength="60" placeholder="Por ejemplo: NombreApellido" aria-describedby="error" required /></div>
           <label class="recordar"><input id="recordar" type="checkbox" /> Recordar en este dispositivo</label>
           <p id="error" role="alert"></p>
           <button class="boton ancho-total">Entrar a mi guía</button>

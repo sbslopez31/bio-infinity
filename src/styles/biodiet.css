@@ -3,7 +3,7 @@
 .etiqueta { display: inline-block; margin: 0 0 14px; padding: 5px 14px; border: 1px solid var(--oro); color: var(--oro-claro); font: 500 .82rem Poppins, sans-serif; letter-spacing: .06em; text-transform: uppercase; }
 .bd-hero h1 { font: 900 clamp(3rem, 8vw, 5.6rem)/1 Raleway, sans-serif; text-transform: uppercase; margin-bottom: .25em; }
 .sub { max-width: 520px; font-size: 1.2rem; } .enlace-claro { color: var(--oro-claro); }
-#acceso { background: #fff; color: #000; padding: clamp(22px, 4vw, 36px); border-top: 5px solid var(--oro); text-align: left; } #acceso h2 { font-size: 1.3rem; } #codigo { text-transform: uppercase; } #codigo::placeholder { font-size: .9rem; }
+#acceso { background: #fff; color: #000; padding: clamp(22px, 4vw, 36px); border-top: 5px solid var(--oro); text-align: left; } #acceso h2 { font-size: 1.3rem; } #codigo { } #codigo::placeholder { font-size: .9rem; }
 #acceso .enlace { display: block; margin-top: 18px; text-align: center; } .recordar { display: flex; gap: 10px; align-items: center; } #error { margin: 10px 0; color: #b00020; font-weight: 700; } #error:empty { margin: 8px 0; }
 .incluye { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 40px; } .incluye article { padding: 28px; background: var(--crema); border-bottom: 3px solid var(--oro); } .incluye span { font-size: 2rem; } .incluye h3 { margin: 10px 0 6px; font-size: 1.1rem; } .incluye p { margin: 0; }
 

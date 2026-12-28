@@ -1,4 +1,5 @@
-// Guía privada Bio Diet: descifra el contenido con el código del cliente y muestra la aplicación.
+// Guía privada Bio Diet: comprueba el código del cliente, descifra el contenido y muestra la aplicación.
+import { panel } from '../data/tienda';
 type Opcion = { t: string; p: [string, number, string][] };
 type Guia = {
   dias: number; aviso: string; momentos: { id: string; t: string; i: string; extra?: [string, number] }[];
@@ -156,18 +157,37 @@ function mostrar() {
   escuchar(); pintar(); scrollTo({ top: 0, behavior: 'instant' });
 }
 
-const forma = $<HTMLFormElement>('#acceso'), error = $('#error');
+// Cada cliente tiene su propio código, que se comprueba en el panel. El código general sigue abriendo la guía directamente.
+class NoVale extends Error {}
+const forma = $<HTMLFormElement>('#acceso'), error = $('#error'), campo = $<HTMLInputElement>('#codigo'), boton = $<HTMLButtonElement>('button', forma);
 const normal = (s: string) => s.toUpperCase().replace(/[^A-Z0-9]/g, '');
-forma.addEventListener('submit', async (ev) => {
-  ev.preventDefault();
-  const b = $<HTMLButtonElement>('button', forma), c = normal($<HTMLInputElement>('#codigo').value);
-  error.textContent = ''; b.disabled = true; b.textContent = 'Abriendo…';
+async function entrar(codigo: string): Promise<Guia> {
+  if (/^BIO[A-Z2-9]{16}$/.test(normal(codigo))) return abrir(normal(codigo)).catch(() => { throw new NoVale('Ese código no es válido. Revísalo o pídenos el tuyo por WhatsApp.'); });
+  const r = await fetch(`${panel}/api/web/acceso`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ codigo, tienda: forma.dataset.tienda }) });
+  if (r.status === 404) throw new NoVale('Ese código no es válido. Revísalo o pídenos el tuyo por WhatsApp.');
+  if (r.status === 429) throw new Error('Hiciste muchos intentos. Espera 15 minutos y vuelve a probar.');
+  if (!r.ok) throw new Error('No pudimos comprobar tu código. Intenta de nuevo en un momento.');
+  return abrir(normal((await r.json()).llave)).catch(() => { throw new Error('No pudimos abrir tu guía. Escríbenos por WhatsApp y te ayudamos.'); });
+}
+const olvidar = () => { try { sessionStorage.removeItem(CLAVE); localStorage.removeItem(CLAVE); } catch { /* nada guardado */ } };
+async function intentar(codigo: string, recordar: boolean | null) {
+  error.textContent = ''; boton.disabled = true; boton.textContent = 'Abriendo…';
   try {
-    g = await abrir(c);
-    try { ($<HTMLInputElement>('#recordar').checked ? localStorage : sessionStorage).setItem(CLAVE, c); } catch { /* sin almacenamiento */ }
-    mostrar(); $('#tab-hoy').focus({ preventScroll: true });
-  } catch { error.textContent = 'Ese código no es válido. Revísalo o pídenos el tuyo por WhatsApp.'; $('#codigo').focus(); }
-  b.disabled = false; b.textContent = 'Entrar a mi guía';
-});
-const guardado = leer(CLAVE);
-if (guardado) abrir(guardado).then((x) => { g = x; mostrar(); }).catch(() => { try { sessionStorage.removeItem(CLAVE); localStorage.removeItem(CLAVE); } catch { /* nada guardado */ } });
+    g = await entrar(codigo);
+    if (recordar !== null) { olvidar(); try { (recordar ? localStorage : sessionStorage).setItem(CLAVE, codigo); } catch { /* sin almacenamiento */ } }
+    mostrar(); if (recordar !== null) $('#tab-hoy').focus({ preventScroll: true });
+  } catch (x) {
+    // Solo se olvida el código si dejó de servir, no si falló el internet.
+    if (x instanceof NoVale && recordar === null) olvidar();
+    campo.value = codigo;
+    error.textContent = x instanceof TypeError || !(x as Error).message ? 'No pudimos comprobar tu código. Revisa tu internet e intenta de nuevo.' : (x as Error).message;
+    if (recordar !== null) campo.focus();
+  }
+  boton.disabled = false; boton.textContent = 'Entrar a mi guía';
+}
+forma.addEventListener('submit', (ev) => { ev.preventDefault(); intentar(campo.value.trim(), $<HTMLInputElement>('#recordar').checked); });
+// El enlace que recibe el cliente trae su código después de #. Se quita de la dirección apenas se lee.
+let delEnlace = '';
+try { delEnlace = decodeURIComponent(location.hash.slice(1)).trim(); } catch { /* enlace incompleto */ }
+if (/^[\p{L}\p{N} .-]{6,40}$/u.test(delEnlace) && !document.getElementById(delEnlace)) { history.replaceState(null, '', location.pathname + location.search); intentar(delEnlace, true); }
+else { const guardado = leer(CLAVE); if (guardado) intentar(guardado, null); }
