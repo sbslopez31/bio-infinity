@@ -14,6 +14,7 @@ p, .texto li, .fases li { text-align: justify; hyphens: none; -webkit-hyphens: n
 .titulo { font: 900 clamp(1.7rem, 4vw, 2.6rem)/1.15 Raleway, sans-serif; text-transform: uppercase; text-align: center; margin-bottom: 1.2em; }
 .boton { display: inline-block; padding: 13px 27px; background: var(--oro-oscuro); color: #fff; font: 500 .95rem/1.4 Poppins, sans-serif; letter-spacing: .04em; text-decoration: none; text-align: center; transition: background .2s; }
 .boton:hover { background: #000; }
+.boton[disabled] { background: #e8e6e0; color: #55524a; cursor: not-allowed; } .agotado { margin: 0 0 14px; padding: 12px 16px; border-left: 4px solid var(--oro); background: #fff6df; } .tarjeta[hidden], .agotado[hidden] { display: none; }
 .ancho-total { display: block; width: 100%; }
 .enlace { padding: 0; color: var(--oro-oscuro); font: 500 .9rem Poppins, sans-serif; letter-spacing: .04em; text-decoration: none; }
 .enlace:hover { text-decoration: underline; }

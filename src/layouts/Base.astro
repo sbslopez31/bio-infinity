@@ -84,6 +84,7 @@ const actual = (h: string) => (h === '/' ? Astro.url.pathname === '/' : Astro.ur
     <dialog id="carrito" aria-labelledby="carrito-titulo">
       <div class="panel">
         <div class="panel-top"><h2 id="carrito-titulo">Tu carrito Bio</h2><button type="button" data-cerrar-carrito aria-label="Cerrar carrito"><Icono n="cerrar" /></button></div>
+        <p data-carrito-aviso class="agotado" role="status" hidden></p>
         <div data-carrito-vacio class="vacio"><p>Tu carrito está vacío.</p><a class="boton" href="/productos/">Ver productos</a></div>
         <ul data-carrito-lista class="lista"></ul>
         <div data-con-productos hidden class="panel-pie">
@@ -95,9 +96,11 @@ const actual = (h: string) => (h === '/' ? Astro.url.pathname === '/' : Astro.ur
     </dialog>
     <script>
       import { iniciar } from '../scripts/carrito';
+      import { iniciarCatalogo } from '../scripts/catalogo';
       import { iniciarMedicion } from '../scripts/medicion';
       iniciarMedicion();
       iniciar();
+      iniciarCatalogo();
       const b = document.querySelector<HTMLButtonElement>('.hamburguesa');
       const cambiar = (abierto: boolean) => { document.body.classList.toggle('menu-abierto', abierto); b?.setAttribute('aria-expanded', String(abierto)); };
       document.addEventListener('click', (e) => { if (!(e.target as HTMLElement).closest('.cabecera')) cambiar(false); });

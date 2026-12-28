@@ -22,8 +22,8 @@ const pasos = [
       <div>
         <h1>{p.nombre}<span class="oculto">: </span><span class="lema">{p.lema}</span></h1>
         <ul>{p.puntos.map((x) => <li>{x}</li>)}</ul>
-        <p class="precio"><strong>{pesos(p.precio)}</strong><span>Envío gratis</span></p>
-        <a class="boton" href={pedir} target="_blank" rel="noopener"><Icono n="whatsapp" /> Pedir por WhatsApp</a>
+        <p class="precio"><strong data-precio={p.slug}>{pesos(p.precio)}</strong><span>Envío gratis</span></p>
+        <a class="boton" href={pedir} data-pedir={p.slug} target="_blank" rel="noopener"><Icono n="whatsapp" /> <span data-texto>Pedir por WhatsApp</span></a>
         <button type="button" class="otro" data-agregar={p.slug}>o añadir al carrito</button>
       </div>
     </div>
@@ -39,11 +39,11 @@ const pasos = [
   <section class="ancho seccion texto">
     <h2 class="titulo">Preguntas frecuentes</h2>
     {preguntasCompra.map((x) => <details><summary>{x.q}</summary><p set:html={x.r} /></details>)}
-    <p class="cierre"><a class="boton" href={pedir} target="_blank" rel="noopener">Pedir {p.corto} por WhatsApp</a></p>
+    <p class="cierre"><a class="boton" href={pedir} data-pedir={p.slug} target="_blank" rel="noopener"><span data-texto>Pedir {p.corto} por WhatsApp</span></a></p>
     <p class="nota">{p.registro && <strong>Registro sanitario INVIMA: {p.registro}. </strong>}{leyenda}</p>
   </section>
   <Fabricacion />
-  <a class="fija" href={pedir} target="_blank" rel="noopener"><span>{pesos(p.precio)}<small>Envío gratis</small></span><b>Pedir por WhatsApp</b></a>
+  <a class="fija" href={pedir} data-pedir={p.slug} target="_blank" rel="noopener"><span><span data-precio={p.slug}>{pesos(p.precio)}</span><small>Envío gratis</small></span><b data-texto>Pedir por WhatsApp</b></a>
 </Base>
 <script>
   // La barra de abajo aparece solo cuando el botón principal no se ve completo, para no taparlo.
@@ -56,7 +56,7 @@ const pasos = [
   .hero img { width: min(100%, 560px); aspect-ratio: 1; margin: auto; } h1 { font: 900 clamp(2rem, 5vw, 3.4rem)/1.05 Raleway, sans-serif; margin-bottom: .3em; }
   .lema { display: block; margin-top: .7rem; color: var(--oro-claro); font: 500 clamp(1.05rem, 2vw, 1.3rem)/1.4 Poppins, sans-serif; } .hero ul { padding-left: 1.2em; } .hero li::marker { color: var(--oro); content: '✓  '; }
   .precio strong { font-size: 2rem; margin-right: 12px; } .hero .boton { display: inline-flex; align-items: center; gap: 10px; font-size: 1.05rem; padding: 16px 30px; } .hero .boton:hover { background: #fff; color: #000; }
-  .otro { display: block; margin-top: 16px; padding: 6px 0; text-decoration: underline; }
+  .otro { display: block; margin-top: 16px; padding: 6px 0; text-decoration: underline; } .otro[disabled] { display: none; }
   .pasos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px; margin: 0; padding: 0; list-style: none; counter-reset: p; } .pasos li { counter-increment: p; border-top: 3px solid var(--oro); padding-top: 18px; } .pasos h3::before { content: counter(p) '. '; color: var(--oro-oscuro); } .pasos p { margin: 0; }
   .pagos { display: flex; flex-wrap: wrap; justify-content: center; gap: 34px; margin-top: 44px; } .pagos img { height: 40px; width: auto; }
   .centro, .texto { margin-inline: auto; } details { border-bottom: 1px solid var(--borde); padding: 16px 0; } summary { cursor: pointer; font: 500 1.05rem Poppins, sans-serif; } details p { margin-bottom: 0; } .cierre { text-align: center; margin: 44px 0 30px; }

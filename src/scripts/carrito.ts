@@ -11,8 +11,14 @@ export function lineas(): Linea[] {
   try { guardado = JSON.parse(localStorage.getItem(CLAVE) || '{}') || {}; } catch { /* carrito dañado: se empieza vacío */ }
   return productos.flatMap((p) => {
     const cantidad = Math.min(MAX, Math.floor(Number(guardado[p.slug]) || 0));
-    return cantidad > 0 ? [{ slug: p.slug, id: p.id, nombre: p.nombre, precio: p.precio, img: p.imagenes[0].src, cantidad }] : [];
+    return cantidad > 0 && (p.estado || 'disponible') === 'disponible' ? [{ slug: p.slug, id: p.id, nombre: p.nombre, precio: p.precio, img: p.imagenes[0].src, cantidad }] : [];
   });
+}
+// Lo que estaba en el carrito y ya no se puede comprar.
+function faltantes() {
+  let g: Record<string, unknown> = {};
+  try { g = JSON.parse(localStorage.getItem(CLAVE) || '{}') || {}; } catch { /* carrito dañado */ }
+  return productos.filter((p) => Number(g[p.slug]) > 0 && p.estado && p.estado !== 'disponible').map((p) => p.nombre);
 }
 export const total = () => lineas().reduce((s, l) => s + l.precio * l.cantidad, 0);
 
@@ -34,6 +40,8 @@ function pintar() {
   document.querySelectorAll('[data-carrito-total]').forEach((e) => (e.textContent = pesos(total())));
   document.querySelectorAll<HTMLElement>('[data-con-productos]').forEach((e) => (e.hidden = !ls.length));
   document.querySelectorAll<HTMLElement>('[data-carrito-vacio]').forEach((e) => (e.hidden = !!ls.length));
+  const no = faltantes();
+  document.querySelectorAll<HTMLElement>('[data-carrito-aviso]').forEach((e) => { e.hidden = !no.length; e.textContent = no.length ? `${no.join(' y ')} ${no.length > 1 ? 'no están disponibles' : 'no está disponible'} por ahora. Lo quitamos de tu pedido.` : ''; });
   document.querySelectorAll('[data-carrito-lista]').forEach((lista) => {
     lista.innerHTML = ls.map((l) => `
       <li class="linea">

@@ -16,7 +16,7 @@ const filas = [
     <div class="tabla-comp" tabindex="0" role="region" aria-label="Comparación de productos"><table>
       <thead><tr><th scope="col"><span class="oculto">Característica</span></th>{productos.map((p) => <th scope="col"><img src={p.imagenes[0].src} alt="" width="1000" height="1000" loading="lazy" />{p.corto}</th>)}</tr></thead>
       <tbody>{filas.map(([t, ...v]) => <tr><th scope="row">{t}</th>{v.map((x) => <td class={x.includes('\n') ? 'renglones' : undefined}>{x}</td>)}</tr>)}
-        <tr><th scope="row">Precio</th>{productos.map((p) => <td><strong>{pesos(p.precio)}</strong></td>)}</tr>
+        <tr><th scope="row">Precio</th>{productos.map((p) => <td><strong data-precio={p.slug}>{pesos(p.precio)}</strong></td>)}</tr>
         <tr><th scope="row"><span class="oculto">Enlace</span></th>{productos.map((p) => <td><a class="enlace" href={`/producto/${p.slug}/#explorar`}>Explorar {p.corto}</a></td>)}</tr></tbody>
     </table></div>
   </div>

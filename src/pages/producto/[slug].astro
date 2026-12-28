@@ -26,7 +26,7 @@ const datos = { '@context': 'https://schema.org', '@graph': [ficha, migas] };
       <div>
         <p class="nota">{p.categoria}</p>
         <h1>{p.nombre}<span class="oculto">: </span><span class="lema">{p.lema}</span></h1>
-        <p class="precio"><strong>{pesos(p.precio)}</strong> + Envío gratis</p>
+        <p class="precio"><strong data-precio={p.slug}>{pesos(p.precio)}</strong> + Envío gratis</p>
         <div set:html={p.intro} />
         <ul class="puntos">{p.puntos.map((x) => <li>{x}</li>)}</ul>
         <div class="compra"><label class="oculto" for="cantidad">Cantidad</label><input id="cantidad" type="number" min="1" max="20" value="1" /><button type="button" class="boton" data-agregar={p.slug} data-usa-cantidad>Añadir al carrito</button></div>
@@ -41,7 +41,7 @@ const datos = { '@context': 'https://schema.org', '@graph': [ficha, migas] };
     <h2 class="rel">Productos relacionados</h2>
     <div class="rejilla pareja">{productos.filter((x) => x !== p).map((x) => <Tarjeta p={x} />)}</div>
   </div>
-  <div class="comprar-fijo" hidden><span>{p.corto}<strong>{pesos(p.precio)}</strong></span><button type="button" class="boton" data-agregar={p.slug} data-usa-cantidad>Añadir al carrito</button></div>
+  <div class="comprar-fijo" hidden><span>{p.corto}<strong data-precio={p.slug}>{pesos(p.precio)}</strong></span><button type="button" class="boton" data-agregar={p.slug} data-usa-cantidad>Añadir al carrito</button></div>
 </Base>
 <script>
   // En el celular, la compra queda a la mano cuando el botón principal ya no se ve.

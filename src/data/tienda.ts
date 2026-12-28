@@ -1,4 +1,4 @@
-// Datos del negocio y catálogo. Para cambiar un precio, un texto o una cuenta, edita solo este archivo.
+// Datos del negocio y catálogo. El precio y la disponibilidad que ve el cliente salen del panel; el precio de aquí se usa si el panel no responde.
 export const negocio = {
   nombre: 'Productos Bio Infinity',
   whatsapp: '573133315703',
@@ -41,6 +41,7 @@ export type Producto = {
   nombre: string; corto: string; categoria: string; precio: number;
   registro: string; // registro sanitario INVIMA; se muestra solo si está escrito
   imagenes: Imagen[]; resumen: string; lema: string; puntos: string[]; intro: string; descripcion: string; sellos?: string[];
+  estado?: 'disponible' | 'agotado' | 'oculto'; // lo dice el panel al abrir la página
 };
 
 // Textos descriptivos: qué es, qué contiene y cómo se usa. No agregues efectos sobre la salud
