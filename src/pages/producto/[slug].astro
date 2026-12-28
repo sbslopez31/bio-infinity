@@ -15,8 +15,8 @@ const ficha = {
 };
 const datos = { '@context': 'https://schema.org', '@graph': [ficha, migas] };
 ---
-<Base crema producto={p.slug} titulo={tituloProducto[p.slug]} descripcion={p.resumen} imagen={compartir(p)} datos={datos}>
-  <div class="ancho hoja">
+<Base producto={p.slug} titulo={tituloProducto[p.slug]} descripcion={p.resumen} imagen={compartir(p)} datos={datos}>
+  <div class="ancho blanca">
     <nav class="migas" aria-label="Ruta"><ol><li><a href="/">Inicio</a></li><li><a href="/productos/">Productos</a></li><li aria-current="page">{p.corto}</li></ol></nav>
     <div class="ficha">
       <div>
@@ -67,5 +67,5 @@ const compra = document.querySelector('.compra')!;
   .contra { margin-top: 12px; }
   .rel { font: 900 1.4rem Raleway, sans-serif; margin: 60px 0 30px; }
   /* En el celular, el precio y el botón de compra quedan más arriba y WhatsApp no los tapa. */
-  @media (max-width: 800px) { .ficha { grid-template-columns: minmax(0, 1fr); gap: 20px; } #principal { width: 230px; margin-inline: auto; } .minis { justify-content: center; } .minis img { width: 58px; } :global([data-producto] .flotante) { left: auto; right: 14px; } }
+  @media (max-width: 800px) { .ficha { grid-template-columns: minmax(0, 1fr); gap: 20px; } #principal { width: 230px; margin-inline: auto; } .minis { justify-content: center; } .minis img { width: 58px; } }
 </style>

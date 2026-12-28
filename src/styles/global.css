@@ -60,7 +60,7 @@ input[type='text'], input[type='tel'], input[type='email'], input[type='number']
 .columnas { display: grid; grid-template-columns: 1fr 1fr 1.5fr 1.6fr; gap: 30px; padding-block: 56px; border-top: 1px solid var(--borde); }
 .columnas a:not(.boton), .columnas span { display: block; padding: 4px 0; text-decoration: none; overflow-wrap: anywhere; } .columnas a:not(.boton):hover { color: var(--oro-oscuro); } .columnas p { margin-top: 0; }
 .copia { margin: 0; padding: 30px 20px 90px; text-align: center; font-size: .92rem; color: var(--gris); border-top: 1px solid var(--borde); }
-.flotante { position: fixed; left: 24px; bottom: 24px; z-index: 15; display: grid; place-items: center; width: 58px; height: 58px; border-radius: 50%; background: var(--oro-oscuro); color: #fff; box-shadow: 0 4px 16px #0004; } .flotante svg { width: 34px; height: 34px; }
+.flotante { position: fixed; right: 24px; bottom: 24px; z-index: 15; display: grid; place-items: center; width: 58px; height: 58px; border-radius: 50%; background: var(--oro-oscuro); color: #fff; box-shadow: 0 4px 16px #0004; } .flotante svg { width: 34px; height: 34px; }
 
 dialog { position: fixed; inset: 0 0 0 auto; width: min(420px, 100%); height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; } dialog::backdrop { background: #0009; }
 .panel { display: flex; flex-direction: column; height: 100%; padding: 22px; } .panel-top { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--borde); padding-bottom: 14px; } .panel-top h2 { margin: 0; font-size: 1.25rem; }
@@ -80,7 +80,7 @@ html:has(dialog[open]) { overflow: hidden; }
 .migas { margin-bottom: 22px; font-size: .92rem; color: var(--gris); } .migas ol { display: flex; flex-wrap: wrap; gap: 4px 10px; margin: 0; padding: 0; list-style: none; } .migas li + li::before { content: '/'; margin-right: 10px; color: #999; }
 .flotante { transition: transform .3s, opacity .3s; }
 @media (max-width: 800px) {
-  .flotante { left: 14px; bottom: 14px; width: 52px; height: 52px; } .flotante.aparte:not(:focus-visible) { transform: translateY(90px); opacity: 0; }
+  .flotante { right: 14px; bottom: 14px; width: 52px; height: 52px; } .flotante.aparte:not(:focus-visible) { transform: translateY(90px); opacity: 0; }
   .columnas { grid-template-columns: 1fr 1fr; } .columnas > :nth-child(n + 3) { grid-column: 1 / -1; } .columnas a:not(.boton) { padding: 7px 0; } .acciones a { padding: 8px 4px; }
 }
 /* Textos centrados: bloque justificado con la última línea al centro. */
