@@ -1,0 +1,36 @@
+/* Celular y tablet vertical: títulos al centro y párrafos cortos justificados, con la última línea al centro.
+   Lo que se lee paso a paso (listas, formularios, preguntas y políticas) sigue empezando a la izquierda. */
+@media (max-width: 800px) {
+  body main, body .pie { text-align: center; }
+  body h1, body h2, body h3 { text-align: center; }
+  body p, body p.centro, body .intro, body .frase, body .copia, body .copia span, body .pf-hero p, body .expl .nota, body .expl-top p, body .fichas p, body .pilares p, body .vacio p, body .incluye p { text-align: justify; text-align-last: center; }
+  body main :is(form, ul, ol, details, label, fieldset, .cuentas, .suma) { text-align: left; }
+  body main :is(details, li, .politicas, .campo, label) p, body .politicas p { text-align-last: left; }
+  body main :is(form, .caja) > :is(h2, h3), body main form p.nota { text-align: center; }
+
+  /* Sin palabras solas en la última línea y con los espacios entre palabras más parejos. */
+  body p, body .texto li { text-wrap: pretty; letter-spacing: -.008em; }
+  body .franja p { font-size: .98rem; }
+  body main .pasos p { text-align-last: center; }
+  /* En tarjetas muy angostas, justificar abriría huecos: van centradas. */
+  body .incluye p, body .funcion { text-align: center; }
+  body .portada p:not(.ceja), body .bd-hero .sub, body .pf-hero p { font-size: 1.05rem; }
+  body .ceja, body .precio, body .crono, body .desliza, body .etiqueta, body .chat-op, body #meta { text-align: center; text-align-last: center; }
+
+  body .migas ol, body .atributos, body .sellos, body .compra, body .cita figcaption { justify-content: center; }
+  body .cita figcaption, body .chat, body .chat h2, body .panel-top h2 { text-align: left; }
+  body main ul.puntos.puntos, body main .hero ul { width: fit-content; margin-inline: auto; }
+  body main form > .boton:not(.ancho-total), body main button.otro { display: block; margin-inline: auto; }
+  body main button.otro[disabled] { display: none; }
+  body .ayuda .boton { margin: 0 4px 8px; }
+  /* El círculo de ahorro respeta la misma margen que el resto de la página. */
+  body .ahorro { right: 0; top: -28px; }
+
+  /* Bio Diet por dentro */
+  body .bd-top > .ancho:first-child > div, body .bd-top h2, body .ejercicio, body .comida, body .plato { text-align: left; }
+  body .barra, body .planes, body .gotas, body .chips, body .descanso { justify-content: center; }
+  body .barra > div:not(.planes) { width: 100%; } body .chips li { text-align: center; } body .descanso span { width: 100%; }
+}
+/* En celulares angostos la letra baja un punto. En los muy pequeños, los párrafos van solo centrados para no abrir huecos. */
+@media (max-width: 379px) { body p { font-size: .98rem; } body .franja p, body .frase { font-size: .94rem; } body .copia, body p.nota { font-size: .88rem; } }
+@media (max-width: 340px) { body p, body p.centro, body .intro, body .frase, body .copia, body .copia span, body .pf-hero p, body .expl .nota, body .expl-top p, body .fichas p, body .pilares p { text-align: center; } body main :is(details, li, .politicas, .campo, label) p, body .politicas p { text-align: left; } }

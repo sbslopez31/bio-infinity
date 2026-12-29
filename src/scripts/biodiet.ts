@@ -1,23 +1,26 @@
 // Guía privada Bio Diet: comprueba el código del cliente, descifra el contenido y muestra la aplicación.
 import { panel } from '../data/tienda';
 type Opcion = { t: string; p: [string, number, string][] };
-type Guia = {
-  dias: number; aviso: string; momentos: { id: string; t: string; i: string; extra?: [string, number] }[];
+type Mes = {
+  nombre: string; meta: string; antes?: { t: string; p: string; l: string[]; c: string }; entreno: string;
+  momentos: { id: string; t: string; i: string; extra?: [string, number] }[];
   comidas: Record<string, Opcion[]>; semana: number[][]; alimentos: { si: Record<string, string[]>; no: Record<string, string[]> };
-  rutinas: { id: string; t: string; d: string; e: string[][] }[]; recetas: { t: string; i: string[]; p: string[]; n: string }[];
-  alto: string[]; nota: string; guia: string[][];
+  rutinas: { id: string; t: string; d: string; e: string[][] }[]; recetas: { t: string; i: string[]; p: string[]; n: string }[]; guia: string[][];
 };
+type Guia = { dias: number; aviso: string; nota: string; alto: string[]; meses: Mes[] };
 type Dia = { c: string[]; agua: number; gotas: number; rutina: boolean };
 type Estado = { inicio: string; plan: 'base' | 'mas'; menu: number[][]; dias: Record<number, Dia>; compras: string[]; series: Record<string, number>; acepto: boolean };
 
 const $ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => r.querySelector<T>(s)!;
-const CLAVE = 'bio-diet-codigo', DATOS = 'bio-diet';
+const CLAVE = 'bio-diet-codigo';
+// Cada mes guarda su propio avance. El mes 1 conserva el nombre de siempre, para que nadie pierda lo que ya marcó.
+const datos = (n = mes) => (n === 1 ? 'bio-diet' : `bio-diet-${n}`);
 const leer = (k: string) => { try { return sessionStorage.getItem(k) || localStorage.getItem(k); } catch { return null; } };
 const bytes = (s: string) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
 const kcal = (n: number) => n.toLocaleString('es-CO');
 const AGUA = 8;
 
-let g: Guia, e: Estado, sel = 1, pestana = 'hoy', filtro = '', rutina = 'A', reloj = 0;
+let guia: Guia, g: Mes, e: Estado, mes = 1, sel = 1, pestana = 'hoy', filtro = '', rutina = 'A', reloj = 0;
 const raiz = $('#guia');
 
 async function abrir(codigo: string): Promise<Guia> {
@@ -28,20 +31,23 @@ async function abrir(codigo: string): Promise<Guia> {
 }
 
 // ---- Estado guardado solo en este dispositivo ----
-function cargarEstado() {
-  const nuevo: Estado = { inicio: '', plan: 'base', menu: g.semana.map((s) => [...s]), dias: {}, compras: [], series: {}, acepto: false };
-  try { e = { ...nuevo, ...JSON.parse(localStorage.getItem(DATOS) || '{}') }; } catch { e = nuevo; }
+const guardado = (n: number): Partial<Estado> => { try { return JSON.parse(localStorage.getItem(datos(n)) || '{}') || {}; } catch { return {}; } };
+function cargarEstado(n = mes) {
+  mes = n; g = guia.meses[n - 1];
+  const nuevo: Estado = { inicio: '', plan: guardado(1).plan || 'base', menu: g.semana.map((s) => [...s]), dias: {}, compras: [], series: {}, acepto: false };
+  e = { ...nuevo, ...guardado(n) };
   const valido = Array.isArray(e.menu) && e.menu.length === 7 && e.menu.every((s) => s?.length === g.momentos.length && s.every((i, n) => !!g.comidas[g.momentos[n].id][i]));
   if (!valido) e.menu = nuevo.menu;
   sel = hoy();
 }
-const guardar = () => { try { localStorage.setItem(DATOS, JSON.stringify(e)); } catch { /* sin almacenamiento */ } };
+const guardar = () => { try { localStorage.setItem(datos(), JSON.stringify(e)); } catch { /* sin almacenamiento */ } };
 const medianoche = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
-function hoy() {
+function van() {
   if (!e.inicio) return 1;
   const [a, m, d] = e.inicio.split('-').map(Number);
-  return Math.max(1, Math.min(g.dias, Math.round((medianoche(new Date()) - new Date(a, m - 1, d).getTime()) / 864e5) + 1));
+  return Math.max(1, Math.round((medianoche(new Date()) - new Date(a, m - 1, d).getTime()) / 864e5) + 1);
 }
+const hoy = () => Math.min(guia.dias, van());
 const dia = (n: number): Dia => (e.dias[n] ||= { c: [], agua: 0, gotas: 0, rutina: false });
 const avance = (n: number) => { const d = e.dias[n]; return d ? Math.round(((d.c.length + d.agua / AGUA + d.gotas / 3) / (g.momentos.length + 2)) * 100) : 0; };
 const opcion = (s: number, m: number) => g.comidas[g.momentos[m].id][e.menu[s][m]];
@@ -52,35 +58,37 @@ const kcalDia = (s: number) => g.momentos.reduce((t, _, m) => t + kcalComida(s, 
 // ---- Vistas ----
 const lista = (s: number, m: number) => [...opcion(s, m).p.map((x) => x[0]), ...(e.plan === 'mas' && g.momentos[m].extra ? [`<b>+ ${g.momentos[m].extra![0]}</b>`] : [])].map((x) => `<li>${x}</li>`).join('');
 const planes = () => `<div class="planes" role="group" aria-label="Porciones"><button data-plan="base" aria-pressed="${e.plan === 'base'}">≈ 1.500 kcal</button><button data-plan="mas" aria-pressed="${e.plan === 'mas'}">≈ 1.850 kcal</button></div>`;
-const aviso = () => `<p class="aviso"><b>Provisional.</b> ${g.aviso}</p>`;
+const chips = (l: string[]) => `<ul class="chips no">${l.map((x) => `<li>${x}</li>`).join('')}</ul>`;
+const aviso = () => `<p class="aviso"><b>Provisional.</b> ${guia.aviso}</p>`;
 
 const vistas: Record<string, () => string> = {
   hoy() {
-    if (!e.acepto) return `<div class="caja inicio"><h2>Antes de empezar</h2><p>Habla primero con tu médico y no sigas este plan por tu cuenta si tienes:</p><ul class="chips no">${g.alto.map((x) => `<li>${x}</li>`).join('')}</ul>${aviso()}<label class="acepto"><input type="checkbox" id="acepto"> Leí la información y consultaré con mi médico antes de empezar.</label><button class="boton" data-empezar disabled>Comenzar mi día 1</button></div>`;
+    if (!e.acepto) return `<div class="caja inicio">${g.antes ? `<h2>${g.antes.t}</h2><p>${g.antes.p}</p>${chips(g.antes.l)}` : '<h2>Antes de empezar</h2>'}${g.antes && guardado(1).acepto ? '' : `<p>Habla primero con tu médico y no sigas este plan por tu cuenta si tienes:</p>${chips(guia.alto)}`}${aviso()}<label class="acepto"><input type="checkbox" id="acepto"> ${g.antes?.c || 'Leí la información y consultaré con mi médico antes de empezar.'}</label><button class="boton" data-empezar disabled>${mes === 1 ? 'Comenzar mi día 1' : `Comenzar el mes ${mes}`}</button></div>`;
     const s = (sel - 1) % 7, d = dia(sel), p = avance(sel), h = hoy();
-    return `<div class="caja dias" role="group" aria-label="Días del plan">${Array.from({ length: g.dias }, (_, i) => { const n = i + 1, a = avance(n); return `<button data-dia="${n}" style="--p:${a}%" class="${n === h ? 'hoy' : ''} ${a >= 100 ? 'listo' : ''}" aria-pressed="${n === sel}" aria-label="Día ${n}, ${a} por ciento${n === h ? ', hoy' : ''}">${a >= 100 ? '✓' : n}</button>`; }).join('')}</div>
+    const fin = van() > guia.dias ? `<div class="caja sigue"><h3>Terminaste el mes ${mes}</h3><p>${mes < guia.meses.length ? `Cuando hables con tu médico, sigue con el mes ${mes + 1}.` : 'Habla con tu médico para pasar a un plan que mantenga tu peso.'}</p>${mes < guia.meses.length ? `<button class="boton" data-mes="${mes + 1}">Ver el mes ${mes + 1}</button>` : ''}</div>` : '';
+    return `${fin}<div class="caja dias" role="group" aria-label="Días del plan">${Array.from({ length: guia.dias }, (_, i) => { const n = i + 1, a = avance(n); return `<button data-dia="${n}" style="--p:${a}%" class="${n === h ? 'hoy' : ''} ${a >= 100 ? 'listo' : ''}" aria-pressed="${n === sel}" aria-label="Día ${n}, ${a} por ciento${n === h ? ', hoy' : ''}">${a >= 100 ? '✓' : n}</button>`; }).join('')}</div>
     <div class="dosc"><div class="caja anillo"><div class="aro" style="--p:${p}%"><span><b>${p}%</b>día ${sel}</span></div><p>${p >= 100 ? '¡Día completo! Buen trabajo.' : sel === h ? 'Tu avance de hoy' : `Avance del día ${sel}`}</p><small>≈ ${kcal(kcalDia(s))} kcal en el menú</small></div>
     <div class="caja"><h3>Agua <small>${d.agua} de ${AGUA} vasos</small></h3><div class="vasos">${Array.from({ length: AGUA }, (_, i) => `<button data-agua="${i + 1}" class="${i < d.agua ? 'si' : ''}" aria-label="${i + 1} vasos de agua" aria-pressed="${i < d.agua}"></button>`).join('')}</div>
     <h3>Complex <small>10 gotas antes de cada comida principal</small></h3><div class="gotas">${['Desayuno', 'Almuerzo', 'Cena'].map((x, i) => `<button data-gotas="${i + 1}" aria-pressed="${i < d.gotas}">${i < d.gotas ? '✓ ' : ''}${x}</button>`).join('')}</div></div></div>
     <div class="caja"><h3>Comidas del día ${sel}</h3>${g.momentos.map((m, i) => `<label class="comida"><input type="checkbox" data-comida="${m.id}" ${d.c.includes(m.id) ? 'checked' : ''}><span class="emo" aria-hidden="true">${m.i}</span><span><small>${m.t}</small><b>${opcion(s, i).t}</b><ul>${lista(s, i)}</ul></span><em>${kcalComida(s, i)} kcal</em></label>`).join('')}</div>${aviso()}`;
   },
-  menu: () => `<div class="barra"><h2>Menú de la semana</h2>${planes()}</div><p>${g.nota}</p><p>Toca «Cambiar» para elegir otro plato. El menú se repite cada semana.</p><div class="semana">${e.menu.map((_, s) => `<details ${s === (sel - 1) % 7 ? 'open' : ''}><summary><b>Día ${s + 1}</b><span>≈ ${kcal(kcalDia(s))} kcal</span></summary>${g.momentos.map((m, i) => `<div class="plato"><span class="emo" aria-hidden="true">${m.i}</span><div><small>${m.t} · ${kcalComida(s, i)} kcal</small><b>${opcion(s, i).t}</b><ul>${lista(s, i)}</ul></div><button data-cambiar="${s},${i}" aria-label="Cambiar ${m.t.toLowerCase()} del día ${s + 1}">Cambiar</button></div>`).join('')}</details>`).join('')}</div>${aviso()}`,
-  alimentos: () => `<h2>¿Lo puedo comer?</h2><input type="text" id="buscar" placeholder="Busca un alimento: pollo, arroz, gaseosa…" aria-label="Buscar un alimento" autocomplete="off"><div id="resultado">${alimentos()}</div>`,
+  menu: () => `<div class="barra"><h2>Menú del mes ${mes}</h2>${planes()}</div><p>${guia.nota}</p><p>Toca «Cambiar» para elegir otro plato. El menú se repite cada semana.</p><div class="semana">${e.menu.map((_, s) => `<details ${s === (sel - 1) % 7 ? 'open' : ''}><summary><b>Día ${s + 1}</b><span>≈ ${kcal(kcalDia(s))} kcal</span></summary>${g.momentos.map((m, i) => `<div class="plato"><span class="emo" aria-hidden="true">${m.i}</span><div><small>${m.t} · ${kcalComida(s, i)} kcal</small><b>${opcion(s, i).t}</b><ul>${lista(s, i)}</ul></div><button data-cambiar="${s},${i}" aria-label="Cambiar ${m.t.toLowerCase()} del día ${s + 1}">Cambiar</button></div>`).join('')}</details>`).join('')}</div>${aviso()}`,
+  alimentos: () => `<h2>¿Lo puedo comer en el mes ${mes}?</h2><input type="text" id="buscar" placeholder="Busca un alimento: pollo, arroz, gaseosa…" aria-label="Buscar un alimento" autocomplete="off"><div id="resultado">${alimentos()}</div>`,
   entrenar() {
-    const r = g.rutinas.find((x) => x.id === rutina)!, total = r.e.length * 3, van = r.e.reduce((t, _, i) => t + (e.series[r.id + i] || 0), 0);
-    return `<h2>Entrena en casa</h2><p>Haz mínimo 3 rutinas por semana. Calienta siempre 5 minutos: mueve brazos, caderas y rodillas, y marcha en el sitio. Si estás cansado, haz 2 series en vez de 3.</p><div class="rutinas" role="group" aria-label="Rutinas">${g.rutinas.map((x) => `<button data-rutina="${x.id}" aria-pressed="${x.id === rutina}"><b>${x.id}</b>${x.t}</button>`).join('')}</div>
-    <div class="caja"><div class="barra"><div><h3>Rutina ${r.id}: ${r.t}</h3><p>${r.d}</p></div><strong>${van}/${total} series</strong></div><div class="progreso"><i style="width:${(van / total) * 100}%"></i></div>
+    const r = g.rutinas.find((x) => x.id === rutina)!, total = r.e.length * 3, hechas = r.e.reduce((t, _, i) => t + (e.series[r.id + i] || 0), 0);
+    return `<h2>Plan de ejercicio del mes ${mes}</h2><p>${g.entreno}</p><div class="rutinas" role="group" aria-label="Rutinas">${g.rutinas.map((x) => `<button data-rutina="${x.id}" aria-pressed="${x.id === rutina}"><b>${x.id}</b>${x.t}</button>`).join('')}</div>
+    <div class="caja"><div class="barra"><div><h3>Rutina ${r.id}: ${r.t}</h3><p>${r.d}</p></div><strong>${hechas}/${total} series</strong></div><div class="progreso"><i style="width:${(hechas / total) * 100}%"></i></div>
     ${r.e.map((x, i) => { const n = e.series[r.id + i] || 0; return `<div class="ejercicio ${n === 3 ? 'listo' : ''}"><div><b>${x[0]}</b><span>3 series · ${x[1]}</span>${x[2] ? `<small>${x[2]}</small>` : ''}</div><div class="series">${[1, 2, 3].map((k) => `<button data-serie="${r.id + i},${k}" aria-pressed="${k <= n}" aria-label="${x[0]}, serie ${k}">${k <= n ? '✓' : k}</button>`).join('')}</div></div>`; }).join('')}
-    <div class="descanso"><span id="reloj" role="timer">Descanso</span><button data-reloj="45">45 s</button><button data-reloj="60">60 s</button><button data-reiniciar>Reiniciar rutina</button></div><p id="anuncio" class="oculto" aria-live="assertive"></p>${van === total ? '<p class="logro">¡Rutina completa! 💪</p>' : ''}</div>`;
+    <div class="descanso"><span id="reloj" role="timer">Descanso</span><button data-reloj="45">45 s</button><button data-reloj="60">60 s</button><button data-reiniciar>Reiniciar rutina</button></div><p id="anuncio" class="oculto" aria-live="assertive"></p>${hechas === total ? '<p class="logro">¡Rutina completa! 💪</p>' : ''}</div>`;
   },
-  recetas: () => `<h2>Recetas</h2><p>Las calorías del menú son por porción. Si preparas una receta para varias personas, sirve solo tu parte.</p><div class="recetas">${g.recetas.map((r) => `<details><summary><b>${r.t}</b><span>${r.n}</span></summary><h4>Ingredientes</h4><ul>${r.i.map((x) => `<li>${x}</li>`).join('')}</ul><h4>Preparación</h4><ol>${r.p.map((x) => `<li>${x}</li>`).join('')}</ol></details>`).join('')}</div>`,
+  recetas: () => `<h2>Recetas del mes ${mes}</h2><p>Las calorías del menú son por porción. Si preparas una receta para varias personas, sirve solo tu parte.</p><div class="recetas">${g.recetas.map((r) => `<details><summary><b>${r.t}</b><span>${r.n}</span></summary><h4>Ingredientes</h4><ul>${r.i.map((x) => `<li>${x}</li>`).join('')}</ul><h4>Preparación</h4><ol>${r.p.map((x) => `<li>${x}</li>`).join('')}</ol></details>`).join('')}</div>`,
   compras() {
     const n: Record<string, number> = {};
     e.menu.forEach((s, i) => s.forEach((_, m) => opcion(i, m).p.forEach((x) => (n[x[2]] = (n[x[2]] || 0) + 1))));
     const k = Object.keys(n).sort((a, b) => a.localeCompare(b, 'es'));
-    return `<div class="barra"><h2>Lista de compras</h2><strong>${k.filter((x) => e.compras.includes(x)).length}/${k.length}</strong></div><p>Sale de tu menú de la semana. Si cambias un plato, la lista se actualiza.</p><div class="compras">${k.map((x) => `<label><input type="checkbox" data-compra="${x}" ${e.compras.includes(x) ? 'checked' : ''}><span>${x}</span><em>${n[x]} ${n[x] === 1 ? 'porción' : 'porciones'}</em></label>`).join('')}</div><button class="enlace" data-limpiar>Desmarcar todo</button>`;
+    return `<div class="barra"><h2>Compras del mes ${mes}</h2><strong>${k.filter((x) => e.compras.includes(x)).length}/${k.length}</strong></div><p>Sale de tu menú de la semana. Si cambias un plato, la lista se actualiza.</p><div class="compras">${k.map((x) => `<label><input type="checkbox" data-compra="${x}" ${e.compras.includes(x) ? 'checked' : ''}><span>${x}</span><em>${n[x]} ${n[x] === 1 ? 'porción' : 'porciones'}</em></label>`).join('')}</div><button class="enlace" data-limpiar>Desmarcar todo</button>`;
   },
-  guia: () => `<h2>Preguntas y cuidados</h2>${g.guia.map((x) => `<details class="preg"><summary>${x[0]}</summary><p>${x[1]}</p></details>`).join('')}<div class="caja alerta"><h3>Consulta primero con tu médico si tienes</h3><ul class="chips no">${g.alto.map((x) => `<li>${x}</li>`).join('')}</ul></div>${aviso()}<button class="enlace" data-borrar>Borrar mi avance y empezar de nuevo</button>`,
+  guia: () => `<h2>Preguntas del mes ${mes}</h2>${g.guia.map((x) => `<details class="preg"><summary>${x[0]}</summary><p>${x[1]}</p></details>`).join('')}<div class="caja alerta"><h3>Consulta primero con tu médico si tienes</h3>${chips(guia.alto)}</div>${aviso()}<button class="enlace" data-borrar>Borrar mi avance del mes ${mes} y empezar de nuevo</button>`,
 };
 
 const sinTilde = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
@@ -92,6 +100,8 @@ function alimentos() {
 
 function pintar(foco?: string) {
   raiz.querySelectorAll<HTMLButtonElement>('[role=tab]').forEach((b) => { const a = b.dataset.tab === pestana; b.setAttribute('aria-selected', String(a)); b.tabIndex = a ? 0 : -1; });
+  raiz.querySelectorAll<HTMLButtonElement>('.bd-meses button').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.mes! === mes)));
+  $('#meta').innerHTML = `<b>Meta del mes ${mes}:</b> ${g.meta}`;
   const v = $('#vista'); v.setAttribute('aria-labelledby', 'tab-' + pestana);
   v.innerHTML = vistas[pestana]();
   if (foco) v.querySelector<HTMLElement>(foco)?.focus({ preventScroll: true });
@@ -117,6 +127,7 @@ function escuchar() {
     const x = b.dataset, foco = (n: string) => `[data-${n}="${x[n]}"]`;
     const cambia = (f?: string) => { guardar(); pintar(f); };
     if (x.tab) ir(x.tab);
+    else if (x.mes) { const abajo = !b.closest('.bd-meses'); cargarEstado(+x.mes); rutina = 'A'; clearInterval(reloj); filtro = ''; if (abajo) ir('hoy'); else pintar(); $(`.bd-meses [data-mes="${mes}"]`).focus({ preventScroll: !abajo }); }
     else if ('salir' in x) { try { sessionStorage.removeItem(CLAVE); localStorage.removeItem(CLAVE); } catch { /* nada guardado */ } location.reload(); }
     else if ('empezar' in x) { const d = new Date(); e.acepto = true; e.inicio = [d.getFullYear(), d.getMonth() + 1, d.getDate()].join('-'); sel = 1; cambia('[data-dia="1"]'); }
     else if (x.dia) { sel = +x.dia; pintar(foco('dia')); }
@@ -135,7 +146,7 @@ function escuchar() {
     else if (x.reloj) contar(+x.reloj);
     else if ('reiniciar' in x) { Object.keys(e.series).filter((s) => s[0] === rutina).forEach((s) => delete e.series[s]); clearInterval(reloj); cambia(`[data-rutina="${rutina}"]`); }
     else if ('limpiar' in x) { e.compras = []; cambia(); }
-    else if ('borrar' in x && confirm('¿Borrar todo tu avance en este dispositivo?')) { try { localStorage.removeItem(DATOS); } catch { /* nada guardado */ } cargarEstado(); ir('hoy'); }
+    else if ('borrar' in x && confirm(`¿Borrar tu avance del mes ${mes} en este dispositivo?`)) { try { localStorage.removeItem(datos()); } catch { /* nada guardado */ } cargarEstado(); ir('hoy'); }
   });
   raiz.addEventListener('change', (ev) => {
     const i = ev.target as HTMLInputElement;
@@ -152,7 +163,8 @@ function escuchar() {
 }
 
 function mostrar() {
-  cargarEstado();
+  // Abre en el último mes que la persona ya empezó.
+  cargarEstado(Math.max(1, ...guia.meses.map((_, i) => (guardado(i + 1).inicio ? i + 1 : 1))));
   $('#publica').hidden = true; raiz.hidden = false;
   escuchar(); pintar(); scrollTo({ top: 0, behavior: 'instant' });
 }
@@ -173,7 +185,7 @@ const olvidar = () => { try { sessionStorage.removeItem(CLAVE); localStorage.rem
 async function intentar(codigo: string, recordar: boolean | null) {
   error.textContent = ''; boton.disabled = true; boton.textContent = 'Abriendo…';
   try {
-    g = await entrar(codigo);
+    guia = await entrar(codigo);
     if (recordar !== null) { olvidar(); try { (recordar ? localStorage : sessionStorage).setItem(CLAVE, codigo); } catch { /* sin almacenamiento */ } }
     mostrar(); if (recordar !== null) $('#tab-hoy').focus({ preventScroll: true });
   } catch (x) {
@@ -190,4 +202,4 @@ forma.addEventListener('submit', (ev) => { ev.preventDefault(); intentar(campo.v
 let delEnlace = '';
 try { delEnlace = decodeURIComponent(location.hash.slice(1)).trim(); } catch { /* enlace incompleto */ }
 if (/^[\p{L}\p{N} .-]{6,40}$/u.test(delEnlace) && !document.getElementById(delEnlace)) { history.replaceState(null, '', location.pathname + location.search); intentar(delEnlace, true); }
-else { const guardado = leer(CLAVE); if (guardado) intentar(guardado, null); }
+else { const previo = leer(CLAVE); if (previo) intentar(previo, null); }
