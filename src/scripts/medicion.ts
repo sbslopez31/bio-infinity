@@ -1,5 +1,5 @@
 // Medición de visitas y anuncios. Se carga si hay identificadores en tienda.ts y el visitante no la desactivó en Políticas.
-import { medicion, productos } from '../data/tienda';
+import { medicion, panel, productos } from '../data/tienda';
 
 type Datos = { valor?: number; productos?: [slug: string, cantidad: number][] };
 const NOMBRES: Record<string, [meta: string, google: string]> = {
@@ -17,8 +17,18 @@ let cargado = false;
 // La web de prueba muestra el aviso, pero no envía visitas a las cuentas reales.
 const esReal = /(^|\.)productosbioinfinity\.com$/.test(location.hostname);
 
+/** Suma en el panel, una sola vez por visita. Solo viaja la acción y el anuncio de llegada, nada de la persona. */
+const contados = new Set<string>();
+function contar(e: string) {
+  if (!esReal || navigator.webdriver || contados.has(e) || (leer(sessionStorage, 'bio-cuenta') || '').split(',').includes(e)) return;
+  contados.add(e); guardar(sessionStorage, 'bio-cuenta', [leer(sessionStorage, 'bio-cuenta'), e].filter(Boolean).join(','));
+  fetch(`${panel}/api/web/medida`, { method: 'POST', mode: 'no-cors', credentials: 'omit', keepalive: true, body: JSON.stringify({ e, o: fuente() }) }).catch(() => { /* sin conexión: no se cuenta */ });
+}
+
 export function evento(tipo: string, d: Datos = {}) {
   if (!cargado) return;
+  // El enlace de WhatsApp que sale al terminar la compra ya es un pedido: no se cuenta otra vez.
+  if (tipo !== 'pedido' && !(tipo === 'whatsapp' && document.querySelector('[data-whatsapp]'))) contar(tipo);
   const [meta, google] = NOMBRES[tipo];
   // El identificador es el mismo de la ficha y del catálogo, para que Google y Meta reconozcan cada producto.
   const lista = (d.productos || []).flatMap(([slug, n]) => { const p = productos.find((x) => x.slug === slug); return p ? [{ p, n }] : []; });
@@ -28,6 +38,8 @@ export function evento(tipo: string, d: Datos = {}) {
 
 /** Anuncio o enlace de llegada, por ejemplo "instagram / kit-enero". */
 export const origen = () => leer(sessionStorage, 'bio-origen') || '';
+/** Igual que el anterior y, si no hubo anuncio, desde qué clase de página llegó. */
+export const fuente = () => origen() || leer(sessionStorage, 'bio-fuente') || '';
 
 function guardarOrigen() {
   const q = new URLSearchParams(location.search);
@@ -35,15 +47,18 @@ function guardarOrigen() {
   // Si el anuncio no trae etiquetas, se reconoce por la marca que agregan Google y Meta al enlace.
   if (!partes.length) { if (['gclid', 'gbraid', 'wbraid'].some((k) => q.has(k))) partes.push('google', 'anuncio'); else if (q.has('fbclid') && !origen()) partes.push('meta'); }
   if (partes.length) guardar(sessionStorage, 'bio-origen', partes.join(' / '));
+  let de = ''; try { de = new URL(document.referrer).hostname; } catch { /* entró directo */ }
+  if (de && de !== location.hostname && !leer(sessionStorage, 'bio-fuente')) guardar(sessionStorage, 'bio-fuente', /(^|\.)(google|bing|yahoo|duckduckgo|ecosia)\./.test(de) ? 'Buscadores' : /(^|\.)(facebook|instagram)\.com$/.test(de) ? 'meta' : 'Otra página');
 }
 
 function cargar() {
   if (cargado || !hayMedicion || !esReal) return;
   cargado = true;
+  contar('visita');
   // Las herramientas se descargan cuando la página ya se ve, para no frenarla. Lo que pase antes queda en espera y se envía después.
-  const poner = (src: string) => {
+  const poner = (src: string, nombre: string) => {
     let puesto = false;
-    const ya = () => { if (puesto) return; puesto = true; const s = document.createElement('script'); s.async = true; s.src = src; document.head.append(s); };
+    const ya = () => { if (puesto) return; puesto = true; const s = document.createElement('script'); s.async = true; s.src = src; s.onload = () => contar(nombre); document.head.append(s); };
     const luego = () => setTimeout(ya, 2500);
     if (document.readyState === 'complete') luego(); else addEventListener('load', luego, { once: true });
     ['pointerdown', 'keydown', 'scroll'].forEach((x) => addEventListener(x, ya, { once: true, passive: true }));
@@ -51,7 +66,7 @@ function cargar() {
   if (medicion.metaPixel) {
     const f: any = (w.fbq = function () { f.callMethod ? f.callMethod.apply(f, arguments) : f.queue.push(arguments); });
     w._fbq = f; f.push = f; f.loaded = true; f.version = '2.0'; f.queue = [];
-    poner('https://connect.facebook.net/es_LA/fbevents.js');
+    poner('https://connect.facebook.net/es_LA/fbevents.js', 'meta');
     w.fbq('set', 'autoConfig', false, medicion.metaPixel); // sin eventos automáticos: solo los de esta lista
     w.fbq('init', medicion.metaPixel);
     w.fbq('track', 'PageView');
@@ -61,7 +76,7 @@ function cargar() {
     w.gtag = function () { w.dataLayer.push(arguments); };
     w.gtag('js', new Date());
     w.gtag('config', medicion.ga4, { allow_google_signals: false, allow_ad_personalization_signals: false });
-    poner(`https://www.googletagmanager.com/gtag/js?id=${medicion.ga4}`);
+    poner(`https://www.googletagmanager.com/gtag/js?id=${medicion.ga4}`, 'google');
   }
   const p = productos.find((x) => x.slug === document.body.dataset.producto);
   if (p) evento('producto', { valor: p.precio, productos: [[p.slug, 1]] });

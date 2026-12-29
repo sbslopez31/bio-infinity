@@ -57,7 +57,7 @@ const deptos = ['Amazonas','Antioquia','Arauca','Atlántico','Bogotá D.C.','Bol
 <script>
   import { fijar, lineas, total } from '../scripts/carrito';
   import { panel, pesos } from '../data/tienda';
-  import { evento, origen } from '../scripts/medicion';
+  import { evento, fuente, origen } from '../scripts/medicion';
   if (lineas().length) evento('pago', { valor: total(), productos: lineas().map((l) => [l.slug, l.cantidad]) });
   const f = document.querySelector<HTMLFormElement>('#pedido')!;
   // El pago contra entrega solo aparece para Bogotá.
@@ -120,7 +120,7 @@ const deptos = ['Amazonas','Antioquia','Arauca','Atlántico','Bogotá D.C.','Bol
     e.preventDefault();
     if (!lineas().length) return;
     const d = (k: string) => String(new FormData(f).get(k) || '').trim();
-    const datos = { nombre: d('nombre'), telefono: d('telefono'), departamento: d('departamento'), ciudad: d('ciudad'), direccion: d('direccion'), notas: d('notas'), pago: contra() ? 'contraentrega' : 'transferencia', acepta: !!d('acepta'), empresa: d('empresa'), origen: origen(), total: total(), items: lineas().map((l) => ({ id: l.id, n: l.cantidad })) };
+    const datos = { nombre: d('nombre'), telefono: d('telefono'), departamento: d('departamento'), ciudad: d('ciudad'), direccion: d('direccion'), notas: d('notas'), pago: contra() ? 'contraentrega' : 'transferencia', acepta: !!d('acepta'), empresa: d('empresa'), origen: fuente(), total: total(), items: lineas().map((l) => ({ id: l.id, n: l.cantidad })) };
     const ahora = new Date();
     const nuevo = !anterior.id || Date.now() - anterior.hora > 36e5;
     if (nuevo) anterior = { id: crypto.randomUUID(), hora: Date.now(), ref: 'BIO-' + [ahora.getMonth() + 1, ahora.getDate(), ahora.getHours(), ahora.getMinutes(), ahora.getSeconds()].map((n) => String(n).padStart(2, '0')).join('') };
