@@ -26,7 +26,7 @@ const { regalo } = Astro.props as { regalo?: boolean };
   <dialog id="regalo" aria-labelledby="regalo-titulo">
     <button type="button" class="x" data-cerrar aria-label="Cerrar"><Icono n="cerrar" /></button>
     <div class="arte" aria-hidden="true"><span class="disco"><img src="/img/kit-560.webp" alt="" width="560" height="560" loading="lazy" decoding="async" /></span><span class="rot"><b data-rebaja>5%</b><span>de descuento</span></span></div>
-    <div class="lado">
+    <div class="regalo-datos">
       <form>
         <h2 id="regalo-titulo">Haz tu primera compra y recibe el <span data-rebaja>5%</span> de descuento</h2>
         <p>Escribe tu correo y te enviamos tu cupón.</p>
@@ -38,7 +38,7 @@ const { regalo } = Astro.props as { regalo?: boolean };
         <button class="boton ancho-total">Enviarme el cupón</button>
         <p class="nota">Un uso por persona, solo en la primera compra.</p>
       </form>
-      <div class="listo" hidden>
+      <div class="regalo-listo" hidden>
         <h2 tabindex="-1">¡Listo! Revisa tu correo</h2>
         <p>Enviamos tu cupón a <strong data-a></strong>. Si no lo ves en unos minutos, busca en Promociones o en Spam.</p>
         <p class="nota" data-prueba hidden>Esta es la página de prueba: aquí no se envía el correo.</p>
@@ -68,15 +68,15 @@ const { regalo } = Astro.props as { regalo?: boolean };
   #regalo .x { position: absolute; right: 8px; top: 8px; z-index: 2; display: grid; place-items: center; width: 44px; height: 44px; }
   .arte { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px; min-height: 470px; padding: 30px 20px; background: linear-gradient(165deg, #26221a, #0b0a08 45%, #000); color: #fff; } .arte .disco { width: min(250px, 100%); aspect-ratio: 1; box-shadow: 0 0 0 7px #0b0a08, 0 0 0 8px var(--oro-oscuro); }
   .rot { display: grid; justify-items: center; gap: 6px; font: 700 1.3rem/1 Poppins, sans-serif; } .rot b { font-size: 4.4rem; }
-  .lado { padding: 46px clamp(20px, 4vw, 40px) 30px; } .lado h2 { font-size: 1.42rem; outline: 0; } .lado p { margin: 0 0 18px; } .lado .nota { margin: 12px 0 0; } .lado .mal { margin: 0; color: #b00020; font-weight: 700; } .lado .mal:not(:empty) { margin-bottom: 14px; } .robot:not(:empty) { margin-bottom: 14px; }
-  .acepto { display: flex; gap: 12px; align-items: flex-start; margin: 0 0 20px; line-height: 1.45; text-align: left; } .acepto input { flex: none; width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--oro-oscuro); }
+  .regalo-datos { padding: 46px clamp(20px, 4vw, 40px) 30px; } .regalo-datos h2 { font-size: 1.42rem; outline: 0; } .regalo-datos p { margin: 0 0 18px; } .regalo-datos .nota { margin: 12px 0 0; } .regalo-datos .mal { margin: 0; color: #b00020; font-weight: 700; } .regalo-datos .mal:not(:empty) { margin-bottom: 14px; } .robot:not(:empty) { margin-bottom: 14px; }
+  #regalo .acepto { display: flex; gap: 12px; align-items: flex-start; margin: 0 0 20px; line-height: 1.45; text-align: left; } #regalo .acepto input { flex: none; width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--oro-oscuro); }
   @media (max-width: 900px) { .ck { grid-template-columns: minmax(0, 1fr); padding: 20px 0; width: calc(100% - 36px); } body .ck p { font-size: 1rem; text-align: center; text-align-last: center; } .ck p strong { display: block; margin-bottom: 4px; } .ck .boton { flex: 1 1 0; padding-inline: 8px; } }
   @media (max-width: 800px) {
     .aviso-izq { left: 14px; bottom: 14px; } .aviso-izq.aparte:not(:focus-within) { transform: translateY(calc(100% + 40px)); opacity: 0; } #cupon-puesto { width: min(290px, 100% - 92px); }
     .aviso-izq .quita { top: -20px; } .toca { gap: 9px; padding: 6px 20px 6px 6px; } .toca .disco { width: 56px; height: 56px; } .toca b { font-size: 2.1rem; } .dos-lineas { gap: 3px; } .dos-lineas strong { font-size: 1.07rem; } .dos-lineas small { font-size: .8rem; }
-    body .lado p { text-align: left; text-align-last: left; } .lado h2 { text-align: left; }
+    body .regalo-datos p { text-align: left; text-align-last: left; } .regalo-datos h2 { text-align: left; }
   }
-  @media (max-width: 640px) { #regalo[open] { grid-template-columns: minmax(0, 1fr); } #regalo .x { color: #fff; } .arte { flex-direction: row; gap: 22px; min-height: 0; padding: 20px 44px 20px 20px; } .arte .disco { width: 116px; box-shadow: 0 0 0 4px #0b0a08, 0 0 0 5px var(--oro-oscuro); } .rot { justify-items: start; font-size: 1.02rem; } .rot b { font-size: 3.1rem; } .lado { padding-top: 24px; } .lado h2 { font-size: 1.22rem; } }
+  @media (max-width: 640px) { #regalo[open] { grid-template-columns: minmax(0, 1fr); } #regalo .x { color: #fff; } .arte { flex-direction: row; gap: 22px; min-height: 0; padding: 20px 44px 20px 20px; } .arte .disco { width: 116px; box-shadow: 0 0 0 4px #0b0a08, 0 0 0 5px var(--oro-oscuro); } .rot { justify-items: start; font-size: 1.02rem; } .rot b { font-size: 3.1rem; } .regalo-datos { padding-top: 24px; } .regalo-datos h2 { font-size: 1.22rem; } }
   @media (max-width: 370px) { .ck .boton { font-size: .84rem; letter-spacing: 0; } .toca { gap: 7px; padding: 5px 14px 5px 5px; } .toca .disco { width: 44px; height: 44px; } .toca b { font-size: 1.7rem; } .aviso-izq .quita { top: -22px; } .dos-lineas strong { font-size: .935rem; } .dos-lineas small { font-size: .7rem; } .arte { gap: 14px; } .arte .disco { width: 96px; } .rot { font-size: .9rem; } }
   @media (prefers-reduced-motion: reduce) { .aviso-izq { animation: none; } }
 </style>

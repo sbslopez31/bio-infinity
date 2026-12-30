@@ -27,7 +27,7 @@ export function iniciarAvisos() {
   // ---- Tarjeta y ventana del regalo ----
   const tarjeta = uno('#oferta-bio'), ventana = uno<HTMLDialogElement>('#regalo');
   if (!tarjeta || !ventana) return;
-  const f = ventana.querySelector('form')!, listo = ventana.querySelector<HTMLElement>('.listo')!, error = f.querySelector<HTMLElement>('[role=alert]')!, boton = f.querySelector<HTMLButtonElement>('.boton')!;
+  const f = ventana.querySelector('form')!, listo = ventana.querySelector<HTMLElement>('.regalo-listo')!, error = f.querySelector<HTMLElement>('[role=alert]')!, boton = f.querySelector<HTMLButtonElement>('.boton')!;
   const control = robot(f.querySelector<HTMLElement>('.robot')!, 'cupon');
   function ofrecer() {
     const g = extra().regalo || (esReal ? null : { valor: 5, tipo: '%' }), visto = leer('bio-regalo');
