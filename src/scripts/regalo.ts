@@ -41,7 +41,6 @@ export function iniciarAvisos() {
   tarjeta.querySelector('[data-cerrar]')!.addEventListener('click', () => { tarjeta.hidden = true; guardar('bio-regalo', String(Date.now())); });
   tarjeta.querySelector('[data-abrir]')!.addEventListener('click', () => { ventana.showModal(); control.preparar(extra().robot); });
   ventana.addEventListener('click', (e) => { if (e.target === ventana || (e.target as HTMLElement).closest('[data-cerrar]')) ventana.close(); });
-  ventana.addEventListener('close', () => { if (!listo.hidden) tarjeta.hidden = true; });
   let pedido = false;
   f.addEventListener('submit', async (e) => {
     e.preventDefault(); if (boton.disabled) return;
@@ -59,7 +58,7 @@ export function iniciarAvisos() {
         }
       }
       guardar('bio-regalo', 'no'); ventana.querySelector('[data-a]')!.textContent = correo;
-      f.hidden = true; listo.hidden = false; listo.querySelector('h2')!.focus();
+      f.hidden = true; listo.hidden = false; tarjeta.hidden = true; listo.querySelector('h2')!.focus();
     } catch (x) { error.textContent = x instanceof TypeError ? 'No hay conexión. Intenta de nuevo.' : (x as Error).message; }
     boton.disabled = false; boton.textContent = texto;
   });
