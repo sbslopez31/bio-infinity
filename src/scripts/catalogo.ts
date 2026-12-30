@@ -2,6 +2,11 @@
 import { ahorroKit, panel, pesos, productos, wa, type Producto } from '../data/tienda';
 
 const CLAVE = 'bio-catalogo', TIENDA = 'https://productosbioinfinity.com', MINUTO = 6e4;
+/** Lo demás que responde el panel: el regalo de bienvenida y la clave pública del control antirrobots. */
+type Extra = { regalo: { valor: number; tipo: string } | null; robot: string };
+let otros: Extra = { regalo: null, robot: '' };
+export const extra = () => otros;
+const ponerExtra = (r: Partial<Extra>) => { otros = { regalo: r.regalo || null, robot: r.robot || '' }; document.dispatchEvent(new CustomEvent('extra')); };
 type Datos = Record<string, { precio: number; estado: Producto['estado'] }>;
 const todos = (q: string) => [...document.querySelectorAll<HTMLElement>(q)];
 const original = new Map<HTMLElement, string>();
@@ -53,14 +58,14 @@ function aplicar(datos: Datos) {
 
 export function iniciarCatalogo() {
   if (!panel) return;
-  let g: { hora: number; datos: Datos } | null = null;
+  let g: ({ hora: number; datos: Datos } & Partial<Extra>) | null = null;
   try { g = JSON.parse(localStorage.getItem(CLAVE) || 'null'); } catch { /* dato dañado: se ignora */ }
   const edad = g ? Date.now() - g.hora : Infinity;
-  if (g && edad < 1440 * MINUTO) aplicar(g.datos);
+  if (g && edad < 1440 * MINUTO) { aplicar(g.datos); ponerExtra(g); }
   if (edad >= 0 && edad < MINUTO) return;
   fetch(`${panel}/api/web/catalogo?tienda=${encodeURIComponent(TIENDA)}`, { signal: AbortSignal.timeout(8000) }).then((r) => (r.ok ? r.json() : null)).then((r) => {
     if (!r?.productos) return;
-    aplicar(r.productos);
-    try { localStorage.setItem(CLAVE, JSON.stringify({ hora: Date.now(), datos: r.productos })); } catch { /* navegación privada estricta */ }
+    aplicar(r.productos); ponerExtra(r);
+    try { localStorage.setItem(CLAVE, JSON.stringify({ hora: Date.now(), datos: r.productos, regalo: r.regalo, robot: r.robot })); } catch { /* navegación privada estricta */ }
   }).catch(() => { /* sin panel: quedan los precios de la página */ });
 }

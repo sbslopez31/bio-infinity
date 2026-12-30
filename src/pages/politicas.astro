@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { contraEntrega, negocio } from '../data/tienda';
 ---
-<Base titulo="Políticas de envío, cambios y devoluciones – Bio Infinity" descripcion="Tiempos de despacho y entrega, reembolsos, devoluciones y atención al cliente de Productos Bio Infinity.">
+<Base sinRegalo titulo="Políticas de envío, cambios y devoluciones – Bio Infinity" descripcion="Tiempos de despacho y entrega, reembolsos, devoluciones y atención al cliente de Productos Bio Infinity.">
   <div class="ancho seccion texto politicas">
     <h1>Políticas de envío, cambios y devoluciones</h1>
     <p>En <strong>Bio Infinity</strong>, nuestro compromiso es brindarte suplementación de la más alta calidad y un servicio transparente. A continuación, detallamos nuestras políticas para asegurar que tu experiencia de compra sea clara y satisfactoria.</p>
@@ -19,7 +19,10 @@ import { contraEntrega, negocio } from '../data/tienda';
       <li><strong>Novedades por correo:</strong> al aceptar la autorización de tu compra, también aceptas recibir novedades y ofertas en tu correo. Guardamos tu nombre, tu correo y la fecha en que aceptaste. Los enviamos con Brevo, un servicio de correo que registra si abres el mensaje y qué enlaces tocas. Puedes dejar de recibirlos cuando quieras con el enlace que trae cada correo, sin que cambie tu pedido.</li>
       <li><strong>En tu dispositivo:</strong> guardamos el contenido de tu carrito, el número, los productos y el total de tu último pedido mientras tengas abierta la pestaña y, durante la visita, el anuncio o enlace desde el que llegaste. Ese origen se incluye en tu pedido.</li>
       <li><strong>Bio Diet:</strong> si te damos un código de cliente, guardamos ese código y la fecha de tu último ingreso. Tu avance en la guía se queda solo en tu dispositivo.</li>
-      <li><strong>Medición:</strong> usamos herramientas de Google y Meta para saber cuántas personas visitan la página y qué anuncios funcionan. Guardan un identificador en tu navegador y registran las páginas que ves y tus acciones de compra. No les enviamos tu nombre, celular, correo ni dirección. En nuestro sistema solo sumamos cuántas visitas y acciones hay cada día y desde dónde llegan, sin guardar quién eres. Puedes <button type="button" class="enlace" data-medicion>desactivarla en este navegador</button> cuando quieras. <span data-medicion-estado role="status"></span></li>
+      <li><strong>Cupón de bienvenida:</strong> si pides el cupón, guardamos tu correo y la fecha en que aceptaste para enviártelo y mandarte novedades y ofertas. También revisamos si ese correo o ese celular ya tiene una compra, porque el cupón es solo para la primera.</li>
+      <li><strong id="politica-cookies">Cookies:</strong> las necesarias guardan tu carrito, tu cupón y esta elección; sin ellas la página no funciona. Las opcionales son de Google y Meta, empresas que guardan la información fuera de Colombia: ponen un identificador en tu navegador y registran las páginas que ves y tus acciones de compra, para saber cuántas personas visitan la página y qué anuncios funcionan. Solo se activan si las permites, y no les enviamos tu nombre, celular, correo ni dirección. <span data-cookies-estado role="status"></span> Puedes <button type="button" class="enlace" data-cookies>cambiar tu elección</button> cuando quieras.</li>
+      <li><strong>Conteo de visitas:</strong> en nuestro sistema solo sumamos cuántas visitas y acciones hay cada día y desde dónde llegan, sin cookies y sin guardar quién eres.</li>
+      <li><strong>Control antirrobots:</strong> al enviar un pedido o pedir un cupón, Cloudflare puede revisar datos técnicos de tu conexión y de tu navegador para comprobar que eres una persona. No se usa para publicidad.</li>
       <li><strong>Tus derechos:</strong> puedes pedirnos consultar, corregir o eliminar tus datos escribiendo a <a href={`mailto:${negocio.email}`}>{negocio.email}</a>.</li>
     </ul>
     <h2>4. Atención al cliente</h2>

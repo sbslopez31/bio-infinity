@@ -8,11 +8,12 @@ import '@fontsource/raleway/latin-900.css';
 import letra from '@fontsource/lato/files/lato-latin-400-normal.woff2?url';
 import '../styles/global.css';
 import '../styles/movil.css';
+import Avisos from '../components/Avisos.astro';
 import Icono from '../components/Icono.astro';
 import { negocio, productos, wa } from '../data/tienda';
 
-interface Props { titulo: string; descripcion: string; imagen?: string; datos?: object; canonica?: string; noindex?: boolean; crema?: boolean; producto?: string; simple?: boolean; sinFlotante?: boolean }
-const { titulo, descripcion, imagen = '/img/compartir.jpg', datos, canonica, noindex, crema, producto, simple, sinFlotante } = Astro.props;
+interface Props { titulo: string; descripcion: string; imagen?: string; datos?: object; canonica?: string; noindex?: boolean; crema?: boolean; producto?: string; simple?: boolean; sinFlotante?: boolean; sinRegalo?: boolean }
+const { titulo, descripcion, imagen = '/img/compartir.jpg', datos, canonica, noindex, crema, producto, simple, sinFlotante, sinRegalo } = Astro.props;
 const url = new URL(canonica || Astro.url.pathname, Astro.site).href;
 const venta = productos.find((p) => p.slug === producto);
 const menu = [['Inicio', '/'], ['Productos', '/productos/'], ['Bio Diet', '/biodiet/'], ['Nosotros', '/nosotros/'], ['Preguntas frecuentes', '/preguntas-frecuentes/'], ['Contacto', '/contacto/']];
@@ -95,6 +96,7 @@ const actual = (h: string) => (h === '/' ? Astro.url.pathname === '/' : Astro.ur
         </div>
       </div>
     </dialog>
+    <Avisos regalo={!sinRegalo} />
     <script>
       import { iniciar } from '../scripts/carrito';
       import { iniciarCatalogo } from '../scripts/catalogo';
@@ -105,10 +107,10 @@ const actual = (h: string) => (h === '/' ? Astro.url.pathname === '/' : Astro.ur
       const b = document.querySelector<HTMLButtonElement>('.hamburguesa');
       const cambiar = (abierto: boolean) => { document.body.classList.toggle('menu-abierto', abierto); b?.setAttribute('aria-expanded', String(abierto)); };
       document.addEventListener('click', (e) => { if (!(e.target as HTMLElement).closest('.cabecera')) cambiar(false); });
-      // En el celular, el botón de WhatsApp se aparta al bajar para no tapar el contenido.
-      const flota = document.querySelector('.flotante');
+      // En el celular, el botón de WhatsApp y la oferta se apartan al bajar para no tapar el contenido.
+      const flotan = document.querySelectorAll('.flotante, .aviso-izq');
       let antes = scrollY;
-      if (flota) addEventListener('scroll', () => { if (Math.abs(scrollY - antes) > 8) { flota.classList.toggle('aparte', scrollY > antes && scrollY > 80); antes = scrollY; } }, { passive: true });
+      if (flotan.length) addEventListener('scroll', () => { if (Math.abs(scrollY - antes) > 8) { flotan.forEach((x) => x.classList.toggle('aparte', scrollY > antes && scrollY > 80)); antes = scrollY; } }, { passive: true });
       b?.addEventListener('click', () => cambiar(!document.body.classList.contains('menu-abierto')));
       document.addEventListener('keydown', (e) => { if (e.key === 'Escape') cambiar(false); });
     </script>

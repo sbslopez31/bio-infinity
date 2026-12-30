@@ -1,4 +1,5 @@
-// Medición de visitas y anuncios. Se carga si hay identificadores en tienda.ts y el visitante no la desactivó en Políticas.
+// Medición de visitas y anuncios. Google y Meta se cargan solo si hay identificadores en tienda.ts y la persona permitió las cookies.
+// El conteo de Shobs no usa cookies ni guarda quién visita, así que no depende de esa elección.
 import { medicion, panel, productos } from '../data/tienda';
 
 type Datos = { valor?: number; productos?: [slug: string, cantidad: number][] };
@@ -15,7 +16,7 @@ const guardar = (s: Storage, k: string, v: string) => { try { s.setItem(k, v); }
 const hayMedicion = !!(medicion.metaPixel || medicion.ga4);
 let cargado = false;
 // La web de prueba muestra el aviso, pero no envía visitas a las cuentas reales.
-const esReal = /(^|\.)productosbioinfinity\.com$/.test(location.hostname);
+export const esReal = /(^|\.)productosbioinfinity\.com$/.test(location.hostname);
 
 /** Suma en el panel, una sola vez por visita. Solo viaja la acción y el anuncio de llegada, nada de la persona. */
 const contados = new Set<string>();
@@ -26,9 +27,9 @@ function contar(e: string) {
 }
 
 export function evento(tipo: string, d: Datos = {}) {
-  if (!cargado) return;
   // El enlace de WhatsApp que sale al terminar la compra ya es un pedido: no se cuenta otra vez.
   if (tipo !== 'pedido' && !(tipo === 'whatsapp' && document.querySelector('[data-whatsapp]'))) contar(tipo);
+  if (!cargado) return;
   const [meta, google] = NOMBRES[tipo];
   // El identificador es el mismo de la ficha y del catálogo, para que Google y Meta reconozcan cada producto.
   const lista = (d.productos || []).flatMap(([slug, n]) => { const p = productos.find((x) => x.slug === slug); return p ? [{ p, n }] : []; });
@@ -54,7 +55,6 @@ function guardarOrigen() {
 function cargar() {
   if (cargado || !hayMedicion || !esReal) return;
   cargado = true;
-  contar('visita');
   // Las herramientas se descargan cuando la página ya se ve, para no frenarla. Lo que pase antes queda en espera y se envía después.
   const poner = (src: string, nombre: string) => {
     let puesto = false;
@@ -82,22 +82,21 @@ function cargar() {
   if (p) evento('producto', { valor: p.precio, productos: [[p.slug, 1]] });
 }
 
+/** Lo que la persona eligió en el aviso: 'si', 'no' o nada todavía. */
+export const eleccion = () => leer(localStorage, 'bio-medicion') || '';
+const verEleccion = () => document.querySelectorAll('[data-cookies-estado]').forEach((e) => (e.textContent = eleccion() ? `Hoy las tienes ${eleccion() === 'si' ? 'permitidas' : 'rechazadas'}.` : ''));
+export function decidirMedicion(si: boolean) {
+  guardar(localStorage, 'bio-medicion', si ? 'si' : 'no'); verEleccion();
+  if (si) return cargar();
+  document.cookie.split(';').map((c) => c.split('=')[0].trim()).filter((c) => /^_(ga|fb|gcl)/.test(c)).forEach((c) => ['', '; domain=.' + location.hostname].forEach((d) => { document.cookie = `${c}=; path=/; max-age=0${d}`; }));
+  if (cargado) location.reload(); // para que dejen de funcionar en esta misma página
+}
+
 export function iniciarMedicion() {
   guardarOrigen();
-  const activa = leer(localStorage, 'bio-medicion') !== 'no';
-  if (activa) cargar();
-  // Botón de Políticas para desactivar o volver a activar la medición.
-  const boton = document.querySelector<HTMLElement>('[data-medicion]');
-  if (boton) {
-    boton.textContent = activa ? 'desactivarla en este navegador' : 'volver a activarla en este navegador';
-    const estado = document.querySelector('[data-medicion-estado]');
-    if (estado) estado.textContent = activa ? '' : 'Ahora está desactivada.';
-    boton.addEventListener('click', () => {
-      guardar(localStorage, 'bio-medicion', activa ? 'no' : 'si');
-      if (activa) document.cookie.split(';').map((c) => c.split('=')[0].trim()).filter((c) => /^_(ga|fb)/.test(c)).forEach((c) => ['', '; domain=.' + location.hostname].forEach((d) => { document.cookie = `${c}=; path=/; max-age=0${d}`; }));
-      location.reload();
-    });
-  }
+  contar('visita');
+  if (eleccion() === 'si') cargar(); else if (document.body.dataset.producto) contar('producto');
+  verEleccion();
   document.addEventListener('click', (e) => {
     const el = e.target as HTMLElement;
     const a = el.closest<HTMLAnchorElement>('a[href^="https://wa.me/"]');
