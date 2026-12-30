@@ -1,5 +1,5 @@
 # BEGIN Pagina Bio Infinity
-# Muestra la pagina nueva (carpeta "pagina"). Para volver a la anterior, borra este bloque.
+# Muestra la pagina nueva (carpeta "pagina").
 <IfModule mod_rewrite.c>
 RewriteEngine On
 RewriteCond %{REQUEST_URI} !^/\.well-known/
@@ -21,9 +21,6 @@ RewriteRule ^step/finalizar-compra/?$ /checkout/ [L,R=301]
 RewriteRule ^step/gracias/?$ / [L,R=301]
 RewriteRule ^3d-flip-book(/.*)?$ /biodiet/ [L,R=301]
 RewriteRule ^(sample-page|11-2|12-2|2026/01/25/hello-world|author/.*|category/.*)/?$ / [L,R=301]
-# Vistas internas de WordPress en la portada
-RewriteCond %{QUERY_STRING} (^|&)(rest_route|wc-ajax|wc-api|p|page_id|preview|elementor-preview|customize_changeset_uuid)=
-RewriteRule ^$ /index.php [L]
 # Pagina nueva: primero archivos, luego carpetas
 RewriteCond %{DOCUMENT_ROOT}/pagina/$1 -f
 RewriteRule ^(.+)$ /pagina/$1 [L]
@@ -31,6 +28,17 @@ RewriteCond %{DOCUMENT_ROOT}/pagina/$1index.html -f
 RewriteRule ^(|.+/)$ /pagina/$1index.html [L]
 RewriteCond %{DOCUMENT_ROOT}/pagina/$1/index.html -f
 RewriteRule ^(.+[^/])$ /$1/ [L,R=301]
+</IfModule>
+# Lo que no existe muestra la pagina "no encontrada"
+ErrorDocument 404 /pagina/404.html
+# Proteccion: otra pagina no puede mostrar la tuya por dentro, y siempre se abre con candado
+<IfModule mod_headers.c>
+Header always set X-Frame-Options "SAMEORIGIN"
+Header always set Content-Security-Policy "frame-ancestors 'self'; base-uri 'self'; object-src 'none'"
+Header always set X-Content-Type-Options "nosniff"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+Header always set Strict-Transport-Security "max-age=15552000"
 </IfModule>
 # Velocidad: el navegador guarda fotos y letras, y revisa si hay textos nuevos
 <IfModule mod_headers.c>
