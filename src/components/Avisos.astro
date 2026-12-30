@@ -6,7 +6,7 @@ const { regalo } = Astro.props as { regalo?: boolean };
 ---
 <dialog id="cookies" aria-labelledby="cookies-titulo">
   <div class="ck">
-    <p tabindex="-1" autofocus><strong id="cookies-titulo">Tu privacidad.</strong> Este sitio usa cookies necesarias para que puedas navegar y comprar de forma segura. Con tu permiso, también usa cookies de Google y Meta para medir las visitas, mejorar tu experiencia y saber qué anuncios funcionan. Son opcionales: si las rechazas, puedes comprar igual. Conoce más y cambia tu elección cuando quieras en nuestra <a href="/politicas/#politica-cookies">política de privacidad</a>.</p>
+    <p id="cookies-titulo" tabindex="-1" autofocus><strong>¿Nos permites usar cookies?</strong> Nos ayudan a mejorar tu experiencia y a saber qué anuncios funcionan. <a href="/politicas/#politica-cookies">Ver más</a></p>
     <div><button type="button" class="boton" data-permitir>Permitir cookies</button><button type="button" class="boton" data-rechazar>Rechazar cookies</button></div>
   </div>
 </dialog>
@@ -54,7 +54,7 @@ const { regalo } = Astro.props as { regalo?: boolean };
 </script>
 <style is:global>
   #cookies { inset: auto 0 0; width: 100%; height: auto; max-height: 85dvh; overflow: auto; background: #fff; color: #000; box-shadow: 0 -6px 30px #0003; z-index: 40; } #cookies::backdrop { background: #0008; }
-  .ck { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 18px 44px; width: min(1320px, 100% - 48px); margin-inline: auto; padding: 26px 0; } .ck p { margin: 0; outline: 0; font-size: 1rem; line-height: 1.5; } .ck div { display: flex; gap: 12px; } .ck .boton { background: #000; white-space: nowrap; padding-inline: 24px; } .ck .boton:hover { background: var(--oro-oscuro); }
+  .ck { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 18px 44px; width: min(1320px, 100% - 48px); margin-inline: auto; padding: 26px 0; } .ck p { margin: 0; outline: 0; font-size: 1.08rem; text-align: left; line-height: 1.5; } .ck div { display: flex; gap: 12px; } .ck .boton { background: #000; white-space: nowrap; padding-inline: 24px; } .ck .boton:hover { background: var(--oro-oscuro); }
   html:has(#cookies.libre[open]):not(:has(dialog[open]:not(.libre))) { overflow: auto; }
   .aviso-izq { position: fixed; left: 24px; bottom: 24px; z-index: 15; width: 236px; padding: 12px; background: #fff; border-radius: 14px; box-shadow: 0 6px 28px #0004; transition: transform .3s, opacity .3s; animation: entra .45s ease-out; } @keyframes entra { from { transform: translateY(30px); opacity: 0; } }
   .aviso-izq .tope { display: flex; justify-content: space-between; align-items: center; font: 700 .95rem/1.2 Poppins, sans-serif; } .aviso-izq button:not(.toca) { display: grid; place-items: center; width: 36px; height: 36px; margin: -6px -6px -2px 0; flex: none; } .aviso-izq svg { width: 18px; height: 18px; }
@@ -65,7 +65,7 @@ const { regalo } = Astro.props as { regalo?: boolean };
   #regalo .x { position: absolute; right: 8px; top: 8px; z-index: 2; display: grid; place-items: center; width: 44px; height: 44px; } .grande-arte { border-radius: 0; aspect-ratio: auto; min-height: 470px; } .grande-arte img { bottom: 1%; width: 84%; } .grande-arte .rot { font-size: 1.35rem; top: 24px; } .grande-arte .rot b { font-size: 4.6rem; }
   .lado { padding: 46px clamp(20px, 4vw, 40px) 30px; } .lado h2 { font-size: 1.42rem; outline: 0; } .lado p { margin: 0 0 18px; } .lado .nota { margin: 12px 0 0; } .lado .mal { margin: 0; color: #b00020; font-weight: 700; } .lado .mal:not(:empty) { margin-bottom: 14px; } .robot:not(:empty) { margin-bottom: 14px; }
   .acepto { display: flex; gap: 12px; align-items: flex-start; margin: 0 0 20px; line-height: 1.45; text-align: left; } .acepto input { flex: none; width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--oro-oscuro); }
-  @media (max-width: 900px) { .ck { grid-template-columns: minmax(0, 1fr); padding: 20px 0; width: calc(100% - 36px); } .ck p { font-size: .95rem; } .ck .boton { flex: 1; padding-inline: 8px; } }
+  @media (max-width: 900px) { .ck { grid-template-columns: minmax(0, 1fr); padding: 20px 0; width: calc(100% - 36px); } body .ck p { font-size: 1rem; text-align: center; text-align-last: center; } .ck p strong { display: block; margin-bottom: 4px; } .ck .boton { flex: 1; padding-inline: 8px; } }
   @media (max-width: 800px) {
     .aviso-izq { left: 14px; bottom: 14px; width: 176px; padding: 10px; } .aviso-izq .tope { font-size: .82rem; } .rot { font-size: .78rem; } .rot b { font-size: 2.3rem; } .ir { margin-top: 8px; font-size: .84rem; } .aviso-izq.aparte:not(:focus-within) { transform: translateY(calc(100% + 30px)); opacity: 0; } #cupon-puesto { width: min(280px, 100% - 92px); }
     body .lado p { text-align: left; text-align-last: left; } .lado h2 { text-align: left; }
