@@ -13,6 +13,8 @@ const deptos = ['Amazonas','Antioquia','Arauca','Atlántico','Bogotá D.C.','Bol
         <h2>1. Datos de envío</h2>
         <div class="campo"><label for="nombre">Nombre y apellidos *</label><input id="nombre" name="nombre" type="text" autocomplete="name" required /></div>
         <div class="campo"><label for="telefono">Celular *</label><input id="telefono" name="telefono" type="tel" autocomplete="tel" pattern="[0-9+ ()\-]{'{7,18}'}" title="Escribe un número de teléfono válido" required /></div>
+        <div class="campo"><label for="correo">Correo (opcional)</label><input id="correo" name="correo" type="email" autocomplete="email" maxlength="200" /></div>
+        <label class="acepto novedades"><input type="checkbox" name="novedades" /><span>Quiero recibir novedades y ofertas de {negocio.nombre} en mi correo. Puedo salirme cuando quiera.</span></label>
         <div class="par">
           <div class="campo"><label for="departamento">Departamento *</label><select id="departamento" name="departamento" required><option value="">Selecciona</option>{deptos.map((d) => <option>{d}</option>)}</select></div>
           <div class="campo"><label for="ciudad">Ciudad *</label><input id="ciudad" name="ciudad" type="text" autocomplete="address-level2" required /></div>
@@ -65,6 +67,14 @@ const deptos = ['Amazonas','Antioquia','Arauca','Atlántico','Bogotá D.C.','Bol
   const contra = () => !pago.hidden && new FormData(f).get('pago') === 'contraentrega';
   const verPago = () => { pago.hidden = depto.value !== 'Bogotá D.C.'; document.querySelector<HTMLElement>('#transferencia')!.hidden = contra(); document.querySelector<HTMLElement>('#contra')!.hidden = !contra(); };
   f.addEventListener('change', verPago); verPago();
+  // El correo solo hace falta si la persona marcó que quiere recibir novedades.
+  const correo = f.querySelector<HTMLInputElement>('#correo')!, novedades = f.querySelector<HTMLInputElement>('[name=novedades]')!, rotulo = f.querySelector<HTMLElement>('label[for=correo]')!;
+  const verCorreo = () => {
+    correo.required = novedades.checked; rotulo.textContent = novedades.checked ? 'Correo *' : 'Correo (opcional)'; correo.setCustomValidity('');
+    if (correo.validity.valueMissing) correo.setCustomValidity('Escribe tu correo para recibir las novedades.');
+    else if (correo.value.trim() && !/^[^\s@]+@([a-z0-9-]+\.)+[a-z]{2,}$/i.test(correo.value.trim())) correo.setCustomValidity('Revisa tu correo. Ejemplo: nombre@correo.com');
+  };
+  novedades.addEventListener('change', verCorreo); correo.addEventListener('input', verCorreo); verCorreo();
   // Guarda el pedido en el panel. Si falla, reintenta; el pedido igual llega por WhatsApp.
   async function registrar(pedido: object) {
     if (!panel) return false;
@@ -120,13 +130,13 @@ const deptos = ['Amazonas','Antioquia','Arauca','Atlántico','Bogotá D.C.','Bol
     e.preventDefault();
     if (!lineas().length) return;
     const d = (k: string) => String(new FormData(f).get(k) || '').trim();
-    const datos = { nombre: d('nombre'), telefono: d('telefono'), departamento: d('departamento'), ciudad: d('ciudad'), direccion: d('direccion'), notas: d('notas'), pago: contra() ? 'contraentrega' : 'transferencia', acepta: !!d('acepta'), empresa: d('empresa'), origen: fuente(), total: total(), items: lineas().map((l) => ({ id: l.id, n: l.cantidad })) };
+    const datos = { nombre: d('nombre'), telefono: d('telefono'), correo: d('correo'), novedades: novedades.checked, departamento: d('departamento'), ciudad: d('ciudad'), direccion: d('direccion'), notas: d('notas'), pago: contra() ? 'contraentrega' : 'transferencia', acepta: !!d('acepta'), empresa: d('empresa'), origen: fuente(), total: total(), items: lineas().map((l) => ({ id: l.id, n: l.cantidad })) };
     const ahora = new Date();
     const nuevo = !anterior.id || Date.now() - anterior.hora > 36e5;
     if (nuevo) anterior = { id: crypto.randomUUID(), hora: Date.now(), ref: 'BIO-' + [ahora.getMonth() + 1, ahora.getDate(), ahora.getHours(), ahora.getMinutes(), ahora.getSeconds()].map((n) => String(n).padStart(2, '0')).join('') };
     const { id, ref } = anterior;
     const texto = [`Hola, quiero hacer este pedido:`, `*Pedido ${ref}*`, '', ...lineas().map((l) => `• ${l.cantidad} x ${l.nombre}: ${pesos(l.precio * l.cantidad)}`), 'Envío: gratis', `*Total: ${pesos(total())}*`, '',
-      `Nombre: ${d('nombre')}`, `Celular: ${d('telefono')}`, `Dirección: ${d('direccion')}, ${d('ciudad')}, ${d('departamento')}`, ...(d('notas') ? [`Notas: ${d('notas')}`] : []), '', contra() ? 'Pago: contra entrega en Bogotá. Quedo pendiente de la confirmación.' : 'Pago: transferencia. Enviaré el soporte por este chat.', ...(origen() ? [`(Origen: ${origen()})`] : [])].join('\n');
+      `Nombre: ${d('nombre')}`, `Celular: ${d('telefono')}`, ...(d('correo') ? [`Correo: ${d('correo')}`] : []), `Dirección: ${d('direccion')}, ${d('ciudad')}, ${d('departamento')}`, ...(d('notas') ? [`Notas: ${d('notas')}`] : []), '', contra() ? 'Pago: contra entrega en Bogotá. Quedo pendiente de la confirmación.' : 'Pago: transferencia. Enviaré el soporte por este chat.', ...(origen() ? [`(Origen: ${origen()})`] : [])].join('\n');
     const wa = `https://wa.me/${f.dataset.wa}?text=${encodeURIComponent(texto)}`;
     const hecho: Hecho = { id, ref, hora: anterior.hora, total: total(), nombre: d('nombre').split(/\s+/)[0].slice(0, 24), contra: contra(), ok: false, wa, items: lineas().map((l) => [l.slug, l.cantidad]) };
     mostrar(hecho); en('[data-whatsapp]').focus();
@@ -152,5 +162,6 @@ const deptos = ['Amazonas','Antioquia','Arauca','Atlántico','Bogotá D.C.','Bol
   .caja details { margin: 0 0 18px; border: 1px solid var(--borde); text-align: left; } .caja summary { padding: 12px 16px; cursor: pointer; font: 500 .95rem Poppins, sans-serif; } .caja .cuentas { margin: 0; padding: 0 16px 6px; } .caja .cuentas li:last-child { border: 0; }
   .pago { border: 1px solid #000; padding: 14px 18px; margin: 0 0 24px; } .pago legend { font-weight: 700; padding: 0 8px; } .pago label { display: flex; align-items: center; gap: 10px; padding: 8px 0; } .pago input { width: 20px; height: 20px; accent-color: var(--oro-oscuro); } .pago .nota { margin: 6px 0 0; }
   .acepto { display: flex; gap: 12px; align-items: flex-start; margin: 0 0 20px; line-height: 1.45; } .acepto input { flex: none; width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--oro-oscuro); }
+  .novedades { margin-top: -4px; }
   .arriba { align-items: start; } h1 { font-size: 1.8rem; } h2 { font-size: 1.2rem; } .cuentas { list-style: none; padding: 0; } .cuentas li { display: flex; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--borde); } .cuentas img { width: 56px; height: 38px; object-fit: contain; } .cuentas span { flex: 1; } .cuentas strong { display: block; } .cuentas button { padding: 6px 12px; border: 1px solid #000; font-size: .9rem; }
 </style>
