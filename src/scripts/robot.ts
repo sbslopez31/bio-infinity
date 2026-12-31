@@ -19,6 +19,11 @@ export function robot(caja: HTMLElement, accion: string) {
     preparar,
     /** Está esperando que la persona marque la casilla. */
     esperaToque: () => pide && !valor,
+    /** La ficha que ya esté lista, sin esperar. */
+    yaLista() {
+      const v = valor; valor = ''; if (v) try { (window as any).turnstile.reset(id); } catch { /* se pide al volver a enviar */ }
+      return v;
+    },
     /** Cada ficha sirve una vez: al tomarla se pide otra. */
     async ficha(k: string, espera = 9000) {
       if (!k && !clave) return '';

@@ -124,23 +124,27 @@ const deptos = ['Amazonas','Antioquia','Arauca','Atlántico','Bogotá D.C.','Bol
   let avisado = false;
   f.addEventListener('focusin', () => control.preparar(extra().robot)); document.addEventListener('extra', () => { if (f.contains(document.activeElement)) control.preparar(extra().robot); });
 
-  // Guarda el pedido en el panel. Si falla, reintenta; el pedido igual llega por WhatsApp.
+  // Guarda el pedido en el panel de una vez, antes de que se abra WhatsApp y el celular duerma la página. Si falla, reintenta.
+  const enviarPedido = (pedido: object, ficha: string) => fetch(`${panel}/api/web/pedido`, { method: 'POST', keepalive: true, headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...pedido, ficha }) });
   async function registrar(pedido: object) {
     if (!panel) return false;
-    let clave = extra().robot, otra = true;
-    const esperas = [0, 2000, 6000, 15000];
-    for (const espera of esperas) {
+    let clave = '';
+    for (const espera of [0, 2000, 6000, 15000]) {
       if (espera) await new Promise((r) => setTimeout(r, espera));
-      const ficha = await control.ficha(clave);
       try {
-        const r = await fetch(`${panel}/api/web/pedido`, { method: 'POST', keepalive: true, headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...pedido, ficha }) });
-        if (r.ok) return true;
-        // El panel activó el control después de abrir esta página: se pide la ficha y se intenta otra vez.
-        if (r.status === 403 && otra) { const j = await r.json().catch(() => ({})); if (j.robot) { otra = false; clave = j.robot; esperas.splice(esperas.indexOf(espera) + 1, 0, 0); continue; } }
+        const r = await enviarPedido(pedido, clave ? await control.ficha(clave) : control.yaLista());
+        if (r.ok) { const j = await r.json().catch(() => ({})); if (j.comprobar) comprobar(pedido, j.comprobar); return true; }
+        if (r.status === 403 && !clave) { const j = await r.json().catch(() => ({})); if (j.robot) { clave = j.robot; continue; } }
         if (r.status < 500) return false;
       } catch { /* sin conexión: se intenta otra vez */ }
     }
     return false;
+  }
+  // El pedido ya está guardado. Cuando la persona vuelve a la página, se confirma que no es un robot.
+  async function comprobar(pedido: object, clave: string) {
+    if (document.hidden) await new Promise<void>((r) => document.addEventListener('visibilitychange', () => r(), { once: true }));
+    const ficha = await control.ficha(clave, 20000);
+    if (ficha) enviarPedido(pedido, ficha).catch(() => { /* queda marcado en el panel */ });
   }
   // Cierre de la compra. Solo promete que un asesor escribirá cuando el pedido quedó guardado en el panel.
   type Hecho = { id: string; ref: string; total: number; nombre: string; contra: boolean; ok: boolean; wa: string; items: [string, number][]; hora: number };
