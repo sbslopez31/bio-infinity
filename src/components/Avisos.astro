@@ -72,7 +72,7 @@ const { regalo } = Astro.props as { regalo?: boolean };
   #regalo .acepto { display: flex; gap: 12px; align-items: flex-start; margin: 0 0 20px; line-height: 1.45; } #regalo .acepto span { flex: 1; text-align: justify; font-size: min(1.05rem, (100cqw - 34px) / 15.4); } @container (min-width: 314px) { #regalo .acepto span { font-size: min(1.05rem, (100cqw - 34px) / 19.95); } } #regalo .acepto input { flex: none; width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--oro-oscuro); }
   @media (max-width: 900px) { .ck { grid-template-columns: minmax(0, 1fr); padding: 20px 0; width: calc(100% - 36px); } body .ck p { font-size: 1rem; text-align: center; text-align-last: center; } .ck p strong { display: block; margin-bottom: 4px; } .ck .boton { flex: 1 1 0; padding-inline: 8px; } }
   @media (max-width: 800px) {
-    .aviso-izq { left: 14px; bottom: 14px; } .aviso-izq.aparte:not(:focus-within) { transform: translateY(calc(100% + 40px)); opacity: 0; } #cupon-puesto { width: min(290px, 100% - 92px); }
+    .aviso-izq { left: 14px; bottom: 14px; } .aviso-izq.aparte:not(:has(:focus-visible)) { transform: translateY(calc(100% + 40px)); opacity: 0; } #cupon-puesto { width: min(290px, 100% - 92px); }
     .aviso-izq .quita { top: -20px; } .toca { gap: 9px; padding: 6px 20px 6px 6px; } .toca .disco { width: 56px; height: 56px; } .toca b { font-size: 2.1rem; } .dos-lineas strong { font-size: 1.105rem; } .dos-lineas small { font-size: .8rem; }
     body .regalo-datos p { text-align: justify; text-align-last: left; } .regalo-datos h2 { text-align: left; }
   }

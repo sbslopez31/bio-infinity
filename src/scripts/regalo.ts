@@ -6,6 +6,8 @@ import { robot } from './robot';
 
 const leer = (k: string) => { try { return localStorage.getItem(k); } catch { return null; } };
 const guardar = (k: string, v: string) => { try { localStorage.setItem(k, v); } catch { /* sin almacenamiento */ } };
+// La X vale mientras se pasa de una página a otra. Al recargar o volver a entrar, la oferta sale otra vez.
+const cerrada = (v?: boolean) => { try { if (v !== undefined) { if (v) sessionStorage.setItem('bio-oferta', 'x'); else sessionStorage.removeItem('bio-oferta'); } return !!sessionStorage.getItem('bio-oferta'); } catch { return false; } };
 const uno = <T extends HTMLElement>(q: string) => document.querySelector<T>(q);
 
 export function iniciarAvisos() {
@@ -29,16 +31,18 @@ export function iniciarAvisos() {
   if (!tarjeta || !ventana) return;
   const f = ventana.querySelector('form')!, listo = ventana.querySelector<HTMLElement>('.regalo-listo')!, error = f.querySelector<HTMLElement>('[role=alert]')!, boton = f.querySelector<HTMLButtonElement>('.boton')!;
   const control = robot(f.querySelector<HTMLElement>('.robot')!, 'cupon');
+  const entrada = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
+  if (entrada?.type === 'reload' || (entrada?.type !== 'back_forward' && !document.referrer.startsWith(location.origin + '/'))) cerrada(false);
   function ofrecer() {
-    const g = extra().regalo || (esReal ? null : { valor: 5, tipo: '%' }), visto = leer('bio-regalo');
-    // Quien la cierra no la vuelve a ver en una semana. Quien ya pidió su cupón, tampoco.
-    if (!tarjeta || !g || cookies.open || !eleccion() || visto === 'no' || Date.now() - Number(visto || 0) < 6048e5 || (aviso && !aviso.hidden)) return;
+    const g = extra().regalo || (esReal ? null : { valor: 5, tipo: '%' });
+    // Quien ya pidió su cupón no la vuelve a ver.
+    if (!tarjeta || !g || cookies.open || !eleccion() || leer('bio-regalo') === 'no' || cerrada() || (aviso && !aviso.hidden)) return;
     document.querySelectorAll('[data-rebaja]').forEach((e) => (e.textContent = g.tipo === '$' ? '$' + Math.round(g.valor).toLocaleString('es-CO') : g.valor + '%'));
     tarjeta.hidden = false;
   }
   if (eleccion()) setTimeout(ofrecer, 4000);
   document.addEventListener('extra', () => { if (eleccion()) setTimeout(ofrecer, 2500); });
-  tarjeta.querySelector('[data-cerrar]')!.addEventListener('click', () => { tarjeta.hidden = true; guardar('bio-regalo', String(Date.now())); });
+  tarjeta.querySelector('[data-cerrar]')!.addEventListener('click', () => { tarjeta.hidden = true; cerrada(true); });
   tarjeta.querySelector('[data-abrir]')!.addEventListener('click', () => { ventana.showModal(); control.preparar(extra().robot); });
   ventana.addEventListener('click', (e) => { if (e.target === ventana || (e.target as HTMLElement).closest('[data-cerrar]')) ventana.close(); });
   let pedido = false;
