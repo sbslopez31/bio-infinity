@@ -19,7 +19,7 @@ const { regalo } = Astro.props as { regalo?: boolean };
     <button type="button" class="toca" data-abrir aria-label="Quiero mi cupón de descuento para la primera compra">
       <span class="disco"><img src="/img/kit-560.webp" alt="" width="560" height="560" loading="lazy" decoding="async" /></span>
       <b data-rebaja>5%</b>
-      <span class="dos-lineas"><strong>de descuento</strong><small>en tu primera compra</small></span>
+      <span class="dos-lineas"><strong>de descuento</strong><small>en tu primera compra!</small></span>
     </button>
     <button type="button" class="quita" data-cerrar aria-label="Cerrar la oferta"><Icono n="cerrar" /></button>
   </aside>
@@ -62,21 +62,21 @@ const { regalo } = Astro.props as { regalo?: boolean };
   .disco { position: relative; flex: none; display: block; border-radius: 50%; background: radial-gradient(circle at 50% 35%, #fffaf0, #ecd9a6 60%, #c79f4f); } .disco img { position: absolute; left: 50%; bottom: 6%; width: 104%; max-width: none; translate: -50% 0; }
   #oferta-bio { border-radius: 99px; } .toca { display: flex; align-items: center; gap: 12px; padding: 8px 30px 8px 8px; border-radius: 99px; text-align: left; transition: background .2s; } .toca:hover { background: #221e15; } .toca .disco { width: 74px; height: 74px; }
   .toca b, .rot b { font: 700 2.7rem/1 Poppins, sans-serif; letter-spacing: -.05em; padding-right: .05em; background: linear-gradient(180deg, #fbe9b7, #d9b86c 50%, #b88f42); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .dos-lineas { display: grid; gap: 4px; white-space: nowrap; } .dos-lineas strong { font: 700 1.235rem/1 Poppins, sans-serif; } .dos-lineas small { font: 400 .92rem/1 Lato, sans-serif; color: #e4dcc8; }
+  .dos-lineas { display: grid; gap: 0; white-space: nowrap; } .dos-lineas strong { font: 700 1.275rem/1 Poppins, sans-serif; } .dos-lineas small { font: 400 .92rem/1 Lato, sans-serif; color: #e4dcc8; }
   #cupon-puesto { width: 290px; padding: 16px 22px; border-radius: 18px; } #cupon-puesto p { margin: 0; text-align: left; text-align-last: left; line-height: 1.4; } #cupon-puesto b { color: var(--oro-claro); }
   #regalo { inset: 0; margin: auto; width: min(820px, 100% - 28px); height: fit-content; max-height: calc(100dvh - 28px); overflow: auto; background: #fff; color: #000; border-radius: 18px; } #regalo[open] { display: grid; grid-template-columns: 1fr 1.15fr; }
   #regalo .x { position: absolute; right: 8px; top: 8px; z-index: 2; display: grid; place-items: center; width: 44px; height: 44px; }
-  .arte { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px; min-height: 470px; padding: 30px 20px; background: linear-gradient(#0000007a, #0000007a), #000 url(/img/fondo-oscuro.webp) right -6px top 0 / auto 50% repeat-y; color: #fff; } .arte .disco { width: min(250px, 100%); aspect-ratio: 1; box-shadow: 0 0 0 7px #0b0a08, 0 0 0 8px var(--oro-oscuro); }
-  .rot { display: grid; justify-items: center; gap: 6px; font: 700 1.3rem/1 Poppins, sans-serif; } .rot b { font-size: 4.4rem; }
+  .arte { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px; min-height: 470px; padding: 54px 20px 30px; background: linear-gradient(#000000a8, #000000a8), #000 url(/img/fondo-oscuro.webp) right -6px top 0 / auto 50% repeat-y; color: #fff; } .arte .disco { width: min(250px, 100%); aspect-ratio: 1; box-shadow: 0 0 0 7px #0b0a08, 0 0 0 8px var(--oro-oscuro); }
+  .rot { display: grid; justify-items: center; gap: 0; font: 700 1.3rem/1 Poppins, sans-serif; } .rot b { font-size: 4.4rem; line-height: .86; margin-right: .06em; }
   .regalo-datos { padding: 46px clamp(20px, 4vw, 40px) 30px; } .regalo-datos h2 { font-size: 1.42rem; outline: 0; } .regalo-datos p { margin: 0 0 18px; } .regalo-datos .nota { margin: 12px 0 0; } .regalo-datos .mal { margin: 0; color: #b00020; font-weight: 700; } .regalo-datos .mal:not(:empty) { margin-bottom: 14px; } .robot:not(:empty) { margin-bottom: 14px; }
   #regalo .acepto { display: flex; gap: 12px; align-items: flex-start; margin: 0 0 20px; line-height: 1.45; text-align: left; } #regalo .acepto input { flex: none; width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--oro-oscuro); }
   @media (max-width: 900px) { .ck { grid-template-columns: minmax(0, 1fr); padding: 20px 0; width: calc(100% - 36px); } body .ck p { font-size: 1rem; text-align: center; text-align-last: center; } .ck p strong { display: block; margin-bottom: 4px; } .ck .boton { flex: 1 1 0; padding-inline: 8px; } }
   @media (max-width: 800px) {
     .aviso-izq { left: 14px; bottom: 14px; } .aviso-izq.aparte:not(:focus-within) { transform: translateY(calc(100% + 40px)); opacity: 0; } #cupon-puesto { width: min(290px, 100% - 92px); }
-    .aviso-izq .quita { top: -20px; } .toca { gap: 9px; padding: 6px 20px 6px 6px; } .toca .disco { width: 56px; height: 56px; } .toca b { font-size: 2.1rem; } .dos-lineas { gap: 3px; } .dos-lineas strong { font-size: 1.07rem; } .dos-lineas small { font-size: .8rem; }
+    .aviso-izq .quita { top: -20px; } .toca { gap: 9px; padding: 6px 20px 6px 6px; } .toca .disco { width: 56px; height: 56px; } .toca b { font-size: 2.1rem; } .dos-lineas strong { font-size: 1.105rem; } .dos-lineas small { font-size: .8rem; }
     body .regalo-datos p { text-align: left; text-align-last: left; } .regalo-datos h2 { text-align: left; }
   }
-  @media (max-width: 640px) { #regalo[open] { grid-template-columns: minmax(0, 1fr); } #regalo .x { color: #fff; } .arte { flex-direction: row; gap: 22px; min-height: 0; padding: 20px 44px 20px 20px; background-size: auto, auto 100%; } .arte .disco { width: 116px; box-shadow: 0 0 0 4px #0b0a08, 0 0 0 5px var(--oro-oscuro); } .rot { justify-items: start; font-size: 1.02rem; } .rot b { font-size: 3.1rem; } .regalo-datos { padding-top: 24px; } .regalo-datos h2 { font-size: 1.22rem; } }
-  @media (max-width: 370px) { .ck .boton { font-size: .84rem; letter-spacing: 0; } .toca { gap: 7px; padding: 5px 14px 5px 5px; } .toca .disco { width: 44px; height: 44px; } .toca b { font-size: 1.7rem; } .aviso-izq .quita { top: -22px; } .dos-lineas strong { font-size: .935rem; } .dos-lineas small { font-size: .7rem; } .arte { gap: 14px; } .arte .disco { width: 96px; } .rot { font-size: .9rem; } }
+  @media (max-width: 640px) { #regalo[open] { grid-template-columns: minmax(0, 1fr); } #regalo .x { color: #fff; } .arte { flex-direction: row; gap: 22px; min-height: 0; padding: 20px; background-size: auto, auto 100%; } .arte .disco { width: 116px; box-shadow: 0 0 0 4px #0b0a08, 0 0 0 5px var(--oro-oscuro); } .rot { font-size: 1.02rem; } .rot b { font-size: 3.1rem; } .regalo-datos { padding-top: 24px; } .regalo-datos h2 { font-size: 1.22rem; } }
+  @media (max-width: 370px) { .ck .boton { font-size: .84rem; letter-spacing: 0; } .toca { gap: 7px; padding: 5px 14px 5px 5px; } .toca .disco { width: 44px; height: 44px; } .toca b { font-size: 1.7rem; } .aviso-izq .quita { top: -22px; } .dos-lineas strong { font-size: .966rem; } .dos-lineas small { font-size: .7rem; } .arte { gap: 14px; } .arte .disco { width: 96px; } .rot { font-size: .9rem; } }
   @media (prefers-reduced-motion: reduce) { .aviso-izq { animation: none; } }
 </style>
